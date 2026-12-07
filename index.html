@@ -419,6 +419,40 @@ table.data td:not(:first-child), table.data th:not(:first-child) { text-align: r
 .onb .foot { margin-top: auto; display: flex; gap: 10px; }
 .sel { min-height: 46px; padding: 0 12px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--steel-2); color: var(--chalk); }
 .whoami-list { display: grid; gap: 10px; }
+
+/* функциональные блоки */
+.pre, .fold { border: 1px solid var(--line); border-radius: var(--r-md); }
+.fold { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 16px; background: var(--steel); color: var(--chalk); text-align: left; }
+.fold b { font-weight: 600; }
+.loghint { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; font-size: 14px; color: var(--muted); }
+.loghint b { color: var(--chalk); }
+.xfoot { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+.xfoot .more { color: var(--muted); }
+.xmenu { display: grid; gap: 6px; margin-top: 10px; }
+.xmenu button { min-height: 44px; text-align: left; padding: 0 14px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--steel-2); color: var(--chalk); font-size: 15px; }
+.setrow.drop { margin-top: 4px; }
+.setrow.drop .n { color: var(--yellow); font-weight: 700; }
+.setrow.drop .in { min-height: 42px; border-style: dashed; background: transparent; }
+.check.x { height: 42px; font-size: 15px; }
+.injrow { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); }
+.injrow:first-of-type { border-top: 0; }
+.injcard { padding: 14px 16px; border-color: var(--warn-bd); }
+.injcard .injrow:first-of-type { border-top: 1px solid var(--line); margin-top: 10px; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin-top: 10px; font-size: 15px; }
+.kv > :nth-child(odd) { color: var(--muted); }
+.kv a { color: var(--yellow); text-decoration: none; }
+.setting.tap { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); color: inherit; text-align: left; }
+.setting.tap:last-child { border-bottom: 0; }
+.flabel { display: block; color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+.mus { display: grid; gap: 9px; }
+.mrow { display: grid; grid-template-columns: 104px 1fr 28px; gap: 10px; align-items: center; font-size: 14px; }
+.mbar { position: relative; height: 10px; border-radius: 5px; background: var(--steel-2); border: 1px solid var(--line); overflow: hidden; }
+.mbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--bar-2); }
+.mbar i.ok { background: var(--yellow); }
+.mbar i.hi { background: var(--warning); }
+.mbar b { position: absolute; top: -1px; bottom: -1px; width: 1px; background: var(--muted); opacity: .6; }
+.mrow .num { text-align: right; color: var(--chalk); }
+.main.has-savebar { padding-bottom: calc(170px + env(safe-area-inset-bottom)); }
 </style>
 </head>
 <body>
@@ -430,7 +464,7 @@ window.API_URL = 'https://script.google.com/macros/s/AKfycby1udyOTh1SHYSe1JQ77OT
 (function () {
   var q = new URLSearchParams(location.search);
   window.BOOT = { mode: q.has('coach') ? 'coach' : 'client', token: q.get('k') || q.get('c') || '',
-    view: q.has('checkin') ? 'checkin' : q.has('month') ? 'month' : q.has('renew') ? 'renew' : '', month: /^\d{4}-\d{2}$/.test(q.get('month') || '') ? q.get('month') : '' };
+    view: q.has('checkin') ? 'checkin' : q.has('month') ? 'month' : q.has('renew') ? 'renew' : q.has('injuries') ? 'injuries' : q.has('intake') ? 'intake' : '', month: /^\d{4}-\d{2}$/.test(q.get('month') || '') ? q.get('month') : '' };
 })();
 </script>
 <script>
@@ -514,7 +548,8 @@ function setsText(arr, short) {
   return arr.map(function (s) {
     var t = s.weight > 0 ? kg(s.weight) + '×' + s.reps : s.reps + (short ? '' : ' повт.');
     var r = rirText(s.rir);
-    return t + (r && !short ? ' (' + r + ')' : '');
+    var dr = (s.drops || []).map(function (z) { return ' ↘' + (z.weight > 0 ? kg(z.weight) + '×' : '') + z.reps; }).join('');
+    return t + (r && !short ? ' (' + r + ')' : '') + dr;
   }).join(', ');
 }
 function planRir(plan) {
@@ -547,6 +582,11 @@ function analyze(d) {
   var sessions = sortSessions(d.sessions);
   var setsBy = {}, warmBy = {};
   d.sets.forEach(function (s) {
+    if (s.drop) {
+      var arr = setsBy[s.sessionId] || [], k = exKey(s.exercise);
+      for (var i = arr.length - 1; i >= 0; i--) if (exKey(arr[i].exercise) === k) { (arr[i].drops = arr[i].drops || []).push(s); return; }
+      return;
+    }
     var m = s.warmup ? warmBy : setsBy;
     (m[s.sessionId] = m[s.sessionId] || []).push(s);
   });
@@ -1158,6 +1198,7 @@ function statsViewInner(d, A) {
     '<div class="kpi"><b>' + ms.prs.length + '</b><span>' + plural(ms.prs.length, 'рекорд', 'рекорда', 'рекордов') + '</span></div></div>';
   h += '<p class="muted tiny" style="margin-top:8px">План считается от нормы ' + d.client.perWeek + ' ' + plural(d.client.perWeek, 'тренировка', 'тренировки', 'тренировок') + ' в неделю' + (ym === now.slice(0, 7) ? ' по сегодняшний день' : '') + '.</p>';
 
+  h += musclesBlock(A);
   h += '<section class="sec"><div class="sec-head"><h2>По неделям</h2></div>' + weeksBlock(d.client, A, now, 8) + '</section>';
 
   h += '<section class="sec"><div class="sec-head"><h2>Сила за месяц</h2></div>';
@@ -1396,7 +1437,10 @@ function bootClient() {
     else if (BOOT.view === 'month') { S.monthSel = BOOT.month || defaultMonth(); S.view = 'month'; }
     else if (BOOT.view === 'checkin') { S.view = 'checkin'; }
     else if (BOOT.view === 'renew') { S.renewOpen = true; }
+    else if (BOOT.view === 'injuries') { S.view = 'injuries'; }
+    else if (BOOT.view === 'intake') { openIntake(); }
     BOOT.view = '';
+    syncTz();
     applyTheme(); render();
   }).catch(function (e) { fatal(errText(e), true); });
 }
@@ -1443,8 +1487,10 @@ function renderClient() {
   else if (S.view === 'welcome') body = welcomeView();
   else if (S.view === 'month') body = monthView();
   else if (S.view === 'checkin') body = checkinView();
+  else if (S.view === 'injuries') body = injuriesView(S.data, false);
+  else if (S.view === 'intake') body = intakeView();
   if (S.renewOpen) body += renewSheet();
-  var nav = ['log', 'measure', 'settings', 'welcome', 'month', 'checkin'].indexOf(S.view) >= 0 ? '' : navBar();
+  var nav = ['log', 'measure', 'settings', 'welcome', 'month', 'checkin', 'injuries', 'intake'].indexOf(S.view) >= 0 ? '' : navBar();
   app.innerHTML = topBar(S.view === 'welcome' ? '' : (S.data.client.nick || S.data.client.name)) + '<main class="main' + (S.view === 'log' ? ' has-savebar' : '') + '">' + body + '</main>' + nav;
   hydrate(); paintRest();
 }
@@ -1472,6 +1518,12 @@ function homeView() {
   if (!pf.birthDate && !pf.height && !pf.sex && !store.get('mt_prof_later'))
     h += '<section class="card" style="margin-top:12px;padding:14px 16px"><b>Заполни профиль</b><p class="muted small" style="margin-top:2px">Возраст, рост, цель. Так тренеру проще подобрать нагрузку. 30 секунд.</p>' +
       '<div class="row" style="margin-top:10px;gap:10px"><button class="btn sm primary" data-a="openSettings">Заполнить</button><button class="btn sm ghost" data-a="profLater">Позже</button></div></section>';
+  if (!d.intake && !store.get('mt_intake_later'))
+    h += '<section class="card" style="margin-top:12px;padding:14px 16px"><b>Анкета для тренера</b><p class="muted small" style="margin-top:2px">Цель, опыт, травмы и ограничения. Так программа будет точнее. 3–5 минут.</p>' +
+      '<div class="row" style="margin-top:10px;gap:10px"><button class="btn sm primary" data-a="openIntake">Заполнить</button><button class="btn sm ghost" data-a="intakeLater">Позже</button></div></section>';
+  var actInj = (d.injuries || []).filter(function (x) { return x.status === 'active'; });
+  if (actInj.length) h += '<section class="card injcard" style="margin-top:12px"><div class="row"><b class="grow">Как самочувствие?</b><button class="link small" data-a="openInjuries">Все записи</button></div>' +
+    actInj.slice(0, 3).map(function (x) { return '<div class="injrow"><span class="grow">' + esc(x.area || x.what) + '</span><button class="btn sm" data-a="injStatus" data-id="' + esc(x.id) + '" data-v="healed">Прошло</button><button class="btn sm ghost" data-a="injStatus" data-id="' + esc(x.id) + '" data-v="active">Беспокоит</button></div>'; }).join('') + '</section>';
   var bi = bdayIn((d.client.profile || {}).birthDate, now);
   if (bi && bi.days === 0) h += '<section class="card" style="margin-top:12px;padding:16px;border-color:var(--yellow)"><div class="mark" style="font-size:12px">С ДНЕМ РОЖДЕНИЯ</div><p style="margin-top:6px"><b>' + esc(first) + ', тебе ' + bi.age + '!</b> Пусть этот год будет сильнее прошлого. ' + esc(d.coachName || '') + '</p></section>';
   var nd = nextDay(d, A);
@@ -1528,7 +1580,7 @@ function logFromSession(s) {
   var d = S.data, day = dayOf(d, s.day);
   var groups = s._groups || [];
   var blocks = [];
-  function toLogSet(z) { return { w: z.weight > 0 ? String(z.weight) : '', r: String(z.reps), rir: z.rir === null || z.rir === undefined ? '' : String(z.rir), note: z.note || '', done: true }; }
+  function toLogSet(z) { var o = { w: z.weight > 0 ? String(z.weight) : '', r: String(z.reps), rir: z.rir === null || z.rir === undefined ? '' : String(z.rir), note: z.note || '', done: true }; if (z.drops && z.drops.length) o.drops = z.drops.map(function (x) { return { w: x.weight > 0 ? String(x.weight) : '', r: String(x.reps) }; }); return o; }
   function warmOf(name) { return ((s._warm || {})[exKey(name)] || []).map(toLogSet); }
   if (day) {
     day.exercises.forEach(function (x) {
@@ -1667,11 +1719,12 @@ function logView() {
     '<button class="toggle' + (timerOn ? ' on' : '') + '" data-a="restToggle" aria-pressed="' + timerOn + '"><span class="knob"></span>Таймер</button></div>';
   if (L.restored) h += '<p class="muted small" style="margin-top:10px">Черновик восстановлен. <button class="link" data-a="resetLog">Начать заново</button></p>';
   h += '<div class="grid2" style="margin-top:16px"><label class="f"><span>Дата</span><input class="in" type="date" data-b="log:date" value="' + esc(L.date) + '" max="' + today() + '"></label>' +
-    '<label class="f"><span>Длительность</span><div class="unit" data-u="мин"><input class="in" type="number" inputmode="numeric" min="1" max="600" data-b="log:duration" value="' + esc(L.duration) + '" placeholder="' + (ad ? ad.min : '60') + '"></div></label></div>' + durHint(L, ad) +
-    '<label class="f" style="margin-top:12px"><span>Вес тела, кг <span class="muted">· если взвешивался</span></span><input class="in" type="text" inputmode="decimal" maxlength="6" data-b="log:bodyWeight" value="' + esc(L.bodyWeight || '') + '" placeholder="' + esc(lastBw() ? kg(lastBw()) : '') + '"></label>';
-  var preOpen = L.preOpen || L.sleep || L.energy;
-  h += '<div class="pre"><button class="link" data-a="togglePre" aria-expanded="' + !!preOpen + '"><span>Самочувствие до тренировки <span class="muted">· по желанию</span></span><span aria-hidden="true">' + (preOpen ? '▴' : '▾') + '</span></button>' +
-    (preOpen ? '<div style="margin-top:12px"><p class="muted small" style="margin-bottom:8px">Сон прошлой ночью, 1–5</p>' + segBtns('sleep', 1, 5, L.sleep) + '</div>' +
+    '<label class="f"><span>Длительность</span><div class="unit" data-u="мин"><input class="in" type="number" inputmode="numeric" min="1" max="600" data-b="log:duration" value="' + esc(L.duration) + '" placeholder="' + (ad ? ad.min : '60') + '"></div></label></div>' + durHint(L, ad);
+  var preOpen = L.preOpen || L.sleep || L.energy || L.bodyWeight;
+  var preSum = [L.bodyWeight ? kg(num(String(L.bodyWeight).replace(',', '.'))) + ' кг' : '', L.sleep ? 'сон ' + L.sleep : '', L.energy ? 'энергия ' + L.energy : ''].filter(String).join(' · ');
+  h += '<div class="pre"><button class="link" data-a="togglePre" aria-expanded="' + !!preOpen + '"><span>Вес тела и самочувствие <span class="muted">· ' + (preSum ? esc(preSum) : 'по желанию') + '</span></span><span aria-hidden="true">' + (preOpen ? '▴' : '▾') + '</span></button>' +
+    (preOpen ? '<label class="f" style="margin-top:12px"><span>Вес тела, кг <span class="muted">· если взвешивался</span></span><input class="in" type="text" inputmode="decimal" maxlength="6" data-b="log:bodyWeight" value="' + esc(L.bodyWeight || '') + '" placeholder="' + esc(lastBw() ? kg(lastBw()) : '') + '"></label>' +
+      '<div style="margin-top:12px"><p class="muted small" style="margin-bottom:8px">Сон прошлой ночью, 1–5</p>' + segBtns('sleep', 1, 5, L.sleep) + '</div>' +
       '<div style="margin-top:14px"><p class="muted small" style="margin-bottom:8px">Энергия сейчас, 1–5</p>' + segBtns('energy', 1, 5, L.energy) + '</div>' +
       (L.sleep && L.sleep <= 2 || L.energy && L.energy <= 2 ? '<p class="muted small" style="margin-top:10px">Если совсем без сил, можно сегодня снизить веса на 10% или сделать на подход меньше. Это нормально.</p>' : '') : '') + '</div>';
   if (d.plan.length > 1) {
@@ -1681,7 +1734,8 @@ function logView() {
   }
   var doneCount = 0, total = 0;
   L.blocks.forEach(function (b) { b.sets.forEach(function (s) { total++; if (s.done) doneCount++; }); });
-  h += '<p class="muted small" style="margin-top:14px">Отмечай подход галочкой. Пустой подход заполнится прошлым результатом. Запас: сколько повторов еще мог сделать, 0 = отказ. Разминка в статистику не идет.' + (total ? ' Сделано ' + doneCount + ' из ' + total + '.' : '') + '</p>';
+  h += '<div class="loghint"><span>' + (total ? 'Сделано <b>' + doneCount + '</b> из ' + total : '') + '</span><button class="link small" data-a="toggle" data-id="loghelp">' + (S.open.loghelp ? 'Скрыть подсказку' : 'Как записывать?') + '</button></div>' +
+    (S.open.loghelp ? '<p class="muted small" style="margin-top:6px">Отмечай подход ✓ сразу после него. Пустое поле возьмет прошлый результат. «Запас»: сколько повторов еще мог сделать, 0 = отказ. Нажми на номер подхода, чтобы добавить пометку или дроп-сет. Разминка в статистику не идет.</p>' : '');
   var openSS = '';
   L.blocks.forEach(function (b, bi) {
     var ss = blockSS(b);
@@ -1707,8 +1761,7 @@ function logView() {
       (b.orig ? '<div class="swapnote">вместо «' + esc(b.orig) + '»</div>' : '') +
       (target ? '<div class="lx-target">' + esc(target) + '</div>' : '') + '</div>' +
       '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">' +
-      (last ? '<button class="link small" data-a="copyLast" data-i="' + bi + '">Повторить</button>' : '') +
-      (b.plan ? '<button class="link small" style="color:var(--muted)" data-a="openSwap" data-i="' + bi + '">Заменить</button>' : '') + '</div>' +
+      (last ? '<button class="link small" data-a="copyLast" data-i="' + bi + '">Повторить</button>' : '') + '</div>' +
       (b.extra ? '<button class="icon-btn" data-a="delBlock" data-i="' + bi + '" aria-label="Убрать упражнение">✕</button>' : '') + '</div>';
     if (b.plan && b.plan.note) h += '<div class="lx-note">' + esc(b.plan.note) + '</div>';
     if (hitTop(last, b.plan)) h += '<div class="upnote"><span aria-hidden="true">↑</span><span>В прошлый раз все подходы выполнены по плану или больше. Сегодня добавь вес' + (b.plan.step ? ': +' + esc(String(b.plan.step).replace(/^\+/, '')) : '') + '</span></div>';
@@ -1739,23 +1792,37 @@ function logView() {
         '<select class="in rir' + (rv === '' ? ' empty' : '') + '" data-c="setRir" data-i="' + bi + '" data-j="' + si + '" aria-label="Запас повторов, подход ' + (si + 1) + (tRir ? ', по плану ' + esc(tRir) : '') + '">' + opts + '</select>' +
         '<button class="check' + (s.done ? ' on' : '') + '" data-a="doneSet" data-i="' + bi + '" data-j="' + si + '" aria-pressed="' + !!s.done + '" aria-label="Подход ' + (si + 1) + ' сделан">✓</button>' +
         (s.note ? '<div class="setnote">✎ ' + esc(s.note) + '</div>' : '') + '</div>';
+      (s.drops || []).forEach(function (z, di) {
+        h += '<div class="setrow drop"><span class="n" title="Дроп-сет">↘</span><span class="goal muted">дроп</span>' +
+          '<input class="in" inputmode="decimal" data-b="log:blocks.' + bi + '.sets.' + si + '.drops.' + di + '.w" value="' + esc(z.w) + '" placeholder="кг" aria-label="Вес, дроп-сет">' +
+          '<input class="in" inputmode="numeric" data-b="log:blocks.' + bi + '.sets.' + si + '.drops.' + di + '.r" value="' + esc(z.r) + '" placeholder="повт." aria-label="Повторы, дроп-сет">' +
+          '<span></span><button class="check x" data-a="dropDel" data-i="' + bi + '" data-j="' + si + '" data-k="' + di + '" aria-label="Убрать дроп-сет">✕</button></div>';
+      });
     });
-    h += '<div class="row" style="margin-top:10px;gap:16px;flex-wrap:wrap"><button class="link small" data-a="addSet" data-i="' + bi + '">+ подход</button><button class="link small" data-a="addWarm" data-i="' + bi + '">+ разминка</button>' +
-      (!warm.length ? '<button class="link small" style="color:var(--muted)" data-a="warmFormula" data-i="' + bi + '">разминка по формуле</button>' : '') +
-      (warm.length ? '<button class="link small" style="color:var(--muted)" data-a="delWarm" data-i="' + bi + '">− разминка</button>' : '') +
-      (b.sets.length > 1 ? '<button class="link small muted right" style="color:var(--muted)" data-a="delSet" data-i="' + bi + '" data-j="' + (b.sets.length - 1) + '">убрать последний</button>' : '') + '</div></div>';
+    var menuOn = S.open['bm' + bi];
+    h += '<div class="xfoot"><button class="link small" data-a="addSet" data-i="' + bi + '">+ подход</button>' +
+      '<button class="link small more" data-a="toggle" data-id="bm' + bi + '" aria-expanded="' + !!menuOn + '">' + (menuOn ? 'Свернуть' : 'Еще') + ' <span aria-hidden="true">' + (menuOn ? '▴' : '▾') + '</span></button></div>' +
+      (menuOn ? '<div class="xmenu">' +
+        '<button data-a="addWarm" data-i="' + bi + '">+ разминочный подход</button>' +
+        (!warm.length ? '<button data-a="warmFormula" data-i="' + bi + '">Разминка по формуле</button>' : '<button data-a="delWarm" data-i="' + bi + '">− разминочный подход</button>') +
+        (b.plan ? '<button data-a="openSwap" data-i="' + bi + '">Заменить упражнение</button>' : '') +
+        (b.sets.length > 1 ? '<button data-a="delSet" data-i="' + bi + '" data-j="' + (b.sets.length - 1) + '">Убрать последний подход</button>' : '') + '</div>' : '') + '</div>';
   });
   if (openSS) h += '</div>';
   h += '<button class="btn block" style="margin-top:16px" data-a="addBlock">+ Добавить упражнение</button>';
 
   var areas = (S.data.painAreasList || []);
-  h += '<section class="sec"><h2>После тренировки <span class="muted small" style="font-weight:400">· по желанию</span></h2>' +
-    '<div style="margin-top:16px"><p class="muted small" style="margin-bottom:8px">Тяжесть тренировки, RPE: 1 очень легко, 10 предел</p>' + segBtns('rpe', 1, 10, L.rpe) + '</div>' +
+  var afterOn = S.open.after || L.rpe || L.feelAfter || L.painOn || String(L.comment || '').trim();
+  var afterSum = [L.rpe ? 'RPE ' + L.rpe : '', L.feelAfter ? 'после ' + L.feelAfter + '/5' : '', L.painOn ? 'боль' : '', String(L.comment || '').trim() ? 'комментарий' : ''].filter(String).join(' · ');
+  h += '<section class="sec"><button class="fold" data-a="toggle" data-id="after" aria-expanded="' + !!afterOn + '"><span><b>Как прошло</b><span class="muted small"> · ' + (afterSum ? esc(afterSum) : 'тяжесть, боль, комментарий тренеру') + '</span></span><span aria-hidden="true">' + (afterOn ? '▴' : '▾') + '</span></button>';
+  if (afterOn) h += '<div style="margin-top:16px"><p class="muted small" style="margin-bottom:8px">Тяжесть тренировки, RPE: 1 очень легко, 10 предел</p>' + segBtns('rpe', 1, 10, L.rpe) + '</div>' +
     '<div style="margin-top:16px"><p class="muted small" style="margin-bottom:8px">Самочувствие после, 1 разбит, 5 отлично</p>' + segBtns('feelAfter', 1, 5, L.feelAfter) + '</div>' +
     '<div style="margin-top:16px"><div class="seg"><button type="button" class="' + (!L.painOn ? 'on' : '') + '" data-a="pain" data-v="0">Без боли</button><button type="button" class="' + (L.painOn ? 'on' : '') + '" data-a="pain" data-v="1">Была боль или дискомфорт</button></div>' +
     (L.painOn ? '<div class="chips2" role="group" aria-label="Где болело">' + areas.map(function (a) { var on = (L.painAreas || []).indexOf(a) >= 0; return '<button type="button" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '" data-a="painArea" data-v="' + esc(a) + '">' + esc(a) + '</button>'; }).join('') + '</div>' +
-      '<input class="in" style="margin-top:8px" data-b="log:pain" value="' + esc(L.pain) + '" placeholder="Подробнее: в каком упражнении, как болело">' : '') + '</div>' +
-    '<label class="f" style="margin-top:16px"><span>Комментарий тренеру</span><textarea class="in" data-b="log:comment" placeholder="Что было тяжело, что получилось, вопросы">' + esc(L.comment) + '</textarea></label></section>';
+      '<input class="in" style="margin-top:8px" data-b="log:pain" value="' + esc(L.pain) + '" placeholder="Подробнее: в каком упражнении, как болело">' +
+      '<p class="muted tiny" style="margin-top:6px">Попадет в «Травмы и ограничения». Через неделю бот спросит, прошло ли.</p>' : '') + '</div>' +
+    '<label class="f" style="margin-top:16px"><span>Комментарий тренеру</span><textarea class="in" data-b="log:comment" placeholder="Что было тяжело, что получилось, вопросы">' + esc(L.comment) + '</textarea></label>';
+  h += '</section>';
 
   h += '<div class="savebar"><div id="restbar" class="restbar" hidden><div class="rest-fill"></div><span class="rest-t"></span>' +
     '<button type="button" data-a="restAdj" data-v="-15">−15</button><button type="button" data-a="restAdj" data-v="15">+15</button><button type="button" data-a="restSkip">Пропустить</button></div>' +
@@ -1777,7 +1844,8 @@ function logView() {
       '<div class="qchips">' + ['полная амплитуда', 'неполная амплитуда', 'пауза внизу', 'медленный негатив', 'со страховкой', 'читинг', 'дискомфорт'].map(function (q) {
         return '<button type="button" data-a="noteChip" data-v="' + esc(q) + '">' + esc(q) + '</button>';
       }).join('') + '</div>' +
-      '<div class="row" style="gap:10px">' + (nb.sets[ne.si].note ? '<button class="btn danger" data-a="noteDel">Удалить</button>' : '') +
+      '<button class="btn block" data-a="dropAdd">↘ Добавить дроп-сет к этому подходу</button>' +
+      '<div class="row" style="gap:10px">' + (nb.sets[ne.si].note ? '<button class="btn danger" data-a="noteDel">Удалить пометку</button>' : '') +
       '<button class="btn primary grow" data-a="noteSave">Сохранить</button></div></div></div>';
   }
   return h;
@@ -1814,7 +1882,12 @@ function collectSets(L) {
     b.sets.forEach(function (s) {
       var r = parseInt(String(s.r).replace(/\D/g, ''), 10);
       var w = num(s.w);
-      if (r > 0) out.push({ exercise: name, weight: w > 0 ? w : 0, reps: r, rir: s.rir === '' || s.rir === undefined ? '' : +s.rir, note: s.note || '' });
+      if (!(r > 0)) return;
+      out.push({ exercise: name, weight: w > 0 ? w : 0, reps: r, rir: s.rir === '' || s.rir === undefined ? '' : +s.rir, note: s.note || '' });
+      (s.drops || []).forEach(function (z) {
+        var zr = parseInt(String(z.r).replace(/\D/g, ''), 10), zw = num(z.w);
+        if (zr > 0) out.push({ exercise: name, weight: zw > 0 ? zw : 0, reps: zr, drop: true });
+      });
     });
   });
   return out;
@@ -1975,14 +2048,148 @@ function coachClientView() {
   h += shareLink ? '<div class="linkbox"><input class="in" id="clientLink" readonly value="' + esc(shareLink) + '" aria-label="Личная ссылка клиента"><button class="btn sm" data-a="copyLink">Копировать</button>' +
     '<a class="btn sm" href="https://t.me/share/url?url=' + encodeURIComponent(shareLink) + '&text=' + encodeURIComponent(c.botLink ? 'Твой дневник тренировок. Открой ссылку и нажми «Запустить»' : 'Твой дневник тренировок: план, отчеты и статистика') + '" target="_blank" rel="noopener">Telegram</a></div>'
     : '<p class="muted small" style="margin-top:12px">Ссылка появится, когда скрипт будет развернут как веб-приложение. Ключ клиента: ' + esc(c.token) + '</p>';
-  var tabs = [['reports', 'Отчеты'], ['plan', 'План'], ['stats', 'Прогресс'], ['profile', 'Профиль']];
+  var tabs = [['reports', 'Отчеты'], ['plan', 'План'], ['stats', 'Прогресс'], ['health', 'Здоровье' + ((d.injuries || []).some(function (x) { return x.status === 'active'; }) ? ' •' : '')], ['profile', 'Профиль']];
   h += '<div class="tabs" role="tablist">' + tabs.map(function (t) { return '<button role="tab" class="' + (S.coachTab === t[0] ? 'on' : '') + '" data-a="tab" data-v="' + t[0] + '" aria-selected="' + (S.coachTab === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>';
   h += '<div style="margin-top:22px">';
   if (S.coachTab === 'reports') h += historyView(d, S.A, true);
   else if (S.coachTab === 'plan') h += planEditor();
   else if (S.coachTab === 'stats') h += statsView(d, S.A);
+  else if (S.coachTab === 'health') h += healthTab();
   else h += profileView();
   return h + '</div>';
+}
+
+/* ════════════ Здоровье: травмы, анкета, телефон ════════════ */
+var INJ_ST = [['active', 'Беспокоит сейчас'], ['old', 'Было, сейчас ок'], ['healed', 'Прошло']];
+function syncTz() {
+  try { var tz = Intl.DateTimeFormat().resolvedOptions().timeZone; if (tz && settings().tz !== tz && S.mode === 'client' && S.token) saveSetting({ tz: tz }, true); } catch (e) {}
+}
+function sinceText(v) {
+  if (!v) return '';
+  var p = String(v).split('-');
+  if (p.length === 1) return p[0] + ' г.';
+  var m = MONTHS[+p[1] - 1] || '';
+  var ago = diffDays(p[0] + '-' + p[1] + '-01', today());
+  var rel = ago < 45 ? 'недавно' : ago < 330 ? Math.round(ago / 30) + ' мес. назад' : Math.round(ago / 365) + ' ' + plural(Math.round(ago / 365), 'год', 'года', 'лет') + ' назад';
+  return (p.length === 3 ? +p[2] + ' ' + MONTHS_GEN[+p[1] - 1] + ' ' + p[0] : m + ' ' + p[0]) + ', ' + rel;
+}
+function injSummary(d) {
+  var a = (d.injuries || []).filter(function (x) { return x.status === 'active'; }).length, all = (d.injuries || []).length;
+  return all ? (a ? 'Беспокоит: ' + a + '. ' : '') + 'Всего записей: ' + all : 'Пока ничего не отмечено';
+}
+function injItem(x, coach) {
+  var st = { active: ['crit', 'беспокоит'], old: ['', 'было раньше'], healed: ['ok', 'прошло'] }[x.status] || ['', x.status];
+  var h = '<div class="item"><div class="item-head"><div class="grow"><b>' + esc(x.area || 'Другое') + '</b>' + (x.what ? '<span class="muted"> · ' + esc(x.what) + '</span>' : '') +
+    '<div class="muted small" style="margin-top:2px">' + (x.since ? 'с ' + esc(sinceText(x.since)) : 'дата не указана') + (x.healedAt ? ', прошло ' + dLong(x.healedAt) : '') + (x.source ? ' · ' + esc(x.source) : '') + '</div></div>' +
+    '<span class="chip ' + st[0] + '">' + st[1] + '</span></div>';
+  if (x.note && S.open['inj' + x.id]) h += '<p class="small muted" style="margin-top:8px;white-space:pre-wrap">' + esc(x.note) + '</p>';
+  h += '<div class="row" style="margin-top:8px;gap:14px;flex-wrap:wrap">' +
+    (x.status !== 'healed' && !coach ? '<button class="link small" data-a="injStatus" data-id="' + esc(x.id) + '" data-v="healed">Прошло</button>' : '') +
+    (x.status === 'healed' && !coach ? '<button class="link small" data-a="injStatus" data-id="' + esc(x.id) + '" data-v="active">Снова беспокоит</button>' : '') +
+    '<button class="link small" style="color:var(--muted)" data-a="injEdit" data-id="' + esc(x.id) + '">Изменить</button>' +
+    (x.note ? '<button class="link small" style="color:var(--muted)" data-a="toggle" data-id="inj' + esc(x.id) + '">' + (S.open['inj' + x.id] ? 'Скрыть историю' : 'История') + '</button>' : '') +
+    (coach ? '<button class="link small right" style="color:var(--danger-fg)" data-a="injDel" data-id="' + esc(x.id) + '">' + (S.confirmDel === 'inj' + x.id ? 'Точно удалить?' : 'Удалить') + '</button>' : '') + '</div></div>';
+  return h;
+}
+function injForm(f, areas) {
+  return '<div class="card" style="margin-top:12px"><b>' + (f.id ? 'Изменить запись' : 'Новая запись') + '</b>' +
+    '<p class="muted small" style="margin:10px 0 6px">Где</p><div class="chips2" style="margin-top:0">' + areas.map(function (a) { return '<button type="button" class="' + (f.area === a ? 'on' : '') + '" data-a="injArea" data-v="' + esc(a) + '">' + esc(a) + '</button>'; }).join('') + '</div>' +
+    '<label class="f" style="margin-top:12px"><span>Что случилось</span><input class="in" maxlength="300" data-b="inj:what" value="' + esc(f.what || '') + '" placeholder="Например: перелом, растяжение, ноет при приседе"></label>' +
+    '<label class="f" style="margin-top:12px"><span>Когда началось <span class="muted">· примерно</span></span><input class="in" type="month" data-b="inj:since" value="' + esc(String(f.since || '').slice(0, 7)) + '" max="' + today().slice(0, 7) + '"></label>' +
+    '<div class="qchips" style="margin-top:8px">' + [['Сейчас', 0], ['Полгода назад', 6], ['Год назад', 12], ['2 года назад', 24], ['Давно', 60]].map(function (q) { return '<button type="button" data-a="injAgo" data-v="' + q[1] + '">' + q[0] + '</button>'; }).join('') + '</div>' +
+    '<p class="muted small" style="margin:12px 0 6px">Сейчас</p><div class="opts">' + INJ_ST.map(function (o) { return '<button type="button" class="opt' + ((f.status || 'active') === o[0] ? ' on' : '') + '" data-a="injSt" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>' +
+    '<div class="row" style="margin-top:14px;gap:10px"><button class="btn ghost" data-a="injCancel">Отмена</button><button class="btn primary grow" data-a="injSave"' + (S.busy ? ' disabled' : '') + '>Сохранить</button></div></div>';
+}
+function injuriesView(d, coach) {
+  var list = d.injuries || [], areas = (d.painAreasList || []);
+  var h = coach ? '' : '<div class="row" style="margin-top:2px"><button class="icon-btn" data-a="back" aria-label="Назад">‹</button><h2 class="grow">Травмы и ограничения</h2></div>' +
+    '<p class="muted small" style="margin-top:8px">Все, что важно знать тренеру: старые травмы, операции, то, что болит сейчас. Боль из тренировок попадает сюда сама.</p>';
+  h += '<div class="' + (coach ? '' : 'sec') + '">';
+  if (S.injForm) h += injForm(S.injForm, areas);
+  else h += '<button class="btn block" data-a="injNew">+ Добавить ' + (coach ? 'травму или ограничение' : 'травму, операцию или ограничение') + '</button>';
+  if (!list.length) h += '<p class="muted" style="margin-top:16px">Записей пока нет.</p>';
+  else {
+    var act = list.filter(function (x) { return x.status === 'active'; }), rest = list.filter(function (x) { return x.status !== 'active'; });
+    if (act.length) h += '<div class="sec-head" style="margin-top:22px"><h3>Беспокоит сейчас</h3></div><div class="list">' + act.map(function (x) { return injItem(x, coach); }).join('') + '</div>';
+    if (rest.length) h += '<div class="sec-head" style="margin-top:22px"><h3>Было раньше</h3></div><div class="list">' + rest.map(function (x) { return injItem(x, coach); }).join('') + '</div>';
+  }
+  return h + '</div>';
+}
+function phoneField(val, chg) {
+  return '<label class="f" style="margin-top:12px"><span>Телефон <span class="muted">· по желанию, для связи</span></span><div class="row" style="gap:8px"><input class="in grow" type="tel" inputmode="tel" maxlength="20" data-c="' + chg + '" value="' + esc(val || '') + '" placeholder="+7…">' +
+    (TG && TG.requestContact ? '<button class="btn sm" type="button" data-a="phoneTg">Из Telegram</button>' : '') + '</div></label>';
+}
+var IK = [['goal', 'Чего хочешь добиться', 'Например: минус 8 кг к лету, подтянуться 10 раз, убрать боль в спине'],
+  ['sport', 'Опыт', 'Чем занимался раньше, сколько уже тренируешься, с тренером или сам'],
+  ['where', 'Где будешь тренироваться', 'Зал (какой), дом (что есть из инвентаря), улица'],
+  ['days', 'Сколько раз в неделю и когда', 'Например: 3 раза, пн-ср-пт вечером, по 60–75 минут'],
+  ['health', 'Здоровье', 'Давление, сердце, операции, хронические болезни, что запретил врач'],
+  ['meds', 'Лекарства и добавки', 'Что принимаешь сейчас'],
+  ['food', 'Питание', 'Сколько раз ешь, что обычно, есть ли ограничения'],
+  ['work', 'Работа, сон, активность', 'Сидячая или на ногах, сколько шагов, сколько спишь'],
+  ['extra', 'Что еще важно знать', 'Любые пожелания, страхи, что не нравится']];
+function openIntake() { var d = S.data, a = d.intake || {}; S.ik = {}; IK.forEach(function (q) { S.ik[q[0]] = a[q[0]] || ''; }); S.ik.injuries = []; S.ik.phone = d.client.phone || ''; S.injForm = null; S.prevView = S.view !== 'intake' ? S.view : S.prevView; S.view = 'intake'; }
+function intakeView() {
+  var d = S.data, k = S.ik, areas = d.painAreasList || [];
+  var h = '<div class="row" style="margin-top:2px"><button class="icon-btn" data-a="back" aria-label="Назад">‹</button><h2 class="grow">Анкета</h2></div>' +
+    '<p class="muted small" style="margin-top:8px">Ответы видит только ' + esc(d.coachName) + '. Пиши как удобно, можно коротко. Пустые поля можно пропустить.</p><div class="stack sec" style="margin-top:18px">';
+  IK.forEach(function (q, i) {
+    h += '<label class="f"><span>' + q[1] + '</span><textarea class="in" rows="2" maxlength="1500" data-b="ik:' + q[0] + '" placeholder="' + esc(q[2]) + '">' + esc(k[q[0]]) + '</textarea></label>';
+    if (q[0] === 'days') {
+      var known = (d.injuries || []);
+      h += '<div class="f"><span class="flabel">Травмы и операции</span>' +
+        (known.length ? '<p class="muted small" style="margin-bottom:8px">Уже записано: ' + known.map(function (x) { return esc((x.area || '') + (x.what ? ' (' + x.what + ')' : '')); }).join(', ') + '</p>' : '') +
+        k.injuries.map(function (x, j) { return '<div class="injrow"><span class="grow">' + esc(x.area || '') + (x.what ? ' · ' + esc(x.what) : '') + (x.since ? ' · ' + esc(sinceText(x.since)) : '') + '</span><button class="icon-btn" data-a="ikInjDel" data-v="' + j + '" aria-label="Убрать">✕</button></div>'; }).join('') +
+        (S.injForm ? injForm(S.injForm, areas) : '<button class="btn block" type="button" data-a="injNew">+ Добавить травму или операцию</button>') + '</div>';
+    }
+  });
+  h += '<div class="f"><span class="flabel">Телефон <span class="muted">· по желанию</span></span>' + phoneField(k.phone, 'ikPhone').replace('<label class="f" style="margin-top:12px"><span>Телефон <span class="muted">· по желанию, для связи</span></span>', '<label class="f">') + '</div>';
+  h += '</div><div class="sec"><button class="btn primary block" data-a="intakeSave"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'Отправляю…' : 'Отправить тренеру') + '</button></div>';
+  return h;
+}
+/* Группы мышц по названию упражнения */
+var MUSCLE_RULES = [
+  [/разводк\S*.*(сторон|наклон|сидя|стоя)|разведени\S*.*(сторон|наклон)/, ['Плечи']], [/разводк/, ['Грудь']],
+  [/обратн\S* бабочк|разведени|махи?\b|мах |face ?pull|к лицу|задн\S* дельт|протяжк|к подбородку/, ['Плечи']],
+  [/жим ног|гакк/, ['Квадрицепс', 'Ягодицы']], [/разгибани\S* ног/, ['Квадрицепс']], [/сгибани\S* ног/, ['Бицепс бедра']],
+  [/румынск|мертв|гуд ?морн/, ['Бицепс бедра', 'Ягодицы']], [/станов/, ['Спина', 'Бицепс бедра', 'Ягодицы']],
+  [/присед|выпад|болгарск|зашагив|сплит/, ['Квадрицепс', 'Ягодицы']], [/ягодич|ягодиц|мост|отведени|кикбек/, ['Ягодицы']],
+  [/гиперэкст/, ['Спина', 'Ягодицы']], [/икр|носк/, ['Икры']], [/пресс|скручив|планк|подъем\S* ног|ролик|вакуум/, ['Пресс']],
+  [/подтяг|тяга|пуловер|гребл/, ['Спина']], [/брусь/, ['Грудь', 'Трицепс']],
+  [/жим узк|узким хват|французск|трицепс|разгибани|от скамь/, ['Трицепс']], [/сгибани|бицепс|молот/, ['Бицепс']],
+  [/жим (стоя|сидя)|армейск|над голов|арнольд|жим вверх|плеч/, ['Плечи']], [/жим|бабочк|сведени|кроссовер|пек|отжимани|груд/, ['Грудь']]];
+var MUSCLES = ['Грудь', 'Спина', 'Плечи', 'Бицепс', 'Трицепс', 'Квадрицепс', 'Бицепс бедра', 'Ягодицы', 'Икры', 'Пресс'];
+function muscleOf(name) { var n = exKey(name); for (var i = 0; i < MUSCLE_RULES.length; i++) if (MUSCLE_RULES[i][0].test(n)) return MUSCLE_RULES[i][1]; return null; }
+function musclesBlock(A) {
+  var from = addDays(today(), -6), cnt = {}, unknown = {};
+  A.sessions.forEach(function (s) {
+    if (s.date < from) return;
+    (s._groups || []).forEach(function (g) { var m = muscleOf(g.name); if (!m) { unknown[g.name] = 1; return; } m.forEach(function (x) { cnt[x] = (cnt[x] || 0) + g.sets.length; }); });
+  });
+  var keys = MUSCLES.filter(function (m) { return cnt[m]; });
+  var h = '<section class="sec"><div class="sec-head"><h2>Подходы на мышцу</h2><span class="muted small">за 7 дней</span></div>';
+  if (!keys.length) return h + '<p class="muted">Появится после первой тренировки на этой неделе.</p></section>';
+  h += '<div class="mus">' + keys.map(function (m) {
+    var v = cnt[m], w = Math.min(100, v / 24 * 100), zone = v < 10 ? 'low' : v <= 20 ? 'ok' : 'hi';
+    return '<div class="mrow"><span>' + m + '</span><div class="mbar"><i class="' + zone + '" style="width:' + w + '%"></i><b style="left:' + (10 / 24 * 100) + '%"></b><b style="left:' + (20 / 24 * 100) + '%"></b></div><span class="num">' + v + '</span></div>';
+  }).join('') + '</div><p class="muted tiny" style="margin-top:8px">Рабочие подходы без разминки и дропов. Отметки: 10 и 20 подходов, обычный ориентир для роста мышц.' +
+    (Object.keys(unknown).length ? ' Не распознаны: ' + esc(Object.keys(unknown).slice(0, 5).join(', ')) + '.' : '') + '</p></section>';
+  return h;
+}
+function healthTab() {
+  var d = S.data, c = d.client, h = '<div class="card"><b>Контакты</b><div class="kv">' +
+    (c.tgUsername ? '<span>Telegram</span><a href="https://t.me/' + encodeURIComponent(c.tgUsername) + '" target="_blank" rel="noopener">@' + esc(c.tgUsername) + '</a>' : '') +
+    (c.tgName ? '<span>Имя в Telegram</span><span>' + esc(c.tgName) + '</span>' : '') +
+    (c.phone ? '<span>Телефон</span><a href="tel:' + esc(c.phone) + '">' + esc(c.phone) + '</a>' : '<span>Телефон</span><span class="muted">не оставил</span>') +
+    (c.lastSeen ? '<span>Последний вход</span><span>' + esc(ago(c.lastSeen.slice(0, 10))) + '</span>' : '') +
+    (c.connectedAt ? '<span>Подключил бота</span><span>' + dLong(c.connectedAt) + '</span>' : '') +
+    (c.tgLang ? '<span>Язык Telegram</span><span>' + esc(c.tgLang) + (c.tgPremium ? ', Premium' : '') + '</span>' : '') +
+    (c.tgBio ? '<span>О себе</span><span>' + esc(c.tgBio) + '</span>' : '') + '</div></div>';
+  h += '<section class="sec"><div class="sec-head"><h2>Травмы и ограничения</h2></div>' + injuriesView(d, true) + '</section>';
+  h += '<section class="sec"><div class="sec-head"><h2>Анкета</h2>' + (d.intake ? '<span class="muted small">' + dLong(d.intake.date) + '</span>' : '') + '</div>';
+  if (!d.intake) h += '<p class="muted">Клиент еще не заполнил анкету. Бот предлагает ее новым клиентам, а в приложении висит карточка на главной.</p>';
+  else h += '<div class="list">' + IK.filter(function (q) { return d.intake[q[0]]; }).map(function (q) { return '<div class="item"><p class="muted small">' + q[1] + '</p><p style="margin-top:4px;white-space:pre-wrap">' + esc(d.intake[q[0]]) + '</p></div>'; }).join('') + '</div>';
+  return h + '</section>';
 }
 
 /* ════════════ Вопросы недели ════════════ */
@@ -2406,7 +2613,7 @@ function openClientBundle(d, tab) {
   if (tab) S.coachTab = tab;
   S.planDraft = draftFromPlan(d.plan);
   S.prof = { name: d.client.name, perWeek: d.client.perWeek, startDate: d.client.startDate, note: d.client.note, active: d.client.active, paidUntil: d.client.paidUntil || '', profile: clone(d.client.profile || {}) };
-  S.comments = {}; S.confirmDel = null;
+  S.comments = {}; S.confirmDel = null; S.injForm = null;
 }
 
 /* ════════════ Действия ════════════ */
@@ -2435,7 +2642,8 @@ var ACT = {
     var tg = S.onb.t && S.onb.t.kind && S.onb.t.value && S.onb.t.date ? withStart(S.onb.t) : undefined;
     busyRun(api('clientSaveSettings', S.token, patch).then(function () { return api('clientSaveProfile', S.token, Object.assign({}, prof, tg ? { target: tg } : {})); }), function (d) {
       setData(d); S.onb = null; S.view = 'home'; applyTheme(); haptic('success');
-      toast('Готово. Настройки всегда под шестеренкой');
+      if (!d.intake) { openIntake(); toast('Осталась короткая анкета для тренера'); }
+      else toast('Готово. Настройки всегда под шестеренкой');
     });
   },
   pickClient: function (el) { S.token = S.who.clients[+el.dataset.v].token; S.view = 'home'; bootClient(); },
@@ -2460,6 +2668,41 @@ var ACT = {
   pain: function (el) { S.log.painOn = el.dataset.v === '1'; saveDraft(); render(); },
   addSet: function (el) { var b = S.log.blocks[+el.dataset.i]; var l = b.sets[b.sets.length - 1]; b.sets.push({ w: l ? l.w : '', r: '', done: false }); saveDraft(); render(); },
   noop: function () {},
+  openIntake: function () { openIntake(); render(); window.scrollTo(0, 0); },
+  intakeLater: function () { store.set('mt_intake_later', 1); render(); },
+  openInjuries: function () { S.prevView = S.view; S.view = 'injuries'; S.injForm = null; render(); window.scrollTo(0, 0); },
+  injNew: function () { S.injForm = { area: '', what: '', since: '', status: S.view === 'intake' ? 'old' : 'active' }; render(); },
+  injEdit: function (el) { var x = (S.data.injuries || []).filter(function (r) { return r.id === el.dataset.id; })[0]; if (!x) return; S.injForm = clone(x); render(); window.scrollTo(0, 0); },
+  injCancel: function () { S.injForm = null; render(); },
+  injArea: function (el) { S.injForm.area = S.injForm.area === el.dataset.v ? '' : el.dataset.v; render(); },
+  injSt: function (el) { S.injForm.status = el.dataset.v; render(); },
+  injAgo: function (el) { var n = +el.dataset.v, t = today(); S.injForm.since = n ? ymAdd(t.slice(0, 7), -n) : t.slice(0, 7); render(); },
+  injSave: function () {
+    var f = S.injForm; if (!f.area && !String(f.what || '').trim()) { toast('Выбери место или опиши, что случилось', true); return; }
+    if (S.view === 'intake' && S.mode === 'client') { S.ik.injuries.push(clone(f)); S.injForm = null; render(); return; }
+    var p = S.mode === 'coach' ? api('coachSaveInjury', S.pw, S.data.client.id, f) : api('clientSaveInjury', S.token, f);
+    busyRun(p, function (d) { setData(d); S.injForm = null; toast('Сохранено'); });
+  },
+  injStatus: function (el) { busyRun(api('clientInjuryStatus', S.token, el.dataset.id, el.dataset.v), function (d) { setData(d); haptic('light'); toast(el.dataset.v === 'healed' ? 'Отлично! Отметил, что прошло' : 'Понял. Тренер увидит'); }); },
+  injDel: function (el) { var id = el.dataset.id; if (S.confirmDel !== 'inj' + id) { S.confirmDel = 'inj' + id; render(); return; } busyRun(api('coachDeleteInjury', S.pw, S.data.client.id, id), function (d) { setData(d); S.confirmDel = null; }); },
+  ikInjDel: function (el) { S.ik.injuries.splice(+el.dataset.v, 1); render(); },
+  intakeSave: function () {
+    var k = S.ik, any = IK.some(function (q) { return String(k[q[0]] || '').trim(); }) || k.injuries.length;
+    if (!any) { toast('Ответь хотя бы на один вопрос', true); return; }
+    var payload = { injuries: k.injuries }; IK.forEach(function (q) { payload[q[0]] = String(k[q[0]] || '').trim(); });
+    var ph = String(k.phone || '').trim(), p = api('clientSaveIntake', S.token, payload);
+    if (ph !== (S.data.client.phone || '')) p = p.then(function () { return api('clientSaveProfile', S.token, { phone: ph }); });
+    busyRun(p, function (d) { setData(d); S.view = 'home'; S.prevView = null; haptic('success'); toast('Анкета отправлена тренеру'); window.scrollTo(0, 0); });
+  },
+  phoneTg: function () {
+    try {
+      TG.requestContact(function (ok) {
+        if (!ok) { toast('Можно вписать номер вручную'); return; }
+        toast('Номер отправлен. Появится через минуту');
+        setTimeout(function () { api('clientLoad', S.token).then(function (d) { setData(d); if (S.ik) S.ik.phone = d.client.phone || S.ik.phone; render(); }); }, 70000);
+      });
+    } catch (e) { toast('Не получилось. Впиши номер вручную', true); }
+  },
   openPult: function () { S.coachView = 'pult'; S.all = null; render(); api('coachAll', S.pw).then(function (a) { S.all = a; render(); }).catch(function (e) { toast(errText(e), true); }); window.scrollTo(0, 0); },
   draftCmt: function (el) { var s = S.A.sessions.filter(function (x) { return x.id === el.dataset.id; })[0]; if (!s) return; S.comments[s.id] = draftComment(S.data, S.A, s); render(); toast('Черновик готов. Поправь под себя'); },
   praiseGo: function (el) {
@@ -2571,7 +2814,7 @@ var ACT = {
   cProfPick: function (el) { var pr = S.prof.profile = S.prof.profile || {}, k = el.dataset.k; pr[k] = pr[k] === el.dataset.v ? '' : el.dataset.v; render(); },
   profPick: function (el) { var p = {}; p[el.dataset.k] = el.dataset.v === (S.data.client.profile || {})[el.dataset.k] ? '' : el.dataset.v; saveProfile(p); },
   onbProf: function (el) { var k = el.dataset.k; S.onb.p[k] = S.onb.p[k] === el.dataset.v ? '' : el.dataset.v; render(); },
-  togglePre: function () { S.log.preOpen = !(S.log.preOpen || S.log.sleep || S.log.energy); if (!S.log.preOpen) { S.log.sleep = null; S.log.energy = null; } saveDraft(); render(); },
+  togglePre: function () { S.log.preOpen = !(S.log.preOpen || S.log.sleep || S.log.energy || S.log.bodyWeight); if (!S.log.preOpen) { S.log.sleep = null; S.log.energy = null; S.log.bodyWeight = ''; } saveDraft(); render(); },
   painArea: function (el) { var a = S.log.painAreas = S.log.painAreas || [], v = el.dataset.v, i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); saveDraft(); render(); },
   openSwap: function (el) { S.swapEdit = { bi: +el.dataset.i }; render(); },
   swapCancel: function () { S.swapEdit = null; render(); },
@@ -2605,6 +2848,14 @@ var ACT = {
     S.log.blocks[ne.bi].sets[ne.si].note = t.value.replace(/\s+/g, ' ').trim().slice(0, 300);
     S.noteEdit = null; saveDraft(); render();
   },
+  dropAdd: function () {
+    var ne = S.noteEdit, st = S.log.blocks[ne.bi].sets[ne.si], base = num(String(st.w || '').replace(',', '.'));
+    st.drops = st.drops || [];
+    var prev = st.drops.length ? num(String(st.drops[st.drops.length - 1].w).replace(',', '.')) : base;
+    st.drops.push({ w: prev > 0 ? String(roundW(prev * 0.8)).replace(/\.0$/, '') : '', r: '' });
+    S.noteEdit = null; saveDraft(); render(); toast('Дроп-сет добавлен: вес −20%');
+  },
+  dropDel: function (el) { var st = S.log.blocks[+el.dataset.i].sets[+el.dataset.j]; (st.drops || []).splice(+el.dataset.k, 1); saveDraft(); render(); },
   noteDel: function () { var ne = S.noteEdit; S.log.blocks[ne.bi].sets[ne.si].note = ''; S.noteEdit = null; saveDraft(); render(); },
   setDur: function (el) { S.log.duration = el.dataset.v; saveDraft(); render(); },
   histMore: function (el) { S.histOpen = S.histOpen || {}; S.histOpen[el.dataset.i] = !S.histOpen[el.dataset.i]; render(); },
@@ -2796,6 +3047,8 @@ var CHG = {
     st.rir = el.value; el.classList.toggle('empty', el.value === ''); saveDraft();
   },
   setHour: function (el) { saveSetting({ hour: +el.value }, true); },
+  phoneField: function (el) { var v = el.value.trim(); api('clientSaveProfile', S.token, { phone: v }).then(function (d) { setData(d); render(); toast(v ? 'Телефон сохранен' : 'Телефон удален'); }).catch(function (e) { toast(errText(e), true); }); },
+  ikPhone: function (el) { S.ik.phone = el.value.trim(); },
   onbHour: function (el) { S.onb.s.hour = +el.value; },
   chartEx: function (el) { S.chartEx = el.value; render(); },
   copyPlan: function (el) {
@@ -2837,6 +3090,8 @@ function bind(el) {
   else if (root === 'pay') S.paySheet[path] = val;
   else if (root === 'comments') S.comments[path] = val;
   else if (root === 'meas') S.meas[path] = val;
+  else if (root === 'ik') S.ik[path] = val;
+  else if (root === 'inj') S.injForm[path] = val;
 }
 
 app.addEventListener('click', function (e) {
@@ -2906,7 +3161,7 @@ if (window.matchMedia) {
 }
 function canGoBack() {
   if (S.mode === 'coach') return S.overview && ['client', 'new', 'settings', 'library', 'pult'].indexOf(S.coachView) >= 0;
-  return !!S.data && ['plan', 'history', 'stats', 'log', 'saved', 'measure', 'settings', 'month', 'checkin'].indexOf(S.view) >= 0;
+  return !!S.data && ['plan', 'history', 'stats', 'log', 'saved', 'measure', 'settings', 'month', 'checkin', 'injuries', 'intake'].indexOf(S.view) >= 0;
 }
 function goBack() {
   if (S.mode === 'coach') {
@@ -2914,6 +3169,7 @@ function goBack() {
     else { S.coachView = 'list'; if (S.overviewStale) { loadOverview(); return; } }
   } else if (S.view === 'log') { stopRest(); S.view = S.log && S.log.id ? 'history' : 'home'; S.log = null; }
   else if (S.view === 'settings') S.view = S.prevView || 'home';
+  else if ((S.view === 'injuries' || S.view === 'intake') && S.prevView) { S.view = S.prevView; S.prevView = null; }
   else S.view = 'home';
   S.confirmDel = null; render(); window.scrollTo(0, 0);
 }
@@ -3022,7 +3278,10 @@ function settingsView() {
     '<p class="muted small" style="margin-top:8px">«Авто» берет тему из настроек телефона или Telegram.</p></section>';
   if (!coach) h += '<section class="sec"><div class="sec-head"><h3>Обо мне</h3></div>' +
     '<label class="f" style="margin-bottom:12px"><span>Как к тебе обращаться</span><input class="in" maxlength="40" data-c="nickField" value="' + esc(S.data.client.nick || '') + '" placeholder="' + esc((S.data.client.name || '').split(' ')[0]) + '"></label>' +
-    profileFields(S.data.client.profile || {}, 'profPick', 'profField') + '</section>' +
+    profileFields(S.data.client.profile || {}, 'profPick', 'profField') + phoneField(S.data.client.phone, 'phoneField') + '</section>' +
+    '<section class="sec"><div class="sec-head"><h3>Здоровье</h3></div><div class="card pad">' +
+    '<button class="setting tap" data-a="openInjuries"><div class="grow"><b>Травмы и ограничения</b><p class="muted small" style="margin-top:2px">' + injSummary(S.data) + '</p></div><span aria-hidden="true">›</span></button>' +
+    '<button class="setting tap" data-a="openIntake"><div class="grow"><b>Анкета</b><p class="muted small" style="margin-top:2px">' + (S.data.intake ? 'Заполнена ' + dLong(S.data.intake.date) + '. Можно дополнить' : 'Еще не заполнена') + '</p></div><span aria-hidden="true">›</span></button></div></section>' +
     '<section class="sec"><div class="sec-head"><h3>Цель с дедлайном</h3></div>' + targetFields(S.data, S.tgtDraft || S.data.client.target || {}, 'tgtPick', 'tgtField') + '</section>';
   if (!coach) h += '<section class="sec"><div class="sec-head"><h3>Уведомления в Telegram</h3></div>' + notifyRows(st, 'setSw', 'setHour') + '</section>';
   h += '<section class="sec"><div class="sec-head"><h3>Тренировка</h3></div>' + trainRows(st, 'setSw') + '</section>';
