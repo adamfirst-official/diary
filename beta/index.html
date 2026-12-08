@@ -1622,7 +1622,7 @@ function payBanner(d) {
     (req ? '<p class="small" style="margin-top:4px;color:var(--chalk-2)">Заявка на продление отправлена (' + esc(req.split('|')[0]) + ' мес.). ' + esc(d.coachName || 'Тренер') + ' напишет тебе.</p>'
       : '<p class="small" style="margin-top:4px;color:var(--chalk-2)">Чтобы план и отчеты шли дальше без перерыва, нажми «Продлить».</p>') +
     '<div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap">' + (req ? '' : '<button class="btn sm primary" data-a="openRenew">Продлить</button>') +
-    (tg ? '<a class="btn sm" href="https://t.me/' + encodeURIComponent(tg) + '" target="_blank" rel="noopener">Написать ' + esc(d.coachName || 'тренеру') + '</a>' : '') + '</div></section>';
+    (tg ? '<a class="btn sm" href="https://t.me/' + encodeURIComponent(tg) + '" target="_blank" rel="noopener">Написать</a>' : '') + '</div></section>';
 }
 function renewSheet() {
   return '<div class="shade" data-a="sheetClose"><div class="sheetbox" role="dialog" aria-modal="true" aria-label="Продление" data-a="noop">' +
@@ -4870,8 +4870,11 @@ function bootClient() {
   if (!S.token) return fatal('Открой личную ссылку, которую прислал тренер. В ней есть ключ доступа.');
   var c = cacheOf(S.token);
   if (c && c.client) {
-    setData(c); afterFirstData(c); applyTheme(); render();
-    freshClient(true).catch(function () { toast('Нет связи. Показаны сохраненные данные', true); });
+    // после загрузки всего кода: часть функций подключается ниже
+    setTimeout(function () {
+      try { setData(c); afterFirstData(c); applyTheme(); render(); } catch (e) { loading('Загружаю твой дневник'); }
+      freshClient(true).catch(function (e) { if (!S.data) fatal(errText(e), true); else toast('Нет связи. Показаны сохраненные данные', true); });
+    }, 0);
     return;
   }
   loading('Загружаю твой дневник');
