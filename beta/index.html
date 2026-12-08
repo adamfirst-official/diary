@@ -3513,7 +3513,8 @@ function saveSetting(patch, quiet) {
   }
   S.data.client.settings = Object.assign({}, settings(), patch);
   applyTheme(); if (!quiet) render();
-  api('clientSaveSettings', S.token, patch).then(function (d) { S.data.client.settings = d.client.settings; })
+  var seq = S.setSeq = (S.setSeq || 0) + 1;
+  api('clientSaveSettings', S.token, S.data.client.settings).then(function (d) { if (seq === S.setSeq) S.data.client.settings = d.client.settings; })
     .catch(function (e) { toast(errText(e), true); });
 }
 
