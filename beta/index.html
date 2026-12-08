@@ -721,7 +721,7 @@ input[type=date], input[type=month], input[type=time] { min-width: 0; width: 100
 .wdpick button { height: 40px; border-radius: 12px; background: var(--steel-2); border: 1px solid var(--glass-bd); color: var(--chalk-2); font: 700 13px var(--body); transition: transform .18s cubic-bezier(.3,1.4,.5,1); }
 .wdpick button:active { transform: scale(.92); }
 .wdpick button.on { background: var(--yellow); border-color: var(--yellow); color: var(--on-acc); }
-.plan-week .pd.planned { box-shadow: inset 0 0 0 1.5px var(--acc-45); }
+.plan-week .dots i.pl { background: transparent; border: 1.5px solid; width: 7px; height: 7px; }
 .plan-week .pd.today.planned { box-shadow: none; }
 .exv { display: block; font: 500 13px var(--body); color: var(--muted); margin-top: 1px; }
 .pex .exv { display: inline; margin-left: 6px; }
@@ -754,7 +754,7 @@ button { touch-action: manipulation; }
 .tipdots2 i.on { width: 16px; background: var(--yellow); }
 .plan-week .pd { color: inherit; font: inherit; cursor: pointer; transition: transform .18s cubic-bezier(.3,1.4,.5,1); }
 .plan-week .pd:active { transform: scale(.92); }
-.plan-week .pd.sel { outline: 2px solid var(--yellow); outline-offset: 1px; }
+.plan-week .pd.sel { box-shadow: inset 0 0 0 2px var(--yellow); }
 .pdx { margin-top: 10px; padding: 14px 16px; animation: unfold .25s ease; }
 </style>
 </head>
@@ -5287,6 +5287,9 @@ planView = function (d) {
     var dt = addDays(mon, i); i++;
     return '<button class="pd' + cls + (days.indexOf(i) >= 0 ? ' planned' : '') + (S.pdSel === dt ? ' sel' : '') + '" data-a="pdPick" data-v="' + dt + '">';
   }).replace(/(<button class="pd[^>]*>[\s\S]*?<span class="dots">[\s\S]*?<\/span>)<\/div>/g, '$1</button>');
+  h = h.replace(/(data-v="(\d{4}-\d\d-\d\d)">[\s\S]*?<span class="dots">)(<\/span>)/g, function (m, a, dt, z) {
+    var p = predictFor(d, dt); return p ? a + '<i class="pl" style="border-color:' + TYPES[typeOf(p)][1] + '"></i>' + z : m;
+  });
   if (S.pdSel) h = h.replace(/(<div class="plan-week">[\s\S]*?<\/button><\/div>)/, '$1' + pdDetail(d, S.pdSel));
   return h;
 };
