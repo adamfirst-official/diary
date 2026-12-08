@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>АДАМ ПЕРВЫЙ · дневник тренировок</title>
+<title>Дневник тренировок · by Адам Первый</title>
 <meta name="theme-color" content="#111113">
 <script src="https://telegram.org/js/telegram-web-app.js?59"></script>
 <script>
@@ -17,7 +17,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root, [data-theme="dark"] {
   color-scheme: dark;
@@ -721,12 +721,44 @@ input[type=date], input[type=month], input[type=time] { min-width: 0; width: 100
 .wdpick button { height: 40px; border-radius: 12px; background: var(--steel-2); border: 1px solid var(--glass-bd); color: var(--chalk-2); font: 700 13px var(--body); transition: transform .18s cubic-bezier(.3,1.4,.5,1); }
 .wdpick button:active { transform: scale(.92); }
 .wdpick button.on { background: var(--yellow); border-color: var(--yellow); color: var(--on-acc); }
-.plan-week .pd.planned { box-shadow: inset 0 0 0 1.5px var(--acc-45); }
+.plan-week .dots i.pl { background: transparent; border: 1.5px solid; width: 7px; height: 7px; }
 .plan-week .pd.today.planned { box-shadow: none; }
 .exv { display: block; font: 500 13px var(--body); color: var(--muted); margin-top: 1px; }
 .pex .exv { display: inline; margin-left: 6px; }
 .pex .exv::before { content: '· '; }
 .pickc { width: 100%; color: inherit; padding: 18px; }
+* { -webkit-tap-highlight-color: transparent; }
+.card, .xcard, button, .nav, .setrow, .exhead, .pd { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea, select { -webkit-user-select: text; user-select: text; }
+button { touch-action: manipulation; }
+.main > * { animation: none; }
+.main.fresh > * { animation: rise .35s cubic-bezier(.2,.8,.2,1) both; }
+.ring-fg { animation: none; }
+.main.fresh .ring-fg { animation: ringin 1.1s cubic-bezier(.2,.8,.2,1); }
+.glowpulse { position: fixed; inset: 0; z-index: 99; pointer-events: none; background: radial-gradient(120% 90% at 50% 50%, transparent 35%, var(--yellow) 140%); opacity: 0; animation: glowp 3.2s ease-in-out forwards; }
+@keyframes glowp { 0%, 100% { opacity: 0; } 15% { opacity: .9; } 33% { opacity: .15; } 50% { opacity: .9; } 66% { opacity: .15; } 83% { opacity: .9; } }
+.mark2 { display: flex; flex-direction: column; line-height: 1.1; }
+.mark2 b { font: 600 13px var(--display); letter-spacing: .14em; text-transform: uppercase; }
+.mark2 span { font: 600 11px var(--body); color: var(--muted); letter-spacing: .04em; margin-top: 3px; }
+.daystat { margin-top: 14px; display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-radius: 18px; background: var(--steel); border: 1px solid var(--glass-bd); }
+.daystat b { font: 700 16px var(--body); }
+.daystat span { font-size: 13px; color: var(--muted); }
+.daystat.go { background: var(--acc-10); border-color: var(--acc-30); }
+.daystat.go b { color: var(--yellow); }
+.daystat.ok b { color: var(--green); }
+.tipstrip { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 12px -20px 0; padding: 0 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.tipstrip::-webkit-scrollbar { display: none; }
+.tipsl { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; margin: 0; }
+.tipdots2 { display: flex; justify-content: center; gap: 5px; margin-top: 8px; }
+.tipdots2 i { width: 5px; height: 5px; border-radius: 3px; background: var(--bar); transition: width .3s, background .3s; }
+.tipdots2 i.on { width: 16px; background: var(--yellow); }
+.plan-week .pd { color: inherit; font: inherit; cursor: pointer; transition: transform .18s cubic-bezier(.3,1.4,.5,1); }
+.plan-week .pd:active { transform: scale(.92); }
+.plan-week .pd.sel { box-shadow: inset 0 0 0 2px var(--yellow); }
+.pdx { margin-top: 10px; padding: 14px 16px; animation: unfold .25s ease; }
+.card, .xcard, .item, .quote, .pe-day, .mcard, .kpis, .day, .paycard, .client-row, .fold, .pre, .linkbox, details.tbl, .gear, .bubble .bt, .daystat, .msg, .cbtn, .icon-btn { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+@keyframes setok { 0% { background: transparent; } 35% { background: var(--ok-bg); } 100% { background: transparent; } }
+.setrow.flash { border-radius: 14px; }
 </style>
 </head>
 <body>
@@ -4116,7 +4148,7 @@ function completeSet(bi, si, kind, fromTap) {
   if (!(parseInt(st.r, 10) > 0)) { if (fromTap) { toast('Впиши повторы', true); if (ins) ins[1].focus(); } return false; }
   if (st.done) return false;
   st.done = true; markTick(L); unlockAudio(); haptic('light'); saveDraft();
-  if (row) { row.classList.add('done', 'flash'); }
+  if (row) { row.classList.add('done', 'flash'); setTimeout(function () { row.classList.remove('flash'); }, 600); }
   if (kind === 'warm') return true;
   var cnt = app.querySelector('[data-cnt="' + bi + '"]'), dn = b.sets.filter(function (x) { return x.done; }).length;
   if (cnt) { if (dn === b.sets.length) { cnt.innerHTML = ICO.check; cnt.classList.add('done'); } else cnt.textContent = dn + '/' + b.sets.length; }
@@ -4359,7 +4391,7 @@ function trainRows(st, action) {
   return '<div class="card pad">' +
     swRow('sound', 'Звук в конце отдыха', 'Тихий сигнал за 10 секунд и громкий, когда пора', st.sound, action) +
     swRow('vibro', 'Вибрация', 'Длинная, когда отдых закончился', st.vibro, action) +
-    swRow('flash', 'Вспышка экрана', 'Экран мигает, когда отдых закончился. Видно издалека', st.flash, action) +
+    swRow('flash', 'Подсветка экрана', 'Экран мягко засветится, когда отдых закончился', st.flash, action) +
     swRow('askWeight', 'Вес тела на тренировке', 'Поле для веса, если в зале есть весы', st.askWeight, action) +
     swRow('askFeel', 'Самочувствие', 'Настрой до тренировки и как себя чувствуешь после', st.askFeel, action) + '</div>' +
     '<p class="muted small" style="margin-top:8px">Таймер отдыха включается и выключается прямо на тренировке. Сигнал работает, пока дневник открыт.</p>';
@@ -4841,7 +4873,7 @@ function todayLabel(doneToday, cont) {
   var days = trainDays();
   if (days.length && days.indexOf(isoWd(today())) < 0) {
     var t = today();
-    for (var i = 1; i <= 7; i++) { var n = addDays(t, i); if (days.indexOf(isoWd(n)) >= 0) return 'Сегодня отдых · следующая ' + (i === 1 ? 'завтра' : WD_SHORT[isoWd(n) - 1].toLowerCase()); }
+    for (var i = 1; i <= 7; i++) { var n = addDays(t, i); if (days.indexOf(isoWd(n)) >= 0) return 'Следующая'; }
   }
   return 'Сегодня';
 }
@@ -5135,6 +5167,187 @@ function buzz() {
   }
   playSnd(SND.a);
   if (st.flash) flashScreen();
+}
+
+
+/* ═══════════ v9: скорость, тактильность, понятная главная ═══════════ */
+/* приятный звук: мягкий колокольчик с затуханием */
+function chimeUri(notes, vol) {
+  var rate = 22050, total = 0;
+  notes.forEach(function (n) { total = Math.max(total, n[1] + n[2]); });
+  var len = Math.round(rate * (total + 0.05)), data = new Float32Array(len);
+  notes.forEach(function (n) {
+    var f = n[0], st = Math.round(rate * n[1]), dur = Math.round(rate * n[2]);
+    for (var i = 0; i < dur && st + i < len; i++) {
+      var t = i / rate, env = Math.min(1, i / (rate * 0.012)) * Math.exp(-3.2 * t);
+      data[st + i] += env * (Math.sin(2 * Math.PI * f * t) * 0.75 + Math.sin(2 * Math.PI * f * 2 * t) * 0.18 + Math.sin(2 * Math.PI * f * 3 * t) * 0.07);
+    }
+  });
+  var buf = new DataView(new ArrayBuffer(44 + len * 2));
+  function str(o, s) { for (var i = 0; i < s.length; i++) buf.setUint8(o + i, s.charCodeAt(i)); }
+  str(0, 'RIFF'); buf.setUint32(4, 36 + len * 2, true); str(8, 'WAVEfmt '); buf.setUint32(16, 16, true);
+  buf.setUint16(20, 1, true); buf.setUint16(22, 1, true); buf.setUint32(24, rate, true); buf.setUint32(28, rate * 2, true);
+  buf.setUint16(32, 2, true); buf.setUint16(34, 16, true); str(36, 'data'); buf.setUint32(40, len * 2, true);
+  for (var k = 0; k < len; k++) buf.setInt16(44 + k * 2, Math.max(-32767, Math.min(32767, Math.round(data[k] * 32767 * vol))), true);
+  var bin = '', u = new Uint8Array(buf.buffer);
+  for (var j = 0; j < u.length; j += 8192) bin += String.fromCharCode.apply(null, u.subarray(j, j + 8192));
+  return 'data:audio/wav;base64,' + btoa(bin);
+}
+function unlockAudio() {
+  if (SND.ok || !soundOn()) return;
+  try {
+    var arp = [], t = 0;
+    [0, 1.15, 2.3].forEach(function (s) { arp.push([784, s, 1.1], [988, s + 0.16, 1.1], [1175, s + 0.32, 1.3]); });
+    SND.a = new Audio(chimeUri(arp, 0.42));
+    SND.soft = new Audio(chimeUri([[988, 0, 0.9]], 0.25));
+    [SND.a, SND.soft].forEach(function (a) {
+      a.preload = 'auto'; a.muted = true;
+      var p = a.play(); if (p && p.then) p.then(function () { a.pause(); a.currentTime = 0; a.muted = false; }).catch(function () { a.muted = false; });
+      else { a.pause(); a.muted = false; }
+    });
+    SND.ok = true;
+  } catch (e) {}
+}
+/* вибрация: плавная волна, около 3 секунд */
+function buzz() {
+  var st = settings();
+  if (st.vibro) {
+    try {
+      if (TG && TG.HapticFeedback) {
+        var seq = ['soft', 'soft', 'medium', 'medium', 'heavy', '', 'soft', 'medium', 'heavy', '', 'medium', 'heavy', 'heavy'];
+        seq.forEach(function (k, i) { if (k) setTimeout(function () { try { TG.HapticFeedback.impactOccurred(k); } catch (e) {} }, i * 230); });
+      } else if (navigator.vibrate) navigator.vibrate([200, 120, 300, 120, 450, 300, 300, 120, 600]);
+    } catch (e) {}
+  }
+  playSnd(SND.a);
+  if (st.flash) flashScreen();
+}
+/* мягкое свечение вместо белой вспышки */
+function flashScreen() {
+  var f = document.createElement('div'); f.className = 'glowpulse'; document.body.appendChild(f);
+  setTimeout(function () { f.remove(); }, 3300);
+}
+/* тактильный отклик на кнопках */
+var lastTap = 0;
+app.addEventListener('click', function (e) {
+  var el = e.target.closest('button[data-a], a.btn, .wdpick button');
+  if (!el || !TG || !TG.HapticFeedback || !vibroOn()) return;
+  var now = Date.now(); if (now - lastTap < 60) return; lastTap = now;
+  try { if (el.closest('.nav, .seg, .wdpick, .daychips, .qchips')) TG.HapticFeedback.selectionChanged(); else TG.HapticFeedback.impactOccurred('light'); } catch (er) {}
+}, true);
+
+/* без повторных анимаций, когда экран тот же */
+var renderClientV5 = renderClient;
+renderClient = function () {
+  var same = S.lastView === S.view;
+  if (same) S.still = true;
+  renderClientV5();
+  S.lastView = S.view;
+  var m = app.querySelector('.main'); if (m && !same) m.classList.add('fresh');
+};
+
+/* главная: дата без «добрый день», понятный статус дня */
+function dayStatus(d, A) {
+  var now = today(), days = trainDays(), wdT = isoWd(now);
+  var done = A.sessions.filter(function (s) { return s.date === now; }).length;
+  if (done) return { cls: 'ok', t: 'Сегодня тренировка сделана' };
+  if (!days.length) return { cls: '', t: 'Свободный график', s: 'Выбери дни тренировок в профиле, и я буду напоминать' };
+  if (days.indexOf(wdT) >= 0) return { cls: 'go', t: 'Сегодня день тренировки' };
+  var WD_ACC = { 1: 'в понедельник', 2: 'во вторник', 3: 'в среду', 4: 'в четверг', 5: 'в пятницу', 6: 'в субботу', 7: 'в воскресенье' };
+  for (var i = 1; i <= 7; i++) { var n = addDays(now, i); if (days.indexOf(isoWd(n)) >= 0) return { cls: 'rest', t: 'Сегодня отдых', s: 'Следующая тренировка ' + (i === 1 ? 'завтра' : WD_ACC[isoWd(n)]) };
+  }
+  return { cls: '', t: '' };
+}
+homeView = function () {
+  var h = homeViewV5();
+  var ds = dayStatus(S.data, S.A);
+  h = h.replace(/<p class="greet2">[^<]*<\/p>/, '<p class="greet2">' + todayTitle() + '</p>');
+  var chip = ds.t ? '<div class="daystat ' + ds.cls + '"><b>' + esc(ds.t) + '</b>' + (ds.s ? '<span>' + esc(ds.s) + '</span>' : '') + '</div>' : '';
+  h = h.replace('<div class="rings">', chip + '<div class="rings">');
+  var qb = queueBanner();
+  if (qb) h = h.replace('<section class="todayw">', qb + '<section class="todayw">');
+  return h;
+};
+
+/* подсказки: листаются пальцем, как в Instagram */
+function tipCard(d, A, now) {
+  var t = tipsFor(d, A, now); if (!t.length) return '';
+  return '<div class="tipstrip" data-tips="1">' + t.map(function (x) {
+    return '<button class="card tipc tipsl" data-a="' + (x.a || 'noop') + '" style="text-align:left;color:inherit"><span class="ti">' + x.ic + '</span><span class="grow"><b>' + x.t + '</b><span class="muted small" style="display:block;margin-top:2px">' + x.s + '</span></span></button>';
+  }).join('') + '</div>' + (t.length > 1 ? '<div class="tipdots2" aria-hidden="true">' + t.map(function (_, j) { return '<i class="' + (j === 0 ? 'on' : '') + '"></i>'; }).join('') + '</div>' : '');
+}
+app.addEventListener('scroll', function (e) {
+  var s = e.target; if (!s.classList || !s.classList.contains('tipstrip')) return;
+  var i = Math.round(s.scrollLeft / Math.max(1, s.clientWidth)), dots = s.nextElementSibling;
+  if (dots && dots.classList.contains('tipdots2')) Array.prototype.forEach.call(dots.children, function (d, j) { d.classList.toggle('on', j === i); });
+  if (s._i !== i) { s._i = i; try { if (TG && TG.HapticFeedback && vibroOn()) TG.HapticFeedback.selectionChanged(); } catch (er) {} }
+}, true);
+
+/* план: дни недели нажимаются */
+planView = function (d) {
+  var h = planViewV5(d), days = trainDays(), mon = mondayOf(today()), i = 0;
+  h = h.replace(/<div class="pd([^"]*)">/g, function (m, cls) {
+    var dt = addDays(mon, i); i++;
+    return '<button class="pd' + cls + (days.indexOf(i) >= 0 ? ' planned' : '') + (S.pdSel === dt ? ' sel' : '') + '" data-a="pdPick" data-v="' + dt + '">';
+  }).replace(/(<button class="pd[^>]*>[\s\S]*?<span class="dots">[\s\S]*?<\/span>)<\/div>/g, '$1</button>');
+  h = h.replace(/(data-v="(\d{4}-\d\d-\d\d)">[\s\S]*?<span class="dots">)(<\/span>)/g, function (m, a, dt, z) {
+    var p = predictFor(d, dt); return p ? a + '<i class="pl" style="border-color:' + TYPES[typeOf(p)][1] + '"></i>' + z : m;
+  });
+  if (S.pdSel) h = h.replace(/(<div class="plan-week">[\s\S]*?<\/button><\/div>)/, '$1' + pdDetail(d, S.pdSel));
+  return h;
+};
+function predictFor(d, dt) {
+  var days = trainDays(); if (!days.length || !d.plan.length) return null;
+  var now = today(); if (dt < now) return null;
+  var nd = nextDay(d, S.A); if (!nd) return null;
+  var idx = dayIdx(d, nd.day), k = 0;
+  if (S.A.sessions.some(function (s) { return s.date === now; }) && dt === now) return null;
+  for (var x = now; x <= dt; x = addDays(x, 1)) {
+    if (days.indexOf(isoWd(x)) < 0) continue;
+    if (x === now && S.A.sessions.some(function (s) { return s.date === now; })) continue;
+    if (x === dt) return d.plan[(idx + k) % d.plan.length];
+    k++;
+  }
+  return null;
+}
+function pdDetail(d, dt) {
+  var ss = S.A.sessions.filter(function (s) { return s.date === dt; }), title = WD_FULL[parseD(dt).getUTCDay()] + ', ' + dLong(dt);
+  var h = '<div class="card pdx"><p class="muted small">' + title + '</p>';
+  if (ss.length) h += ss.map(function (s) { var day = dayOf(d, s.day), t = TYPES[sessType(d, s)]; return '<div class="row" style="margin-top:8px"><span class="tdot" style="background:' + t[1] + ';margin-top:0"></span><b class="grow">' + esc((day && day.title) || 'Тренировка') + '</b><span class="muted small">' + (s.duration ? s.duration + ' мин' : 'сделано') + '</span></div>'; }).join('') +
+    '<button class="link small" style="margin-top:10px" data-a="openSession">Открыть в истории ›</button>';
+  else {
+    var p = predictFor(d, dt);
+    if (p) { var tp = TYPES[typeOf(p)]; h += '<div class="row" style="margin-top:8px"><span class="tdot" style="background:' + tp[1] + ';margin-top:0"></span><b class="grow">' + esc(p.title || 'Тренировка') + '</b><span class="muted small">по плану · ' + tp[0].toLowerCase() + '</span></div>'; }
+    else h += '<p style="margin-top:6px"><b>' + (dt < today() ? 'Тренировки не было' : trainDays().length ? 'Отдых' : 'Свободный день') + '</b></p>' + (!trainDays().length && dt >= today() ? '<p class="muted tiny" style="margin-top:4px">Выбери дни тренировок в профиле, и здесь появится план по дням</p>' : '');
+  }
+  return h + '</div>';
+}
+ACT.pdPick = function (el) { S.pdSel = S.pdSel === el.dataset.v ? null : el.dataset.v; S.still = true; render(); };
+
+/* настройки: когда напоминать */
+var notifyRowsV7 = notifyRows;
+notifyRows = function (st, action, chg) {
+  var h = notifyRowsV7(st, action, chg);
+  if (!st.train) return h;
+  var w = st.trainWhen === 'day' ? 'day' : 'eve', act = action === 'onbSw' ? 'onbWhen' : 'setWhen';
+  return h.replace('</div><div style="padding:0 0 14px">', '</div><div style="padding:0 0 14px">').replace(/(<div class="wdpick">[\s\S]*?<\/div>)/, '$1<div class="seg" style="display:grid;grid-template-columns:1fr 1fr;margin-top:10px"><button type="button" class="' + (w === 'eve' ? 'on' : '') + '" data-a="' + act + '" data-v="eve">Накануне в 19:00</button><button type="button" class="' + (w === 'day' ? 'on' : '') + '" data-a="' + act + '" data-v="day">Утром в день</button></div>');
+};
+ACT.setWhen = function (el) { saveSetting({ trainWhen: el.dataset.v }, true); S.still = true; render(); };
+ACT.onbWhen = function (el) { S.onb.s.trainWhen = el.dataset.v; render(); };
+
+/* вход: пока выбираешь, дневники уже грузятся */
+var renderPickV8 = renderPick;
+renderPick = function () {
+  renderPickV8();
+  (S.who.clients || []).forEach(function (c) {
+    api('clientLoad', c.token).then(function (d) { try { localStorage.setItem('mt_cache_' + c.token, JSON.stringify(d)); } catch (e) {} }).catch(function () {});
+  });
+};
+/* бренд: создатель видно, но не кричит */
+function topBar() {
+  var show = (S.mode === 'client' && S.data && ['welcome', 'pick', 'settings', 'log', 'measure', 'intake', 'checkin', 'injuries', 'month'].indexOf(S.view) < 0) ||
+    (S.mode === 'coach' && S.overview && ['login', 'settings'].indexOf(S.coachView) < 0);
+  return '<header class="top"><div class="top-in"><div class="mark2"><b>Дневник тренировок</b><span>by Адам Первый</span></div><div class="top-r">' + (show ? avatarBtn() : '') + '</div></div></header>';
 }
 
 })();
