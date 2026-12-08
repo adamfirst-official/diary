@@ -723,6 +723,10 @@ input[type=date], input[type=month], input[type=time] { min-width: 0; width: 100
 .wdpick button.on { background: var(--yellow); border-color: var(--yellow); color: var(--on-acc); }
 .plan-week .pd.planned { box-shadow: inset 0 0 0 1.5px var(--acc-45); }
 .plan-week .pd.today.planned { box-shadow: none; }
+.exv { display: block; font: 500 13px var(--body); color: var(--muted); margin-top: 1px; }
+.pex .exv { display: inline; margin-left: 6px; }
+.pex .exv::before { content: '· '; }
+.pickc { width: 100%; color: inherit; padding: 18px; }
 </style>
 </head>
 <body>
@@ -734,7 +738,7 @@ window.API_URL = 'https://script.google.com/macros/s/AKfycby1udyOTh1SHYSe1JQ77OT
 (function () {
   var q = new URLSearchParams(location.search);
   window.BOOT = { mode: q.has('coach') ? 'coach' : 'client', token: q.get('k') || q.get('c') || '',
-    view: q.has('checkin') ? 'checkin' : q.has('month') ? 'month' : q.has('renew') ? 'renew' : q.has('injuries') ? 'injuries' : q.has('intake') ? 'intake' : '', month: /^\d{4}-\d{2}$/.test(q.get('month') || '') ? q.get('month') : '' };
+    view: q.has('review') ? 'review' : q.has('checkin') ? 'checkin' : q.has('month') ? 'month' : q.has('renew') ? 'renew' : q.has('injuries') ? 'injuries' : q.has('intake') ? 'intake' : '', month: /^\d{4}-\d{2}$/.test(q.get('month') || '') ? q.get('month') : '' };
 })();
 </script>
 <script>
@@ -1936,7 +1940,7 @@ function soundOn() { return settings().sound !== false; }
 function unlockAudio() {
   if (SND.ok || !soundOn()) return;
   try {
-    SND.a = new Audio(wavUri([[880, .16], [0, .09], [880, .16], [0, .09], [1320, .32], [0, .25], [880, .16], [0, .09], [880, .16], [0, .09], [1320, .32]]));
+    SND.a = new Audio(wavUri([[880, .2], [0, .08], [880, .2], [0, .08], [1320, .45], [0, .3], [880, .2], [0, .08], [880, .2], [0, .08], [1320, .45], [0, .3], [880, .2], [0, .08], [880, .2], [0, .08], [1320, .7]]));
     SND.soft = new Audio(wavUri([[660, .12, .6]]));
     [SND.a, SND.soft].forEach(function (a) {
       a.preload = 'auto'; a.muted = true;
@@ -2190,6 +2194,7 @@ function renderCoach() {
   else if (S.coachView === 'settings') body = settingsView();
   else if (S.coachView === 'library') body = libraryView();
   else if (S.coachView === 'pult') body = pultView();
+  else if (S.coachView === 'exercises') body = exercisesView();
   if (S.paySheet) body += paySheet();
   app.innerHTML = topBar(S.coachView === 'login' ? '' : 'Панель тренера') + '<main class="main coach' + (S.coachView === 'client' && S.coachTab === 'plan' ? ' has-savebar' : '') + '">' + body + '</main>';
   hydrate();
@@ -2802,13 +2807,15 @@ function planEditor() {
     (S.tplForm ? tplForm() : '') + (S.tplSuggestOn ? tplSuggest() : '');
   if (others.length) h += '<select class="in" style="margin-top:12px" data-c="copyPlan" aria-label="Скопировать план"><option value="">Скопировать план у другого клиента…</option>' +
     others.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join('') + '</select>';
+  loadExCat();
+  h += '<datalist id="excat">' + exCatalog().map(function (n) { return '<option value="' + esc(n) + '">'; }).join('') + '</datalist>';
   P.forEach(function (day, di) {
     h += '<div class="pe-day"><div class="row">' + plateSVG(day.day || '?', di, 36) +
       '<input class="in" style="width:64px;text-align:center" data-b="plan:' + di + '.day" value="' + esc(day.day) + '" aria-label="Буква дня" maxlength="3">' +
       '<input class="in grow" data-b="plan:' + di + '.title" value="' + esc(day.title) + '" placeholder="Название, например Верх тела"></div>';
     day.exercises.forEach(function (x, xi) {
       var p = 'plan:' + di + '.exercises.' + xi + '.';
-      h += '<div class="pe-ex"><div class="row"><span class="muted small num" style="width:18px">' + (xi + 1) + '</span><input class="in grow" data-b="' + p + 'exercise" value="' + esc(x.exercise) + '" placeholder="Упражнение">' +
+      h += '<div class="pe-ex"><div class="row"><span class="muted small num" style="width:18px">' + (xi + 1) + '</span><div class="grow" style="display:grid;gap:6px"><input class="in" list="excat" data-c="exPart" data-k="b" data-i="' + di + '" data-j="' + xi + '" value="' + esc(baseName(x.exercise)) + '" placeholder="Упражнение"><input class="in" data-c="exPart" data-k="v" data-i="' + di + '" data-j="' + xi + '" value="' + esc(variantOf(x.exercise)) + '" placeholder="Вариация, по желанию: высокая постановка ног" style="min-height:40px;font-size:14px"></div>' +
         '<button class="icon-btn" type="button" data-a="moveEx" data-i="' + di + '" data-j="' + xi + '" data-v="-1" aria-label="Выше"' + (xi === 0 ? ' disabled' : '') + '>↑</button>' +
         '<button class="icon-btn" type="button" data-a="delEx" data-i="' + di + '" data-j="' + xi + '" aria-label="Удалить упражнение">✕</button></div>' +
         '<div class="grid4" style="margin-top:8px">' +
@@ -3646,7 +3653,7 @@ function navItems() {
   return [['home', 'Сегодня', ICO.home, ICO.homeOn], ['plan', 'План', ICO.plan, ICO.planOn], ['stats', 'Прогресс', ICO.stats, ICO.statsOn], last];
 }
 function navCur() {
-  if (S.mode === 'coach') return S.coachView === 'client' || S.coachView === 'new' ? 'list' : S.coachView;
+  if (S.mode === 'coach') return S.coachView === 'client' || S.coachView === 'new' ? 'list' : S.coachView === 'exercises' ? 'library' : S.coachView;
   if (S.view === 'saved') return 'home';
   if (S.view === 'history') return 'stats';
   return S.view;
@@ -3833,7 +3840,7 @@ function planView(d) {
       var dose = (x.sets ? x.sets + ' × ' : '') + (x.reps || ''), meta = [];
       if (x.weight) meta.push(/^[\d.,]+$/.test(x.weight) ? x.weight + ' кг' : x.weight);
       if (x.rest) meta.push(/без/i.test(x.rest) ? x.rest : 'отдых ' + x.rest);
-      return '<div class="pex' + (x._ss ? ' ss2' : '') + '"><div class="row"><span class="grow">' + esc(x.exercise) + '</span><span class="num muted small">' + esc(dose) + '</span></div>' +
+      return '<div class="pex' + (x._ss ? ' ss2' : '') + '"><div class="row"><span class="grow">' + exTitle(x.exercise) + '</span><span class="num muted small">' + esc(dose) + '</span></div>' +
         (meta.length || x.note ? '<div class="muted tiny" style="margin-top:2px">' + esc(meta.join(' · ')) + (x.note ? (meta.length ? ' · ' : '') + esc(x.note) : '') + '</div>' : '') + '</div>';
     }).join('') + (next ? '<button class="btn primary block" style="margin-top:12px" data-a="startLog">' + ICO.play + ' Начать</button>' : '') + '</div>';
     return r + '</div>';
@@ -3981,7 +3988,7 @@ function exCard(A, L, b, bi, open, full) {
     target = parts.join(' · ');
   }
   var h = '<div class="xcard ' + (open ? 'open' : 'closed') + (all ? ' complete' : '') + '" data-bi="' + bi + '">';
-  h += '<button class="exhead" data-a="exToggle" data-i="' + bi + '" aria-expanded="' + !!open + '"><span class="grow"><span class="en" style="display:block">' + esc(b.exercise || 'Новое упражнение') + '</span>' +
+  h += '<button class="exhead" data-a="exToggle" data-i="' + bi + '" aria-expanded="' + !!open + '"><span class="grow"><span class="en" style="display:block">' + exTitle(b.exercise, 'Новое упражнение') + '</span>' +
     (target || b.orig ? '<span class="em">' + (b.orig ? 'вместо «' + esc(b.orig) + '» · ' : '') + esc(target) + '</span>' : '') + '</span>' +
     '<span class="ec' + (all ? ' done' : '') + '" data-cnt="' + bi + '">' + (all ? ICO.check : done + '/' + b.sets.length) + '</span>' + ICO.chev + '</button>';
   if (!open) return h + '</div>';
@@ -4223,7 +4230,7 @@ ACT.go = function (el) { if (el.dataset.v === 'history') { S.progTab = 'hist'; S
 var renderCoachOld = renderCoach;
 renderCoach = function () {
   renderCoachOld();
-  if (S.overview && ['list', 'pult', 'library'].indexOf(S.coachView) >= 0) { app.insertAdjacentHTML('beforeend', navBar()); S.navPop = ''; }
+  if (S.overview && ['list', 'pult', 'library', 'exercises'].indexOf(S.coachView) >= 0) { app.insertAdjacentHTML('beforeend', navBar()); S.navPop = ''; }
 };
 function tierSeg(cur, action) {
   return '<div class="seg" style="display:grid;grid-template-columns:1fr 1fr"><button type="button" class="' + (cur !== 'app' ? 'on' : '') + '" data-a="' + action + '" data-v="coach">Онлайн-ведение</button><button type="button" class="' + (cur === 'app' ? 'on' : '') + '" data-a="' + action + '" data-v="app">Только приложение</button></div>';
@@ -4374,9 +4381,9 @@ function settingsView() {
     h += '<section class="sec"><div class="sec-head"><h3>Здоровье</h3></div><div class="card pad">' +
       '<button class="setting tap" data-a="openInjuries"><div class="grow"><b>Травмы и ограничения</b><p class="muted small" style="margin-top:2px">' + injSummary(d) + '</p></div><span aria-hidden="true">›</span></button>' +
       (isCoaching() ? '<button class="setting tap" data-a="openIntake"><div class="grow"><b>Анкета для тренера</b><p class="muted small" style="margin-top:2px">' + (d.intake ? 'Заполнена ' + dLong(d.intake.date) + '. Можно дополнить' : 'Еще не заполнена') + '</p></div><span aria-hidden="true">›</span></button>' : '') + '</div></section>';
+    h += refCard(d, true);
     h += '<section class="sec"><button class="card setting tap" style="width:100%;color:inherit;text-align:left" data-a="toggle" data-id="tgtEdit"><div class="grow"><b>Цель с дедлайном</b><p class="muted small" style="margin-top:2px">' + (d.client.target ? esc((d.client.target.kind === 'weight' ? 'Вес тела ' : d.client.target.exercise + ' ') + kg(d.client.target.value) + ' кг к ' + dLong(d.client.target.date)) : 'Не задана') + '</p></div>' + ICO.chev + '</button>' +
       (S.open.tgtEdit ? '<div style="margin-top:10px">' + targetFields(d, S.tgtDraft || d.client.target || {}, 'tgtPick', 'tgtField') + '</div>' : '') + '</section>';
-    h += refCard(d, true);
     if (isCoaching() && d.client.paidUntil) h += '<section class="sec"><div class="card pad row"><span class="grow small">Ведение оплачено до <b>' + dLong(d.client.paidUntil) + '</b></span>' + (d.client.renewReq ? '<span class="small muted">заявка отправлена</span>' : '<button class="btn sm" data-a="openRenew">Продлить</button>') + '</div></section>';
   }
   if (S.who && S.who.coach && !coach) h += '<section class="sec"><button class="btn block" data-a="toCoach">Панель тренера</button></section>';
@@ -4673,7 +4680,7 @@ function exCard(A, L, b, bi, open, full) {
     target = parts.join(' · ');
   }
   var h = '<div class="xcard ' + (open ? 'open' : 'closed') + (all ? ' complete' : '') + '" data-bi="' + bi + '">';
-  h += '<button class="exhead" data-a="exToggle" data-i="' + bi + '" aria-expanded="' + !!open + '"><span class="grow"><span class="en" style="display:block">' + esc(b.exercise || 'Новое упражнение') + '</span>' +
+  h += '<button class="exhead" data-a="exToggle" data-i="' + bi + '" aria-expanded="' + !!open + '"><span class="grow"><span class="en" style="display:block">' + exTitle(b.exercise, 'Новое упражнение') + '</span>' +
     (target || b.orig ? '<span class="em">' + (b.orig ? 'вместо «' + esc(b.orig) + '» · ' : '') + esc(target) + '</span>' : '') + '</span>' +
     '<span class="ec' + (all ? ' done' : '') + '" data-cnt="' + bi + '">' + (all ? ICO.check : done + '/' + b.sets.length) + '</span>' + ICO.chev + '</button>';
   if (!open) return h + '</div>';
@@ -5005,6 +5012,129 @@ planView = function (d) {
   var i = 0;
   return h.replace(/<div class="pd([^"]*)">/g, function (m, cls) { i++; return '<div class="pd' + cls + (days.indexOf(i) >= 0 ? ' planned' : '') + '">'; });
 };
+
+
+/* ═══════════ v8: единые упражнения, вход тренера, разбор, длинный сигнал ═══════════ */
+function baseName(n) { return String(n || '').replace(/\s*\([^)]*\)\s*$/, '').trim(); }
+function variantOf(n) { var m = String(n || '').match(/\(([^)]*)\)\s*$/); return m ? m[1].trim() : ''; }
+function exKey(n) { return baseName(n).toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim(); }
+function exTitle(n, fallback) {
+  var b = baseName(n), v = variantOf(n);
+  return esc(b || fallback || '') + (v ? '<span class="exv">' + esc(v) + '</span>' : '');
+}
+var setDataV7 = setData;
+setData = function (d) { setDataV7(d); if (S.A && S.A.series) Object.keys(S.A.series).forEach(function (k) { S.A.series[k].name = baseName(S.A.series[k].name); }); };
+
+/* редактор плана: упражнение из общего списка + вариация */
+CHG.exPart = function (el) {
+  var di = +el.dataset.i, xi = +el.dataset.j, x = S.planDraft[di].exercises[xi];
+  var b = el.dataset.k === 'b' ? el.value : baseName(x.exercise), v = el.dataset.k === 'v' ? el.value : variantOf(x.exercise);
+  b = String(b).replace(/[()]/g, '').trim(); v = String(v).replace(/[()]/g, '').trim();
+  x.exercise = b + (v ? ' (' + v + ')' : '');
+};
+function exCatalog() {
+  var m = {};
+  (S.exCat || []).forEach(function (x) { m[baseName(x.name)] = 1; });
+  if (S.data && S.data.plan) exNames(S.data).forEach(function (n) { m[baseName(n)] = 1; });
+  (S.planDraft || []).forEach(function (d) { d.exercises.forEach(function (x) { if (x.exercise) m[baseName(x.exercise)] = 1; }); });
+  return Object.keys(m).filter(String).sort(function (a, b) { return a.localeCompare(b, 'ru'); });
+}
+function loadExCat(force) {
+  if ((S.exCat && !force) || S.mode !== 'coach') return;
+  api('coachExercises', S.pw).then(function (l) { S.exCat = l; if (S.coachView === 'exercises' || (S.coachView === 'client' && S.coachTab === 'plan')) { S.still = true; render(); } }).catch(function () {});
+}
+
+/* экран: единые названия */
+function exercisesView() {
+  var list = S.exCat;
+  var h = '<div class="row"><button class="icon-btn" data-a="exBack" aria-label="Назад">' + ICO.back + '</button><h2 class="grow">Упражнения</h2></div>' +
+    '<p class="muted small" style="margin-top:8px">Одно упражнение, одно название. Вариацию пиши в скобках: <b>Жим ногами (высокая постановка)</b>. В статистике вариации считаются как одно упражнение, а в тренировке видно, какая именно.</p>';
+  if (!list) return h + '<p class="muted" style="margin-top:20px">Загружаю…</p>';
+  var groups = {};
+  list.forEach(function (x) { var k = exKey(x.name); (groups[k] = groups[k] || []).push(x); });
+  h += '<div class="list" style="margin-top:16px">' + list.map(function (x) {
+    var dup = Object.keys(groups).some(function (k) { return k !== exKey(x.name) && (k.indexOf(exKey(x.name)) === 0 || exKey(x.name).indexOf(k) === 0); });
+    var open = S.exEdit && S.exEdit.from === x.name;
+    var r = '<div class="item' + (open ? ' open' : '') + '"><button class="exhead" data-a="exEdit" data-v="' + esc(x.name) + '"><span class="grow"><span class="en" style="display:block;font-size:15px">' + exTitle(x.name) + '</span><span class="em">' + (x.sets ? x.sets + ' ' + plural(x.sets, 'подход', 'подхода', 'подходов') : '') + (x.sets && x.plans ? ' · ' : '') + (x.plans ? 'в ' + x.plans + ' ' + plural(x.plans, 'плане', 'планах', 'планах') : '') + (dup ? ' · <b style="color:var(--yellow)">похожее есть</b>' : '') + '</span></span>' + ICO.chev + '</button>';
+    if (open) r += '<div class="xbody" style="display:grid;gap:10px;margin-top:12px"><label class="f"><span>Упражнение</span><input class="in" list="excat" id="exB" value="' + esc(S.exEdit.b) + '"></label>' +
+      '<label class="f"><span>Вариация <span class="muted">· по желанию</span></span><input class="in" id="exV" value="' + esc(S.exEdit.v) + '" placeholder="Например: высокая постановка ног"></label>' +
+      '<datalist id="excat">' + exCatalog().map(function (n) { return '<option value="' + esc(n) + '">'; }).join('') + '</datalist>' +
+      '<p class="muted tiny">Название поменяется во всей истории подходов и во всех планах.</p>' +
+      '<div class="row" style="gap:8px"><button class="btn ghost" data-a="exEdit" data-v="">Отмена</button><button class="btn primary grow" data-a="exRename"' + (S.busy ? ' disabled' : '') + '>Сохранить</button></div></div>';
+    return r + '</div>';
+  }).join('') + '</div>';
+  return h;
+}
+ACT.openExercises = function () { S.coachView = 'exercises'; S.exEdit = null; render(); window.scrollTo(0, 0); loadExCat(true); };
+ACT.exBack = function () { S.coachView = 'library'; S.exEdit = null; render(); };
+ACT.exEdit = function (el) {
+  var n = el.dataset.v;
+  if (!n || (S.exEdit && S.exEdit.from === n)) { S.exEdit = null; } else {
+    var m = n.match(/^(.*?),\s*(.+)$/); // «Жим ногами, стопы ниже» → вариация после запятой
+    S.exEdit = { from: n, b: variantOf(n) ? baseName(n) : (m ? m[1] : n), v: variantOf(n) || (m ? m[2] : '') };
+  }
+  S.still = true; render();
+};
+ACT.exRename = function () {
+  var b = (document.getElementById('exB') || {}).value || '', v = (document.getElementById('exV') || {}).value || '';
+  b = b.replace(/[()]/g, '').replace(/\s+/g, ' ').trim(); v = v.replace(/[()]/g, '').replace(/\s+/g, ' ').trim();
+  if (!b) { toast('Впиши название', true); return; }
+  var to = b + (v ? ' (' + v + ')' : '');
+  if (to === S.exEdit.from) { S.exEdit = null; render(); return; }
+  busyRun(api('coachRenameExercise', S.pw, S.exEdit.from, to), function (r) { S.exCat = r.list; S.exEdit = null; S.overviewStale = true; toast('Готово: изменено ' + r.changed); });
+};
+var libraryViewV1 = libraryView;
+libraryView = function () {
+  return libraryViewV1().replace('</h2></div>', '</h2></div><button class="card setting tap" style="width:100%;color:inherit;text-align:left;margin-top:14px" data-a="openExercises"><div class="grow"><b>Упражнения</b><p class="muted small" style="margin-top:2px">Единые названия и вариации, объединить дубли</p></div><span aria-hidden="true">›</span></button>');
+};
+
+/* вход: сразу выбор, куда идти */
+function renderPick() {
+  var w = S.who, items = w.clients.map(function (c, i) {
+    var main = /основа/i.test(c.name), beta = /бета/i.test(c.name);
+    return { a: 'pickClient', v: i, t: c.name, s: main ? 'Мои тренировки' : beta ? 'Тестовый аккаунт для проверок' : 'Дневник клиента', ord: beta ? 0 : main ? 1 : 2 };
+  });
+  if (w.coach) items.push({ a: 'pickCoach', v: '', t: 'Панель тренера', s: 'Клиенты, планы, отчеты', ord: 3 });
+  items.sort(function (a, b) { return a.ord - b.ord; });
+  app.innerHTML = topBar() + '<main class="main"><h1 class="hello">Куда заходим?</h1><div class="whoami-list" style="margin-top:18px">' +
+    items.map(function (x) { return '<button class="card setting tap pickc" data-a="' + x.a + '" data-v="' + x.v + '"><div class="grow" style="text-align:left"><b style="font-size:17px">' + esc(x.t) + '</b><p class="muted small" style="margin-top:2px">' + esc(x.s) + '</p></div><span aria-hidden="true">›</span></button>'; }).join('') + '</div></main>';
+  updateBack();
+}
+ACT.pickCoach = function () { S.mode = 'coach'; S.pw = ''; S.coachView = 'list'; S.data = null; loading('Открываю панель'); applyTheme(); loadOverview(true); };
+var bootTgV7 = bootTg;
+bootTg = function () {
+  var w0 = store.get('mt_who');
+  if (w0 && w0.coach && w0.clients && w0.clients.length && BOOT.mode !== 'coach' && !BOOT.token) {
+    S.who = w0; S.mode = 'client'; renderPick();
+    api('whoami').then(function (w) { store.set('mt_who', w); S.who = w; if (!S.data && S.mode === 'client' && document.querySelector('.pickc')) renderPick(); }).catch(function () {});
+    return;
+  }
+  bootTgV7();
+};
+var toClientV1 = ACT.toClient;
+ACT.toClient = function () { if (S.who && (S.who.clients.length > 1 || S.who.coach)) { S.mode = 'client'; S.data = null; renderPick(); return; } toClientV1(); };
+ACT.toCoach = ACT.pickCoach;
+
+/* разбор от тренера по кнопке из бота */
+var afterFirstDataV7 = afterFirstData;
+afterFirstData = function (d) {
+  var rv = BOOT.view === 'review';
+  afterFirstDataV7(d);
+  if (rv && d.client.tier === 'app') { S.view = 'adam'; setTimeout(function () { ACT.wantCoach(); }, 400); }
+};
+
+/* сигнал конца отдыха длиннее */
+function buzz() {
+  var st = settings();
+  if (st.vibro) {
+    try {
+      if (TG && TG.HapticFeedback) { for (var i = 0; i < 10; i++) (function (k) { setTimeout(function () { try { if (k % 3 === 2) TG.HapticFeedback.notificationOccurred('warning'); else TG.HapticFeedback.impactOccurred('heavy'); } catch (e) {} }, k * 280); })(i); }
+      else if (navigator.vibrate) navigator.vibrate([700, 200, 700, 200, 700, 200, 900]);
+    } catch (e) {}
+  }
+  playSnd(SND.a);
+  if (st.flash) flashScreen();
+}
 
 })();
 </script>
