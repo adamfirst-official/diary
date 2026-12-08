@@ -756,6 +756,9 @@ button { touch-action: manipulation; }
 .plan-week .pd:active { transform: scale(.92); }
 .plan-week .pd.sel { box-shadow: inset 0 0 0 2px var(--yellow); }
 .pdx { margin-top: 10px; padding: 14px 16px; animation: unfold .25s ease; }
+.card, .xcard, .item, .quote, .pe-day, .mcard, .kpis, .day, .paycard, .client-row, .fold, .pre, .linkbox, details.tbl, .gear, .bubble .bt, .daystat, .msg, .cbtn, .icon-btn { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+@keyframes setok { 0% { background: transparent; } 35% { background: var(--ok-bg); } 100% { background: transparent; } }
+.setrow.flash { border-radius: 14px; }
 </style>
 </head>
 <body>
@@ -4145,7 +4148,7 @@ function completeSet(bi, si, kind, fromTap) {
   if (!(parseInt(st.r, 10) > 0)) { if (fromTap) { toast('Впиши повторы', true); if (ins) ins[1].focus(); } return false; }
   if (st.done) return false;
   st.done = true; markTick(L); unlockAudio(); haptic('light'); saveDraft();
-  if (row) { row.classList.add('done', 'flash'); }
+  if (row) { row.classList.add('done', 'flash'); setTimeout(function () { row.classList.remove('flash'); }, 600); }
   if (kind === 'warm') return true;
   var cnt = app.querySelector('[data-cnt="' + bi + '"]'), dn = b.sets.filter(function (x) { return x.done; }).length;
   if (cnt) { if (dn === b.sets.length) { cnt.innerHTML = ICO.check; cnt.classList.add('done'); } else cnt.textContent = dn + '/' + b.sets.length; }
