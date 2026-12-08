@@ -717,6 +717,12 @@ input[type=date], input[type=month], input[type=time] { min-width: 0; width: 100
 .seg3 { display: grid; grid-template-columns: repeat(3, 1fr); }
 .seg3 button { padding: 10px 4px; font-size: 14px; }
 [data-theme="light"] .plan-week .pd.today { background: var(--cta); color: var(--cta-fg); border-color: var(--cta); }
+.wdpick { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.wdpick button { height: 40px; border-radius: 12px; background: var(--steel-2); border: 1px solid var(--glass-bd); color: var(--chalk-2); font: 700 13px var(--body); transition: transform .18s cubic-bezier(.3,1.4,.5,1); }
+.wdpick button:active { transform: scale(.92); }
+.wdpick button.on { background: var(--yellow); border-color: var(--yellow); color: var(--on-acc); }
+.plan-week .pd.planned { box-shadow: inset 0 0 0 1.5px var(--acc-45); }
+.plan-week .pd.today.planned { box-shadow: none; }
 </style>
 </head>
 <body>
@@ -2862,7 +2868,7 @@ function profileView() {
     (S.data.client.nick ? '<p class="muted tiny" style="margin-top:-4px">Сам клиент назвал себя: ' + esc(S.data.client.nick) + '</p>' : '') +
     '<div class="grid2"><label class="f"><span>Тренировок в неделю</span><input class="in" type="number" inputmode="numeric" min="1" max="14" data-b="prof:perWeek" value="' + esc(p.perWeek) + '"></label>' +
     '<label class="f"><span>Дата старта</span><input class="in" type="date" data-b="prof:startDate" value="' + esc(p.startDate) + '"></label></div>' +
-    '<div class="f"><span>Формат</span>' + tierSeg(p.tier, 'profTier') + '<span class="muted tiny" style="margin-top:6px;display:block">' + (p.tier === 'app' ? 'Без чата с тобой. Вместо вкладки «Тренер» витрина «Адам» с ведением и материалами.' : 'Вкладка «Тренер»: переписка по тренировкам, твои комментарии, вопросы недели.') + '</span></div>' +
+    profDaysBlock(p) + '<div class="f"><span>Формат</span>' + tierSeg(p.tier, 'profTier') + '<span class="muted tiny" style="margin-top:6px;display:block">' + (p.tier === 'app' ? 'Без чата с тобой. Вместо вкладки «Тренер» витрина «Адам» с ведением и материалами.' : 'Вкладка «Тренер»: переписка по тренировкам, твои комментарии, вопросы недели.') + '</span></div>' +
     '<div class="grid2"><label class="f"><span>Оплачено до</span><input class="in" type="date" data-b="prof:paidUntil" value="' + esc(p.paidUntil) + '"></label>' +
     '<div class="f" style="display:flex;align-items:flex-end"><button class="btn block" type="button" data-a="profMonth">+1 месяц</button></div></div>' +
     '<p class="muted tiny" style="margin-top:-2px">За 5 дней до даты клиент увидит напоминание о продлении, а ты плашку в списке.</p>' +
@@ -2879,7 +2885,7 @@ function openClientBundle(d, tab) {
   S.coachView = 'client';
   if (tab) S.coachTab = tab;
   S.planDraft = draftFromPlan(d.plan);
-  S.prof = { name: d.client.name, perWeek: d.client.perWeek, startDate: d.client.startDate, note: d.client.note, active: d.client.active, paidUntil: d.client.paidUntil || '', profile: clone(d.client.profile || {}), tier: d.client.tier || 'coach' };
+  S.prof = { name: d.client.name, perWeek: d.client.perWeek, startDate: d.client.startDate, note: d.client.note, active: d.client.active, paidUntil: d.client.paidUntil || '', profile: clone(d.client.profile || {}), tier: d.client.tier || 'coach', days: ((d.client.settings || {}).days || []).slice(), train: !!(d.client.settings || {}).train };
   S.comments = {}; S.confirmDel = null; S.injForm = null;
 }
 
@@ -3282,7 +3288,7 @@ var ACT = {
   },
   saveProfile: function () {
     var p = S.prof;
-    busyRun(api('coachSaveClient', S.pw, { id: S.data.client.id, name: p.name, perWeek: p.perWeek, startDate: p.startDate, note: p.note, active: p.active, paidUntil: p.paidUntil, profile: p.profile, tier: p.tier }), function (d) { openClientBundle(d); S.overviewStale = true; toast('Профиль сохранен'); });
+    busyRun(api('coachSaveClient', S.pw, { id: S.data.client.id, name: p.name, perWeek: p.perWeek, startDate: p.startDate, note: p.note, active: p.active, paidUntil: p.paidUntil, profile: p.profile, tier: p.tier, days: p.days || [], train: !!p.train }), function (d) { openClientBundle(d); S.overviewStale = true; toast('Профиль сохранен'); });
   },
   resetLink: function () {
     if (S.confirmDel !== 'link') { S.confirmDel = 'link'; render(); return; }
@@ -3458,7 +3464,7 @@ function haptic(kind) {
 }
 
 /* ════════════ Тема и настройки ════════════ */
-var DEF_SET = { theme: 'auto', hour: 10, idle: true, measure: true, comment: true, checkin: true, rest: true, vibro: true, sound: true, onboarded: true, logMode: 'full', restDef: 90, flash: false, askWeight: true, askFeel: true };
+var DEF_SET = { theme: 'auto', hour: 10, idle: true, measure: true, comment: true, checkin: true, rest: true, vibro: true, sound: true, onboarded: true, logMode: 'full', restDef: 90, flash: false, askWeight: true, askFeel: true, train: false, days: [] };
 function settings() {
   if (S.mode === 'client' && S.data && S.data.client && S.data.client.settings) return Object.assign({}, DEF_SET, S.data.client.settings);
   return Object.assign({}, DEF_SET, { theme: store.get('mt_theme') || 'auto', rest: store.get('mt_rest_on') === true, vibro: store.get('mt_vibro') !== false, sound: store.get('mt_sound') !== false });
@@ -3773,7 +3779,7 @@ function homeView() {
   } else {
     var idx = dayIdx(d, nd.day), tp = TYPES[typeOf(nd)], cont = draft && !draft.id && draft.blocks;
     var sets = 0; nd.exercises.forEach(function (x) { sets += parseInt(x.sets, 10) || 0; });
-    h += '<div class="card tcard"><div class="row"><span class="tdot" style="background:' + tp[1] + '"></span><div class="grow"><div class="tm" style="margin:0 0 2px">' + (doneToday.length ? 'Следующая' : cont ? 'В процессе' : 'Сегодня') + ' · ' + tp[0].toLowerCase() + '</div>' +
+    h += '<div class="card tcard"><div class="row"><span class="tdot" style="background:' + tp[1] + '"></span><div class="grow"><div class="tm" style="margin:0 0 2px">' + todayLabel(doneToday.length, cont) + ' · ' + tp[0].toLowerCase() + '</div>' +
       '<div class="tt">' + esc(nd.title || 'Тренировка ' + dayLetter(idx)) + '</div>' +
       '<div class="tm">' + nd.exercises.length + ' ' + plural(nd.exercises.length, 'упражнение', 'упражнения', 'упражнений') + (sets ? ' · ' + sets + ' ' + plural(sets, 'подход', 'подхода', 'подходов') : '') + '</div></div></div>' +
       '<button class="btn primary block" data-a="startLog">' + ICO.play + ' ' + (cont ? 'Продолжить' : 'Начать') + '</button></div>';
@@ -4813,6 +4819,189 @@ function flashScreen() {
 }
 
 /* план: при открытии упражнения видно технику */
+
+
+/* ═══════════ v7: мгновенная загрузка, офлайн, дни тренировок ═══════════ */
+var WD_FULL = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+var WD_SHORT = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+function todayTitle() { var t = today(), d = parseD(t); return WD_FULL[d.getUTCDay()] + ', ' + dLong(t); }
+function isoWd(s) { var g = parseD(s).getUTCDay(); return g === 0 ? 7 : g; }
+function trainDays() { var st = settings(); return Array.isArray(st.days) ? st.days : []; }
+function todayLabel(doneToday, cont) {
+  if (doneToday) return 'Следующая';
+  if (cont) return 'В процессе';
+  var days = trainDays();
+  if (days.length && days.indexOf(isoWd(today())) < 0) {
+    var t = today();
+    for (var i = 1; i <= 7; i++) { var n = addDays(t, i); if (days.indexOf(isoWd(n)) >= 0) return 'Сегодня отдых · следующая ' + (i === 1 ? 'завтра' : WD_SHORT[isoWd(n) - 1].toLowerCase()); }
+  }
+  return 'Сегодня';
+}
+
+/* кэш: показываем последние данные сразу, свежие подгружаем в фоне */
+var setDataV6 = setData;
+setData = function (d) {
+  setDataV6(d);
+  if (S.mode === 'client' && S.token && d && d.client) { try { localStorage.setItem('mt_cache_' + S.token, JSON.stringify(d)); } catch (e) {} }
+};
+function cacheOf(token) { return token ? store.get('mt_cache_' + token) : null; }
+function afterFirstData(d) {
+  if (!settings().onboarded) { S.onb = { step: 0, s: clone(settings()), p: clone(d.client.profile || {}) }; S.view = 'welcome'; }
+  else if (BOOT.view === 'month') { S.monthSel = BOOT.month || defaultMonth(); S.view = 'month'; }
+  else if (BOOT.view === 'checkin') { S.view = 'checkin'; }
+  else if (BOOT.view === 'renew') { S.renewOpen = true; }
+  else if (BOOT.view === 'injuries') { S.view = 'injuries'; }
+  else if (BOOT.view === 'intake') { openIntake(); }
+  BOOT.view = '';
+}
+function freshClient(hadCache) {
+  return api('clientLoad', S.token).then(function (d) {
+    if (S.mode !== 'client') return;
+    var quiet = hadCache && (S.view === 'log' || S.busy || document.querySelector('.shade') || (document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)));
+    setData(d);
+    if (!hadCache) afterFirstData(d);
+    syncTz();
+    applyTheme();
+    if (!quiet) { S.still = hadCache; render(); }
+    flushQueue();
+  });
+}
+function bootClient() {
+  if (!S.token) return fatal('Открой личную ссылку, которую прислал тренер. В ней есть ключ доступа.');
+  var c = cacheOf(S.token);
+  if (c && c.client) {
+    setData(c); afterFirstData(c); applyTheme(); render();
+    freshClient(true).catch(function () { toast('Нет связи. Показаны сохраненные данные', true); });
+    return;
+  }
+  loading('Загружаю твой дневник');
+  freshClient(false).catch(function (e) { fatal(errText(e), true); });
+}
+function bootTg() {
+  var w0 = store.get('mt_who');
+  var fast = w0 && w0.clients && w0.clients.length === 1 && BOOT.mode !== 'coach' && !(w0.coach && !w0.clients.length) && cacheOf(w0.clients[0].token);
+  if (fast) { S.who = w0; S.mode = 'client'; S.token = w0.clients[0].token; bootClient(); }
+  else loading('Открываю дневник');
+  api('whoami').then(function (w) {
+    store.set('mt_who', w);
+    if (fast) {
+      if (w.clients.length === 1 && w.clients[0].token === S.token) { S.who = w; return; }
+      location.reload(); return;
+    }
+    S.who = w;
+    if (w.coach && (BOOT.mode === 'coach' || !w.clients.length)) { S.mode = 'coach'; S.pw = ''; loadOverview(true); return; }
+    if (w.clients.length === 1) { S.mode = 'client'; S.token = w.clients[0].token; bootClient(); return; }
+    if (w.clients.length > 1) { S.mode = 'client'; renderPick(); return; }
+    if (BOOT.token) { S.mode = 'client'; bootClient(); return; }
+    if (BOOT.mode === 'coach') { S.mode = 'coach'; bootCoach(); return; }
+    fatal(w.paused ? 'Доступ сейчас на паузе. Напиши тренеру.' : 'Этот Telegram еще не привязан к дневнику. Открой личную ссылку на бота, которую прислал тренер, и нажми «Запустить».');
+  }).catch(function (e) { if (!fast) fatal(errText(e), true); });
+}
+
+/* офлайн: тренировка сохраняется в телефоне и уходит сама */
+function queue() { return store.get('mt_queue') || []; }
+function isNetErr(e) { return /Нет связи|Failed to fetch|NetworkError|network/i.test(errText(e)); }
+var apiV6 = api;
+api = function (fn) {
+  var args = Array.prototype.slice.call(arguments);
+  if (fn === 'clientSaveSession' && args[2] && !args[2].id && !args[2].cid) args[2].cid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+  var p = apiV6.apply(null, args);
+  if (fn !== 'clientSaveSession' || (args[2] && args[2].id)) return p;
+  return p.catch(function (e) {
+    if (!isNetErr(e)) throw e;
+    var q = queue(); q.push({ token: args[1], payload: args[2], at: Date.now() }); store.set('mt_queue', q);
+    throw new Error('__queued__');
+  });
+};
+var busyRunV6 = busyRun;
+busyRun = function (promise, onOk) {
+  S.busy = true; render();
+  return promise.then(function (r) { S.busy = false; onOk(r); render(); })
+    .catch(function (e) {
+      S.busy = false;
+      if (errText(e) === '__queued__') {
+        store.del(draftKey()); S.log = null; stopRest(); S.view = 'home'; render(); window.scrollTo(0, 0);
+        haptic('success'); toast('Нет интернета. Тренировка сохранена в телефоне и отправится сама');
+        return;
+      }
+      render(); toast(errText(e), true);
+    });
+};
+var flushing = false;
+function flushQueue() {
+  var q = queue(); if (!q.length || flushing) return;
+  flushing = true;
+  var item = q[0];
+  apiV6('clientSaveSession', item.token, item.payload).then(function (d) {
+    var rest = queue().filter(function (x) { return x.payload.cid !== item.payload.cid; });
+    store.set('mt_queue', rest); flushing = false;
+    if (S.mode === 'client' && S.token === item.token) { setData(d); if (S.view !== 'log') { S.still = true; render(); } }
+    toast('Тренировка от ' + dLong(item.payload.date) + ' отправлена');
+    if (rest.length) setTimeout(flushQueue, 800);
+  }).catch(function (e) {
+    flushing = false;
+    if (!isNetErr(e)) { var rest = queue().filter(function (x) { return x.payload.cid !== item.payload.cid; }); store.set('mt_queue', rest); toast('Не удалось отправить тренировку: ' + errText(e), true); }
+  });
+}
+window.addEventListener('online', function () { setTimeout(flushQueue, 1500); });
+setInterval(function () { if (navigator.onLine !== false) flushQueue(); }, 45000);
+function queueBanner() {
+  var q = queue().filter(function (x) { return x.token === S.token; }); if (!q.length) return '';
+  return '<button class="card tipc tap" style="width:100%;text-align:left;color:inherit;margin-top:12px" data-a="flushNow"><span class="ti">↻</span><span class="grow"><b>' + q.length + ' ' + plural(q.length, 'тренировка ждет', 'тренировки ждут', 'тренировок ждут') + ' отправки</b><span class="muted small" style="display:block">Отправится сама, когда появится интернет. Нажми, чтобы попробовать сейчас</span></span></button>';
+}
+ACT.flushNow = function () { flushQueue(); toast('Пробую отправить'); };
+
+/* главная: дата и баннер очереди */
+var homeViewV5 = homeView;
+homeView = function () {
+  var h = homeViewV5();
+  h = h.replace(/<p class="greet2">([^<]*)<\/p>/, '<p class="greet2">' + todayTitle() + ' · $1</p>');
+  var qb = queueBanner();
+  if (qb) h = h.replace('<section class="todayw">', qb + '<section class="todayw">');
+  return h;
+};
+
+/* дни тренировок: выбор в настройках */
+function daysPick(days, action) {
+  return '<div class="wdpick">' + WD_SHORT.map(function (n, i) { var on = days.indexOf(i + 1) >= 0; return '<button type="button" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '" data-a="' + action + '" data-v="' + (i + 1) + '">' + n + '</button>'; }).join('') + '</div>';
+}
+var notifyRowsV6 = notifyRows;
+notifyRows = function (st, action, chg) {
+  var h = notifyRowsV6(st, action, chg);
+  var days = Array.isArray(st.days) ? st.days : [];
+  var block = swRow('train', 'В дни тренировок', 'Напомню в выбранные дни, если тренировки еще не было', st.train, action) +
+    (st.train ? '<div style="padding:0 0 14px">' + daysPick(days, action === 'onbSw' ? 'onbDay' : 'setDay') + (days.length ? '' : '<p class="muted tiny" style="margin-top:6px">Выбери дни</p>') + '</div>' : '');
+  return h.replace('<div class="card pad">', '<div class="card pad">' + block);
+};
+ACT.setDay = function (el) {
+  var d = trainDays().slice(), v = +el.dataset.v, i = d.indexOf(v);
+  if (i >= 0) d.splice(i, 1); else d.push(v);
+  saveSetting({ days: d.sort() }, true); S.still = true; render();
+};
+ACT.onbDay = function (el) {
+  var d = (S.onb.s.days || []).slice(), v = +el.dataset.v, i = d.indexOf(v);
+  if (i >= 0) d.splice(i, 1); else d.push(v);
+  S.onb.s.days = d.sort(); render();
+};
+/* тренер: дни тренировок в профиле клиента */
+ACT.profDay = function (el) {
+  var d = (S.prof.days || []).slice(), v = +el.dataset.v, i = d.indexOf(v);
+  if (i >= 0) d.splice(i, 1); else d.push(v);
+  S.prof.days = d.sort(); S.still = true; render();
+};
+ACT.profTrain = function () { S.prof.train = !S.prof.train; S.still = true; render(); };
+function profDaysBlock(p) {
+  return '<div class="f"><span>Дни тренировок</span>' + daysPick(p.days || [], 'profDay') +
+    '<button type="button" class="toggle' + (p.train ? ' on' : '') + '" data-a="profTrain" aria-pressed="' + !!p.train + '" style="margin-top:10px"><span class="knob"></span>Напоминать в эти дни</button></div>';
+}
+
+/* план: отметить дни по расписанию */
+var planViewV5 = planView;
+planView = function (d) {
+  var h = planViewV5(d), days = trainDays(); if (!days.length) return h;
+  var i = 0;
+  return h.replace(/<div class="pd([^"]*)">/g, function (m, cls) { i++; return '<div class="pd' + cls + (days.indexOf(i) >= 0 ? ' planned' : '') + '">'; });
+};
 
 })();
 </script>
