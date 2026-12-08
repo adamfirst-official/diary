@@ -717,6 +717,16 @@ input[type=date], input[type=month], input[type=time] { min-width: 0; width: 100
 .seg3 { display: grid; grid-template-columns: repeat(3, 1fr); }
 .seg3 button { padding: 10px 4px; font-size: 14px; }
 [data-theme="light"] .plan-week .pd.today { background: var(--cta); color: var(--cta-fg); border-color: var(--cta); }
+.wdpick { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.wdpick button { height: 40px; border-radius: 12px; background: var(--steel-2); border: 1px solid var(--glass-bd); color: var(--chalk-2); font: 700 13px var(--body); transition: transform .18s cubic-bezier(.3,1.4,.5,1); }
+.wdpick button:active { transform: scale(.92); }
+.wdpick button.on { background: var(--yellow); border-color: var(--yellow); color: var(--on-acc); }
+.plan-week .pd.planned { box-shadow: inset 0 0 0 1.5px var(--acc-45); }
+.plan-week .pd.today.planned { box-shadow: none; }
+.exv { display: block; font: 500 13px var(--body); color: var(--muted); margin-top: 1px; }
+.pex .exv { display: inline; margin-left: 6px; }
+.pex .exv::before { content: '· '; }
+.pickc { width: 100%; color: inherit; padding: 18px; }
 </style>
 </head>
 <body>
@@ -728,7 +738,7 @@ window.API_URL = 'https://script.google.com/macros/s/AKfycby1udyOTh1SHYSe1JQ77OT
 (function () {
   var q = new URLSearchParams(location.search);
   window.BOOT = { mode: q.has('coach') ? 'coach' : 'client', token: q.get('k') || q.get('c') || '',
-    view: q.has('checkin') ? 'checkin' : q.has('month') ? 'month' : q.has('renew') ? 'renew' : q.has('injuries') ? 'injuries' : q.has('intake') ? 'intake' : '', month: /^\d{4}-\d{2}$/.test(q.get('month') || '') ? q.get('month') : '' };
+    view: q.has('review') ? 'review' : q.has('checkin') ? 'checkin' : q.has('month') ? 'month' : q.has('renew') ? 'renew' : q.has('injuries') ? 'injuries' : q.has('intake') ? 'intake' : '', month: /^\d{4}-\d{2}$/.test(q.get('month') || '') ? q.get('month') : '' };
 })();
 </script>
 <script>
@@ -1616,7 +1626,7 @@ function payBanner(d) {
     (req ? '<p class="small" style="margin-top:4px;color:var(--chalk-2)">Заявка на продление отправлена (' + esc(req.split('|')[0]) + ' мес.). ' + esc(d.coachName || 'Тренер') + ' напишет тебе.</p>'
       : '<p class="small" style="margin-top:4px;color:var(--chalk-2)">Чтобы план и отчеты шли дальше без перерыва, нажми «Продлить».</p>') +
     '<div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap">' + (req ? '' : '<button class="btn sm primary" data-a="openRenew">Продлить</button>') +
-    (tg ? '<a class="btn sm" href="https://t.me/' + encodeURIComponent(tg) + '" target="_blank" rel="noopener">Написать ' + esc(d.coachName || 'тренеру') + '</a>' : '') + '</div></section>';
+    (tg ? '<a class="btn sm" href="https://t.me/' + encodeURIComponent(tg) + '" target="_blank" rel="noopener">Написать</a>' : '') + '</div></section>';
 }
 function renewSheet() {
   return '<div class="shade" data-a="sheetClose"><div class="sheetbox" role="dialog" aria-modal="true" aria-label="Продление" data-a="noop">' +
@@ -1930,7 +1940,7 @@ function soundOn() { return settings().sound !== false; }
 function unlockAudio() {
   if (SND.ok || !soundOn()) return;
   try {
-    SND.a = new Audio(wavUri([[880, .16], [0, .09], [880, .16], [0, .09], [1320, .32], [0, .25], [880, .16], [0, .09], [880, .16], [0, .09], [1320, .32]]));
+    SND.a = new Audio(wavUri([[880, .2], [0, .08], [880, .2], [0, .08], [1320, .45], [0, .3], [880, .2], [0, .08], [880, .2], [0, .08], [1320, .45], [0, .3], [880, .2], [0, .08], [880, .2], [0, .08], [1320, .7]]));
     SND.soft = new Audio(wavUri([[660, .12, .6]]));
     [SND.a, SND.soft].forEach(function (a) {
       a.preload = 'auto'; a.muted = true;
@@ -2184,6 +2194,7 @@ function renderCoach() {
   else if (S.coachView === 'settings') body = settingsView();
   else if (S.coachView === 'library') body = libraryView();
   else if (S.coachView === 'pult') body = pultView();
+  else if (S.coachView === 'exercises') body = exercisesView();
   if (S.paySheet) body += paySheet();
   app.innerHTML = topBar(S.coachView === 'login' ? '' : 'Панель тренера') + '<main class="main coach' + (S.coachView === 'client' && S.coachTab === 'plan' ? ' has-savebar' : '') + '">' + body + '</main>';
   hydrate();
@@ -2796,13 +2807,15 @@ function planEditor() {
     (S.tplForm ? tplForm() : '') + (S.tplSuggestOn ? tplSuggest() : '');
   if (others.length) h += '<select class="in" style="margin-top:12px" data-c="copyPlan" aria-label="Скопировать план"><option value="">Скопировать план у другого клиента…</option>' +
     others.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join('') + '</select>';
+  loadExCat();
+  h += '<datalist id="excat">' + exCatalog().map(function (n) { return '<option value="' + esc(n) + '">'; }).join('') + '</datalist>';
   P.forEach(function (day, di) {
     h += '<div class="pe-day"><div class="row">' + plateSVG(day.day || '?', di, 36) +
       '<input class="in" style="width:64px;text-align:center" data-b="plan:' + di + '.day" value="' + esc(day.day) + '" aria-label="Буква дня" maxlength="3">' +
       '<input class="in grow" data-b="plan:' + di + '.title" value="' + esc(day.title) + '" placeholder="Название, например Верх тела"></div>';
     day.exercises.forEach(function (x, xi) {
       var p = 'plan:' + di + '.exercises.' + xi + '.';
-      h += '<div class="pe-ex"><div class="row"><span class="muted small num" style="width:18px">' + (xi + 1) + '</span><input class="in grow" data-b="' + p + 'exercise" value="' + esc(x.exercise) + '" placeholder="Упражнение">' +
+      h += '<div class="pe-ex"><div class="row"><span class="muted small num" style="width:18px">' + (xi + 1) + '</span><div class="grow" style="display:grid;gap:6px"><input class="in" list="excat" data-c="exPart" data-k="b" data-i="' + di + '" data-j="' + xi + '" value="' + esc(baseName(x.exercise)) + '" placeholder="Упражнение"><input class="in" data-c="exPart" data-k="v" data-i="' + di + '" data-j="' + xi + '" value="' + esc(variantOf(x.exercise)) + '" placeholder="Вариация, по желанию: высокая постановка ног" style="min-height:40px;font-size:14px"></div>' +
         '<button class="icon-btn" type="button" data-a="moveEx" data-i="' + di + '" data-j="' + xi + '" data-v="-1" aria-label="Выше"' + (xi === 0 ? ' disabled' : '') + '>↑</button>' +
         '<button class="icon-btn" type="button" data-a="delEx" data-i="' + di + '" data-j="' + xi + '" aria-label="Удалить упражнение">✕</button></div>' +
         '<div class="grid4" style="margin-top:8px">' +
@@ -2862,7 +2875,7 @@ function profileView() {
     (S.data.client.nick ? '<p class="muted tiny" style="margin-top:-4px">Сам клиент назвал себя: ' + esc(S.data.client.nick) + '</p>' : '') +
     '<div class="grid2"><label class="f"><span>Тренировок в неделю</span><input class="in" type="number" inputmode="numeric" min="1" max="14" data-b="prof:perWeek" value="' + esc(p.perWeek) + '"></label>' +
     '<label class="f"><span>Дата старта</span><input class="in" type="date" data-b="prof:startDate" value="' + esc(p.startDate) + '"></label></div>' +
-    '<div class="f"><span>Формат</span>' + tierSeg(p.tier, 'profTier') + '<span class="muted tiny" style="margin-top:6px;display:block">' + (p.tier === 'app' ? 'Без чата с тобой. Вместо вкладки «Тренер» витрина «Адам» с ведением и материалами.' : 'Вкладка «Тренер»: переписка по тренировкам, твои комментарии, вопросы недели.') + '</span></div>' +
+    profDaysBlock(p) + '<div class="f"><span>Формат</span>' + tierSeg(p.tier, 'profTier') + '<span class="muted tiny" style="margin-top:6px;display:block">' + (p.tier === 'app' ? 'Без чата с тобой. Вместо вкладки «Тренер» витрина «Адам» с ведением и материалами.' : 'Вкладка «Тренер»: переписка по тренировкам, твои комментарии, вопросы недели.') + '</span></div>' +
     '<div class="grid2"><label class="f"><span>Оплачено до</span><input class="in" type="date" data-b="prof:paidUntil" value="' + esc(p.paidUntil) + '"></label>' +
     '<div class="f" style="display:flex;align-items:flex-end"><button class="btn block" type="button" data-a="profMonth">+1 месяц</button></div></div>' +
     '<p class="muted tiny" style="margin-top:-2px">За 5 дней до даты клиент увидит напоминание о продлении, а ты плашку в списке.</p>' +
@@ -2879,7 +2892,7 @@ function openClientBundle(d, tab) {
   S.coachView = 'client';
   if (tab) S.coachTab = tab;
   S.planDraft = draftFromPlan(d.plan);
-  S.prof = { name: d.client.name, perWeek: d.client.perWeek, startDate: d.client.startDate, note: d.client.note, active: d.client.active, paidUntil: d.client.paidUntil || '', profile: clone(d.client.profile || {}), tier: d.client.tier || 'coach' };
+  S.prof = { name: d.client.name, perWeek: d.client.perWeek, startDate: d.client.startDate, note: d.client.note, active: d.client.active, paidUntil: d.client.paidUntil || '', profile: clone(d.client.profile || {}), tier: d.client.tier || 'coach', days: ((d.client.settings || {}).days || []).slice(), train: !!(d.client.settings || {}).train };
   S.comments = {}; S.confirmDel = null; S.injForm = null;
 }
 
@@ -3282,7 +3295,7 @@ var ACT = {
   },
   saveProfile: function () {
     var p = S.prof;
-    busyRun(api('coachSaveClient', S.pw, { id: S.data.client.id, name: p.name, perWeek: p.perWeek, startDate: p.startDate, note: p.note, active: p.active, paidUntil: p.paidUntil, profile: p.profile, tier: p.tier }), function (d) { openClientBundle(d); S.overviewStale = true; toast('Профиль сохранен'); });
+    busyRun(api('coachSaveClient', S.pw, { id: S.data.client.id, name: p.name, perWeek: p.perWeek, startDate: p.startDate, note: p.note, active: p.active, paidUntil: p.paidUntil, profile: p.profile, tier: p.tier, days: p.days || [], train: !!p.train }), function (d) { openClientBundle(d); S.overviewStale = true; toast('Профиль сохранен'); });
   },
   resetLink: function () {
     if (S.confirmDel !== 'link') { S.confirmDel = 'link'; render(); return; }
@@ -3458,7 +3471,7 @@ function haptic(kind) {
 }
 
 /* ════════════ Тема и настройки ════════════ */
-var DEF_SET = { theme: 'auto', hour: 10, idle: true, measure: true, comment: true, checkin: true, rest: true, vibro: true, sound: true, onboarded: true, logMode: 'full', restDef: 90, flash: false, askWeight: true, askFeel: true };
+var DEF_SET = { theme: 'auto', hour: 10, idle: true, measure: true, comment: true, checkin: true, rest: true, vibro: true, sound: true, onboarded: true, logMode: 'full', restDef: 90, flash: false, askWeight: true, askFeel: true, train: false, days: [] };
 function settings() {
   if (S.mode === 'client' && S.data && S.data.client && S.data.client.settings) return Object.assign({}, DEF_SET, S.data.client.settings);
   return Object.assign({}, DEF_SET, { theme: store.get('mt_theme') || 'auto', rest: store.get('mt_rest_on') === true, vibro: store.get('mt_vibro') !== false, sound: store.get('mt_sound') !== false });
@@ -3500,7 +3513,8 @@ function saveSetting(patch, quiet) {
   }
   S.data.client.settings = Object.assign({}, settings(), patch);
   applyTheme(); if (!quiet) render();
-  api('clientSaveSettings', S.token, patch).then(function (d) { S.data.client.settings = d.client.settings; })
+  var seq = S.setSeq = (S.setSeq || 0) + 1;
+  api('clientSaveSettings', S.token, S.data.client.settings).then(function (d) { if (seq === S.setSeq) S.data.client.settings = d.client.settings; })
     .catch(function (e) { toast(errText(e), true); });
 }
 
@@ -3640,7 +3654,7 @@ function navItems() {
   return [['home', 'Сегодня', ICO.home, ICO.homeOn], ['plan', 'План', ICO.plan, ICO.planOn], ['stats', 'Прогресс', ICO.stats, ICO.statsOn], last];
 }
 function navCur() {
-  if (S.mode === 'coach') return S.coachView === 'client' || S.coachView === 'new' ? 'list' : S.coachView;
+  if (S.mode === 'coach') return S.coachView === 'client' || S.coachView === 'new' ? 'list' : S.coachView === 'exercises' ? 'library' : S.coachView;
   if (S.view === 'saved') return 'home';
   if (S.view === 'history') return 'stats';
   return S.view;
@@ -3773,7 +3787,7 @@ function homeView() {
   } else {
     var idx = dayIdx(d, nd.day), tp = TYPES[typeOf(nd)], cont = draft && !draft.id && draft.blocks;
     var sets = 0; nd.exercises.forEach(function (x) { sets += parseInt(x.sets, 10) || 0; });
-    h += '<div class="card tcard"><div class="row"><span class="tdot" style="background:' + tp[1] + '"></span><div class="grow"><div class="tm" style="margin:0 0 2px">' + (doneToday.length ? 'Следующая' : cont ? 'В процессе' : 'Сегодня') + ' · ' + tp[0].toLowerCase() + '</div>' +
+    h += '<div class="card tcard"><div class="row"><span class="tdot" style="background:' + tp[1] + '"></span><div class="grow"><div class="tm" style="margin:0 0 2px">' + todayLabel(doneToday.length, cont) + ' · ' + tp[0].toLowerCase() + '</div>' +
       '<div class="tt">' + esc(nd.title || 'Тренировка ' + dayLetter(idx)) + '</div>' +
       '<div class="tm">' + nd.exercises.length + ' ' + plural(nd.exercises.length, 'упражнение', 'упражнения', 'упражнений') + (sets ? ' · ' + sets + ' ' + plural(sets, 'подход', 'подхода', 'подходов') : '') + '</div></div></div>' +
       '<button class="btn primary block" data-a="startLog">' + ICO.play + ' ' + (cont ? 'Продолжить' : 'Начать') + '</button></div>';
@@ -3827,7 +3841,7 @@ function planView(d) {
       var dose = (x.sets ? x.sets + ' × ' : '') + (x.reps || ''), meta = [];
       if (x.weight) meta.push(/^[\d.,]+$/.test(x.weight) ? x.weight + ' кг' : x.weight);
       if (x.rest) meta.push(/без/i.test(x.rest) ? x.rest : 'отдых ' + x.rest);
-      return '<div class="pex' + (x._ss ? ' ss2' : '') + '"><div class="row"><span class="grow">' + esc(x.exercise) + '</span><span class="num muted small">' + esc(dose) + '</span></div>' +
+      return '<div class="pex' + (x._ss ? ' ss2' : '') + '"><div class="row"><span class="grow">' + exTitle(x.exercise) + '</span><span class="num muted small">' + esc(dose) + '</span></div>' +
         (meta.length || x.note ? '<div class="muted tiny" style="margin-top:2px">' + esc(meta.join(' · ')) + (x.note ? (meta.length ? ' · ' : '') + esc(x.note) : '') + '</div>' : '') + '</div>';
     }).join('') + (next ? '<button class="btn primary block" style="margin-top:12px" data-a="startLog">' + ICO.play + ' Начать</button>' : '') + '</div>';
     return r + '</div>';
@@ -3975,7 +3989,7 @@ function exCard(A, L, b, bi, open, full) {
     target = parts.join(' · ');
   }
   var h = '<div class="xcard ' + (open ? 'open' : 'closed') + (all ? ' complete' : '') + '" data-bi="' + bi + '">';
-  h += '<button class="exhead" data-a="exToggle" data-i="' + bi + '" aria-expanded="' + !!open + '"><span class="grow"><span class="en" style="display:block">' + esc(b.exercise || 'Новое упражнение') + '</span>' +
+  h += '<button class="exhead" data-a="exToggle" data-i="' + bi + '" aria-expanded="' + !!open + '"><span class="grow"><span class="en" style="display:block">' + exTitle(b.exercise, 'Новое упражнение') + '</span>' +
     (target || b.orig ? '<span class="em">' + (b.orig ? 'вместо «' + esc(b.orig) + '» · ' : '') + esc(target) + '</span>' : '') + '</span>' +
     '<span class="ec' + (all ? ' done' : '') + '" data-cnt="' + bi + '">' + (all ? ICO.check : done + '/' + b.sets.length) + '</span>' + ICO.chev + '</button>';
   if (!open) return h + '</div>';
@@ -4217,7 +4231,7 @@ ACT.go = function (el) { if (el.dataset.v === 'history') { S.progTab = 'hist'; S
 var renderCoachOld = renderCoach;
 renderCoach = function () {
   renderCoachOld();
-  if (S.overview && ['list', 'pult', 'library'].indexOf(S.coachView) >= 0) { app.insertAdjacentHTML('beforeend', navBar()); S.navPop = ''; }
+  if (S.overview && ['list', 'pult', 'library', 'exercises'].indexOf(S.coachView) >= 0) { app.insertAdjacentHTML('beforeend', navBar()); S.navPop = ''; }
 };
 function tierSeg(cur, action) {
   return '<div class="seg" style="display:grid;grid-template-columns:1fr 1fr"><button type="button" class="' + (cur !== 'app' ? 'on' : '') + '" data-a="' + action + '" data-v="coach">Онлайн-ведение</button><button type="button" class="' + (cur === 'app' ? 'on' : '') + '" data-a="' + action + '" data-v="app">Только приложение</button></div>';
@@ -4368,9 +4382,9 @@ function settingsView() {
     h += '<section class="sec"><div class="sec-head"><h3>Здоровье</h3></div><div class="card pad">' +
       '<button class="setting tap" data-a="openInjuries"><div class="grow"><b>Травмы и ограничения</b><p class="muted small" style="margin-top:2px">' + injSummary(d) + '</p></div><span aria-hidden="true">›</span></button>' +
       (isCoaching() ? '<button class="setting tap" data-a="openIntake"><div class="grow"><b>Анкета для тренера</b><p class="muted small" style="margin-top:2px">' + (d.intake ? 'Заполнена ' + dLong(d.intake.date) + '. Можно дополнить' : 'Еще не заполнена') + '</p></div><span aria-hidden="true">›</span></button>' : '') + '</div></section>';
+    h += refCard(d, true);
     h += '<section class="sec"><button class="card setting tap" style="width:100%;color:inherit;text-align:left" data-a="toggle" data-id="tgtEdit"><div class="grow"><b>Цель с дедлайном</b><p class="muted small" style="margin-top:2px">' + (d.client.target ? esc((d.client.target.kind === 'weight' ? 'Вес тела ' : d.client.target.exercise + ' ') + kg(d.client.target.value) + ' кг к ' + dLong(d.client.target.date)) : 'Не задана') + '</p></div>' + ICO.chev + '</button>' +
       (S.open.tgtEdit ? '<div style="margin-top:10px">' + targetFields(d, S.tgtDraft || d.client.target || {}, 'tgtPick', 'tgtField') + '</div>' : '') + '</section>';
-    h += refCard(d, true);
     if (isCoaching() && d.client.paidUntil) h += '<section class="sec"><div class="card pad row"><span class="grow small">Ведение оплачено до <b>' + dLong(d.client.paidUntil) + '</b></span>' + (d.client.renewReq ? '<span class="small muted">заявка отправлена</span>' : '<button class="btn sm" data-a="openRenew">Продлить</button>') + '</div></section>';
   }
   if (S.who && S.who.coach && !coach) h += '<section class="sec"><button class="btn block" data-a="toCoach">Панель тренера</button></section>';
@@ -4667,7 +4681,7 @@ function exCard(A, L, b, bi, open, full) {
     target = parts.join(' · ');
   }
   var h = '<div class="xcard ' + (open ? 'open' : 'closed') + (all ? ' complete' : '') + '" data-bi="' + bi + '">';
-  h += '<button class="exhead" data-a="exToggle" data-i="' + bi + '" aria-expanded="' + !!open + '"><span class="grow"><span class="en" style="display:block">' + esc(b.exercise || 'Новое упражнение') + '</span>' +
+  h += '<button class="exhead" data-a="exToggle" data-i="' + bi + '" aria-expanded="' + !!open + '"><span class="grow"><span class="en" style="display:block">' + exTitle(b.exercise, 'Новое упражнение') + '</span>' +
     (target || b.orig ? '<span class="em">' + (b.orig ? 'вместо «' + esc(b.orig) + '» · ' : '') + esc(target) + '</span>' : '') + '</span>' +
     '<span class="ec' + (all ? ' done' : '') + '" data-cnt="' + bi + '">' + (all ? ICO.check : done + '/' + b.sets.length) + '</span>' + ICO.chev + '</button>';
   if (!open) return h + '</div>';
@@ -4813,6 +4827,315 @@ function flashScreen() {
 }
 
 /* план: при открытии упражнения видно технику */
+
+
+/* ═══════════ v7: мгновенная загрузка, офлайн, дни тренировок ═══════════ */
+var WD_FULL = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+var WD_SHORT = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+function todayTitle() { var t = today(), d = parseD(t); return WD_FULL[d.getUTCDay()] + ', ' + dLong(t); }
+function isoWd(s) { var g = parseD(s).getUTCDay(); return g === 0 ? 7 : g; }
+function trainDays() { var st = settings(); return Array.isArray(st.days) ? st.days : []; }
+function todayLabel(doneToday, cont) {
+  if (doneToday) return 'Следующая';
+  if (cont) return 'В процессе';
+  var days = trainDays();
+  if (days.length && days.indexOf(isoWd(today())) < 0) {
+    var t = today();
+    for (var i = 1; i <= 7; i++) { var n = addDays(t, i); if (days.indexOf(isoWd(n)) >= 0) return 'Сегодня отдых · следующая ' + (i === 1 ? 'завтра' : WD_SHORT[isoWd(n) - 1].toLowerCase()); }
+  }
+  return 'Сегодня';
+}
+
+/* кэш: показываем последние данные сразу, свежие подгружаем в фоне */
+var setDataV6 = setData;
+setData = function (d) {
+  setDataV6(d);
+  if (S.mode === 'client' && S.token && d && d.client) { try { localStorage.setItem('mt_cache_' + S.token, JSON.stringify(d)); } catch (e) {} }
+};
+function cacheOf(token) { return token ? store.get('mt_cache_' + token) : null; }
+function afterFirstData(d) {
+  if (!settings().onboarded) { S.onb = { step: 0, s: clone(settings()), p: clone(d.client.profile || {}) }; S.view = 'welcome'; }
+  else if (BOOT.view === 'month') { S.monthSel = BOOT.month || defaultMonth(); S.view = 'month'; }
+  else if (BOOT.view === 'checkin') { S.view = 'checkin'; }
+  else if (BOOT.view === 'renew') { S.renewOpen = true; }
+  else if (BOOT.view === 'injuries') { S.view = 'injuries'; }
+  else if (BOOT.view === 'intake') { openIntake(); }
+  BOOT.view = '';
+}
+function freshClient(hadCache) {
+  return api('clientLoad', S.token).then(function (d) {
+    if (S.mode !== 'client') return;
+    var quiet = hadCache && (S.view === 'log' || S.busy || document.querySelector('.shade') || (document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)));
+    setData(d);
+    if (!hadCache) afterFirstData(d);
+    syncTz();
+    applyTheme();
+    if (!quiet) { S.still = hadCache; render(); }
+    flushQueue();
+  });
+}
+function bootClient() {
+  if (!S.token) return fatal('Открой личную ссылку, которую прислал тренер. В ней есть ключ доступа.');
+  var c = cacheOf(S.token);
+  if (c && c.client) {
+    // после загрузки всего кода: часть функций подключается ниже
+    setTimeout(function () {
+      try { setData(c); afterFirstData(c); applyTheme(); render(); } catch (e) { loading('Загружаю твой дневник'); }
+      freshClient(true).catch(function (e) { if (!S.data) fatal(errText(e), true); else toast('Нет связи. Показаны сохраненные данные', true); });
+    }, 0);
+    return;
+  }
+  loading('Загружаю твой дневник');
+  freshClient(false).catch(function (e) { fatal(errText(e), true); });
+}
+function bootTg() {
+  var w0 = store.get('mt_who');
+  var fast = w0 && w0.clients && w0.clients.length === 1 && BOOT.mode !== 'coach' && !(w0.coach && !w0.clients.length) && cacheOf(w0.clients[0].token);
+  if (fast) { S.who = w0; S.mode = 'client'; S.token = w0.clients[0].token; bootClient(); }
+  else loading('Открываю дневник');
+  api('whoami').then(function (w) {
+    store.set('mt_who', w);
+    if (fast) {
+      if (w.clients.length === 1 && w.clients[0].token === S.token) { S.who = w; return; }
+      location.reload(); return;
+    }
+    S.who = w;
+    if (w.coach && (BOOT.mode === 'coach' || !w.clients.length)) { S.mode = 'coach'; S.pw = ''; loadOverview(true); return; }
+    if (w.clients.length === 1) { S.mode = 'client'; S.token = w.clients[0].token; bootClient(); return; }
+    if (w.clients.length > 1) { S.mode = 'client'; renderPick(); return; }
+    if (BOOT.token) { S.mode = 'client'; bootClient(); return; }
+    if (BOOT.mode === 'coach') { S.mode = 'coach'; bootCoach(); return; }
+    fatal(w.paused ? 'Доступ сейчас на паузе. Напиши тренеру.' : 'Этот Telegram еще не привязан к дневнику. Открой личную ссылку на бота, которую прислал тренер, и нажми «Запустить».');
+  }).catch(function (e) { if (!fast) fatal(errText(e), true); });
+}
+
+/* офлайн: тренировка сохраняется в телефоне и уходит сама */
+function queue() { return store.get('mt_queue') || []; }
+function isNetErr(e) { return /Нет связи|Failed to fetch|NetworkError|network/i.test(errText(e)); }
+var apiV6 = api;
+api = function (fn) {
+  var args = Array.prototype.slice.call(arguments);
+  if (fn === 'clientSaveSession' && args[2] && !args[2].id && !args[2].cid) args[2].cid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+  var p = apiV6.apply(null, args);
+  if (fn !== 'clientSaveSession' || (args[2] && args[2].id)) return p;
+  return p.catch(function (e) {
+    if (!isNetErr(e)) throw e;
+    var q = queue(); q.push({ token: args[1], payload: args[2], at: Date.now() }); store.set('mt_queue', q);
+    throw new Error('__queued__');
+  });
+};
+var busyRunV6 = busyRun;
+busyRun = function (promise, onOk) {
+  S.busy = true; render();
+  return promise.then(function (r) { S.busy = false; onOk(r); render(); })
+    .catch(function (e) {
+      S.busy = false;
+      if (errText(e) === '__queued__') {
+        store.del(draftKey()); S.log = null; stopRest(); S.view = 'home'; render(); window.scrollTo(0, 0);
+        haptic('success'); toast('Нет интернета. Тренировка сохранена в телефоне и отправится сама');
+        return;
+      }
+      render(); toast(errText(e), true);
+    });
+};
+var flushing = false;
+function flushQueue() {
+  var q = queue(); if (!q.length || flushing) return;
+  flushing = true;
+  var item = q[0];
+  apiV6('clientSaveSession', item.token, item.payload).then(function (d) {
+    var rest = queue().filter(function (x) { return x.payload.cid !== item.payload.cid; });
+    store.set('mt_queue', rest); flushing = false;
+    if (S.mode === 'client' && S.token === item.token) { setData(d); if (S.view !== 'log') { S.still = true; render(); } }
+    toast('Тренировка от ' + dLong(item.payload.date) + ' отправлена');
+    if (rest.length) setTimeout(flushQueue, 800);
+  }).catch(function (e) {
+    flushing = false;
+    if (!isNetErr(e)) { var rest = queue().filter(function (x) { return x.payload.cid !== item.payload.cid; }); store.set('mt_queue', rest); toast('Не удалось отправить тренировку: ' + errText(e), true); }
+  });
+}
+window.addEventListener('online', function () { setTimeout(flushQueue, 1500); });
+setInterval(function () { if (navigator.onLine !== false) flushQueue(); }, 45000);
+function queueBanner() {
+  var q = queue().filter(function (x) { return x.token === S.token; }); if (!q.length) return '';
+  return '<button class="card tipc tap" style="width:100%;text-align:left;color:inherit;margin-top:12px" data-a="flushNow"><span class="ti">↻</span><span class="grow"><b>' + q.length + ' ' + plural(q.length, 'тренировка ждет', 'тренировки ждут', 'тренировок ждут') + ' отправки</b><span class="muted small" style="display:block">Отправится сама, когда появится интернет. Нажми, чтобы попробовать сейчас</span></span></button>';
+}
+ACT.flushNow = function () { flushQueue(); toast('Пробую отправить'); };
+
+/* главная: дата и баннер очереди */
+var homeViewV5 = homeView;
+homeView = function () {
+  var h = homeViewV5();
+  h = h.replace(/<p class="greet2">([^<]*)<\/p>/, '<p class="greet2">' + todayTitle() + ' · $1</p>');
+  var qb = queueBanner();
+  if (qb) h = h.replace('<section class="todayw">', qb + '<section class="todayw">');
+  return h;
+};
+
+/* дни тренировок: выбор в настройках */
+function daysPick(days, action) {
+  return '<div class="wdpick">' + WD_SHORT.map(function (n, i) { var on = days.indexOf(i + 1) >= 0; return '<button type="button" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '" data-a="' + action + '" data-v="' + (i + 1) + '">' + n + '</button>'; }).join('') + '</div>';
+}
+var notifyRowsV6 = notifyRows;
+notifyRows = function (st, action, chg) {
+  var h = notifyRowsV6(st, action, chg);
+  var days = Array.isArray(st.days) ? st.days : [];
+  var block = swRow('train', 'В дни тренировок', 'Напомню в выбранные дни, если тренировки еще не было', st.train, action) +
+    (st.train ? '<div style="padding:0 0 14px">' + daysPick(days, action === 'onbSw' ? 'onbDay' : 'setDay') + (days.length ? '' : '<p class="muted tiny" style="margin-top:6px">Выбери дни</p>') + '</div>' : '');
+  return h.replace('<div class="card pad">', '<div class="card pad">' + block);
+};
+ACT.setDay = function (el) {
+  var d = trainDays().slice(), v = +el.dataset.v, i = d.indexOf(v);
+  if (i >= 0) d.splice(i, 1); else d.push(v);
+  saveSetting({ days: d.sort() }, true); S.still = true; render();
+};
+ACT.onbDay = function (el) {
+  var d = (S.onb.s.days || []).slice(), v = +el.dataset.v, i = d.indexOf(v);
+  if (i >= 0) d.splice(i, 1); else d.push(v);
+  S.onb.s.days = d.sort(); render();
+};
+/* тренер: дни тренировок в профиле клиента */
+ACT.profDay = function (el) {
+  var d = (S.prof.days || []).slice(), v = +el.dataset.v, i = d.indexOf(v);
+  if (i >= 0) d.splice(i, 1); else d.push(v);
+  S.prof.days = d.sort(); S.still = true; render();
+};
+ACT.profTrain = function () { S.prof.train = !S.prof.train; S.still = true; render(); };
+function profDaysBlock(p) {
+  return '<div class="f"><span>Дни тренировок</span>' + daysPick(p.days || [], 'profDay') +
+    '<button type="button" class="toggle' + (p.train ? ' on' : '') + '" data-a="profTrain" aria-pressed="' + !!p.train + '" style="margin-top:10px"><span class="knob"></span>Напоминать в эти дни</button></div>';
+}
+
+/* план: отметить дни по расписанию */
+var planViewV5 = planView;
+planView = function (d) {
+  var h = planViewV5(d), days = trainDays(); if (!days.length) return h;
+  var i = 0;
+  return h.replace(/<div class="pd([^"]*)">/g, function (m, cls) { i++; return '<div class="pd' + cls + (days.indexOf(i) >= 0 ? ' planned' : '') + '">'; });
+};
+
+
+/* ═══════════ v8: единые упражнения, вход тренера, разбор, длинный сигнал ═══════════ */
+function baseName(n) { return String(n || '').replace(/\s*\([^)]*\)\s*$/, '').trim(); }
+function variantOf(n) { var m = String(n || '').match(/\(([^)]*)\)\s*$/); return m ? m[1].trim() : ''; }
+function exKey(n) { return baseName(n).toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim(); }
+function exTitle(n, fallback) {
+  var b = baseName(n), v = variantOf(n);
+  return esc(b || fallback || '') + (v ? '<span class="exv">' + esc(v) + '</span>' : '');
+}
+var setDataV7 = setData;
+setData = function (d) { setDataV7(d); if (S.A && S.A.series) Object.keys(S.A.series).forEach(function (k) { S.A.series[k].name = baseName(S.A.series[k].name); }); };
+
+/* редактор плана: упражнение из общего списка + вариация */
+CHG.exPart = function (el) {
+  var di = +el.dataset.i, xi = +el.dataset.j, x = S.planDraft[di].exercises[xi];
+  var b = el.dataset.k === 'b' ? el.value : baseName(x.exercise), v = el.dataset.k === 'v' ? el.value : variantOf(x.exercise);
+  b = String(b).replace(/[()]/g, '').trim(); v = String(v).replace(/[()]/g, '').trim();
+  x.exercise = b + (v ? ' (' + v + ')' : '');
+};
+function exCatalog() {
+  var m = {};
+  (S.exCat || []).forEach(function (x) { m[baseName(x.name)] = 1; });
+  if (S.data && S.data.plan) exNames(S.data).forEach(function (n) { m[baseName(n)] = 1; });
+  (S.planDraft || []).forEach(function (d) { d.exercises.forEach(function (x) { if (x.exercise) m[baseName(x.exercise)] = 1; }); });
+  return Object.keys(m).filter(String).sort(function (a, b) { return a.localeCompare(b, 'ru'); });
+}
+function loadExCat(force) {
+  if ((S.exCat && !force) || S.mode !== 'coach') return;
+  api('coachExercises', S.pw).then(function (l) { S.exCat = l; if (S.coachView === 'exercises' || (S.coachView === 'client' && S.coachTab === 'plan')) { S.still = true; render(); } }).catch(function () {});
+}
+
+/* экран: единые названия */
+function exercisesView() {
+  var list = S.exCat;
+  var h = '<div class="row"><button class="icon-btn" data-a="exBack" aria-label="Назад">' + ICO.back + '</button><h2 class="grow">Упражнения</h2></div>' +
+    '<p class="muted small" style="margin-top:8px">Одно упражнение, одно название. Вариацию пиши в скобках: <b>Жим ногами (высокая постановка)</b>. В статистике вариации считаются как одно упражнение, а в тренировке видно, какая именно.</p>';
+  if (!list) return h + '<p class="muted" style="margin-top:20px">Загружаю…</p>';
+  var groups = {};
+  list.forEach(function (x) { var k = exKey(x.name); (groups[k] = groups[k] || []).push(x); });
+  h += '<div class="list" style="margin-top:16px">' + list.map(function (x) {
+    var dup = Object.keys(groups).some(function (k) { return k !== exKey(x.name) && (k.indexOf(exKey(x.name)) === 0 || exKey(x.name).indexOf(k) === 0); });
+    var open = S.exEdit && S.exEdit.from === x.name;
+    var r = '<div class="item' + (open ? ' open' : '') + '"><button class="exhead" data-a="exEdit" data-v="' + esc(x.name) + '"><span class="grow"><span class="en" style="display:block;font-size:15px">' + exTitle(x.name) + '</span><span class="em">' + (x.sets ? x.sets + ' ' + plural(x.sets, 'подход', 'подхода', 'подходов') : '') + (x.sets && x.plans ? ' · ' : '') + (x.plans ? 'в ' + x.plans + ' ' + plural(x.plans, 'плане', 'планах', 'планах') : '') + (dup ? ' · <b style="color:var(--yellow)">похожее есть</b>' : '') + '</span></span>' + ICO.chev + '</button>';
+    if (open) r += '<div class="xbody" style="display:grid;gap:10px;margin-top:12px"><label class="f"><span>Упражнение</span><input class="in" list="excat" id="exB" value="' + esc(S.exEdit.b) + '"></label>' +
+      '<label class="f"><span>Вариация <span class="muted">· по желанию</span></span><input class="in" id="exV" value="' + esc(S.exEdit.v) + '" placeholder="Например: высокая постановка ног"></label>' +
+      '<datalist id="excat">' + exCatalog().map(function (n) { return '<option value="' + esc(n) + '">'; }).join('') + '</datalist>' +
+      '<p class="muted tiny">Название поменяется во всей истории подходов и во всех планах.</p>' +
+      '<div class="row" style="gap:8px"><button class="btn ghost" data-a="exEdit" data-v="">Отмена</button><button class="btn primary grow" data-a="exRename"' + (S.busy ? ' disabled' : '') + '>Сохранить</button></div></div>';
+    return r + '</div>';
+  }).join('') + '</div>';
+  return h;
+}
+ACT.openExercises = function () { S.coachView = 'exercises'; S.exEdit = null; render(); window.scrollTo(0, 0); loadExCat(true); };
+ACT.exBack = function () { S.coachView = 'library'; S.exEdit = null; render(); };
+ACT.exEdit = function (el) {
+  var n = el.dataset.v;
+  if (!n || (S.exEdit && S.exEdit.from === n)) { S.exEdit = null; } else {
+    var m = n.match(/^(.*?),\s*(.+)$/); // «Жим ногами, стопы ниже» → вариация после запятой
+    S.exEdit = { from: n, b: variantOf(n) ? baseName(n) : (m ? m[1] : n), v: variantOf(n) || (m ? m[2] : '') };
+  }
+  S.still = true; render();
+};
+ACT.exRename = function () {
+  var b = (document.getElementById('exB') || {}).value || '', v = (document.getElementById('exV') || {}).value || '';
+  b = b.replace(/[()]/g, '').replace(/\s+/g, ' ').trim(); v = v.replace(/[()]/g, '').replace(/\s+/g, ' ').trim();
+  if (!b) { toast('Впиши название', true); return; }
+  var to = b + (v ? ' (' + v + ')' : '');
+  if (to === S.exEdit.from) { S.exEdit = null; render(); return; }
+  busyRun(api('coachRenameExercise', S.pw, S.exEdit.from, to), function (r) { S.exCat = r.list; S.exEdit = null; S.overviewStale = true; toast('Готово: изменено ' + r.changed); });
+};
+var libraryViewV1 = libraryView;
+libraryView = function () {
+  return libraryViewV1().replace('</h2></div>', '</h2></div><button class="card setting tap" style="width:100%;color:inherit;text-align:left;margin-top:14px" data-a="openExercises"><div class="grow"><b>Упражнения</b><p class="muted small" style="margin-top:2px">Единые названия и вариации, объединить дубли</p></div><span aria-hidden="true">›</span></button>');
+};
+
+/* вход: сразу выбор, куда идти */
+function renderPick() {
+  var w = S.who, items = w.clients.map(function (c, i) {
+    var main = /основа/i.test(c.name), beta = /бета/i.test(c.name);
+    return { a: 'pickClient', v: i, t: c.name, s: main ? 'Мои тренировки' : beta ? 'Тестовый аккаунт для проверок' : 'Дневник клиента', ord: beta ? 0 : main ? 1 : 2 };
+  });
+  if (w.coach) items.push({ a: 'pickCoach', v: '', t: 'Панель тренера', s: 'Клиенты, планы, отчеты', ord: 3 });
+  items.sort(function (a, b) { return a.ord - b.ord; });
+  app.innerHTML = topBar() + '<main class="main"><h1 class="hello">Куда заходим?</h1><div class="whoami-list" style="margin-top:18px">' +
+    items.map(function (x) { return '<button class="card setting tap pickc" data-a="' + x.a + '" data-v="' + x.v + '"><div class="grow" style="text-align:left"><b style="font-size:17px">' + esc(x.t) + '</b><p class="muted small" style="margin-top:2px">' + esc(x.s) + '</p></div><span aria-hidden="true">›</span></button>'; }).join('') + '</div></main>';
+  updateBack();
+}
+ACT.pickCoach = function () { S.mode = 'coach'; S.pw = ''; S.coachView = 'list'; S.data = null; loading('Открываю панель'); applyTheme(); loadOverview(true); };
+var bootTgV7 = bootTg;
+bootTg = function () {
+  var w0 = store.get('mt_who');
+  if (w0 && w0.coach && w0.clients && w0.clients.length && BOOT.mode !== 'coach' && !BOOT.token) {
+    S.who = w0; S.mode = 'client'; renderPick();
+    api('whoami').then(function (w) { store.set('mt_who', w); S.who = w; if (!S.data && S.mode === 'client' && document.querySelector('.pickc')) renderPick(); }).catch(function () {});
+    return;
+  }
+  bootTgV7();
+};
+var toClientV1 = ACT.toClient;
+ACT.toClient = function () { if (S.who && (S.who.clients.length > 1 || S.who.coach)) { S.mode = 'client'; S.data = null; renderPick(); return; } toClientV1(); };
+ACT.toCoach = ACT.pickCoach;
+
+/* разбор от тренера по кнопке из бота */
+var afterFirstDataV7 = afterFirstData;
+afterFirstData = function (d) {
+  var rv = BOOT.view === 'review';
+  afterFirstDataV7(d);
+  if (rv && d.client.tier === 'app') { S.view = 'adam'; setTimeout(function () { ACT.wantCoach(); }, 400); }
+};
+
+/* сигнал конца отдыха длиннее */
+function buzz() {
+  var st = settings();
+  if (st.vibro) {
+    try {
+      if (TG && TG.HapticFeedback) { for (var i = 0; i < 10; i++) (function (k) { setTimeout(function () { try { if (k % 3 === 2) TG.HapticFeedback.notificationOccurred('warning'); else TG.HapticFeedback.impactOccurred('heavy'); } catch (e) {} }, k * 280); })(i); }
+      else if (navigator.vibrate) navigator.vibrate([700, 200, 700, 200, 700, 200, 900]);
+    } catch (e) {}
+  }
+  playSnd(SND.a);
+  if (st.flash) flashScreen();
+}
 
 })();
 </script>
