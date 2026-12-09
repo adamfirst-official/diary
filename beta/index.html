@@ -759,6 +759,32 @@ button { touch-action: manipulation; }
 .card, .xcard, .item, .quote, .pe-day, .mcard, .kpis, .day, .paycard, .client-row, .fold, .pre, .linkbox, details.tbl, .gear, .bubble .bt, .daystat, .msg, .cbtn, .icon-btn { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 @keyframes setok { 0% { background: transparent; } 35% { background: var(--ok-bg); } 100% { background: transparent; } }
 .setrow.setpulse { border-radius: 14px; }
+/* v10: карточки истории, сила за месяц, список клиентов, приглашение */
+.item { padding: 14px 16px; }
+.item-head { align-items: flex-start; }
+.ih-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; }
+.ih-chips { flex: none; gap: 4px; }
+.ih-chips .chip { height: 22px; padding: 0 8px; font-size: 12px; }
+.item-body { padding: 12px 0 2px 48px; }
+.setline { position: relative; padding-right: 34px; }
+.micbtn { position: absolute; right: 0; top: -2px; width: 30px; height: 30px; border-radius: 15px; border: 0; background: transparent; color: var(--muted); display: grid; place-items: center; }
+.micbtn:active { background: var(--steel-2); }
+.btn svg { vertical-align: -2px; margin-right: 2px; }
+.prog { grid-template-columns: 1fr auto; grid-template-rows: auto auto; gap: 2px 12px; align-items: center; padding: 12px 0; }
+.prog > div:first-child { grid-column: 1; grid-row: 1; font-weight: 500; }
+.prog .v { grid-column: 1; grid-row: 2; font-size: 13px; color: var(--muted); }
+.prog .delta { grid-column: 2; grid-row: 1 / 3; }
+:not(.list) > .item + .item { margin-top: 8px; }
+.clist { display: grid; gap: 10px; }
+.clist .client-row { border-bottom: 0; }
+.client-row { padding: 14px 16px; }
+div.f > span:first-child { display: block; color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+.invite { margin-top: 14px; padding: 14px 16px; }
+.pwpick button { min-width: 46px; }
+.nameask { margin: 14px 0 4px; }
+.linkbox { background: none; border: 0; padding: 0; }
+a.btn:not(.primary) { color: var(--chalk); text-decoration: none; }
+.invite textarea.in { min-height: 250px; font-size: 14px; line-height: 1.45; margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -1566,18 +1592,17 @@ function sessionItem(d, A, s, opts) {
   if (s.rpe) meta.push('RPE ' + kg(s.rpe));
   var h = '<div class="item"><div class="item-head tap" data-a="toggle" data-id="' + esc(s.id) + '" role="button" tabindex="0" aria-expanded="' + open + '">' +
     dayPlate(d, s.day, 36) +
-    '<div class="grow"><div><b>' + dLong(s.date) + '</b> <span class="muted">' + wd(s.date) + '</span></div>' +
-    '<div class="muted small">' + esc(day ? (day.title || 'День ' + day.day) : (s.day ? 'День ' + s.day : 'Своя тренировка')) + (meta.length ? ', ' + meta.join(', ') : '') + '</div></div>' +
-    '<div class="chips">' + (prs.length ? '<span class="chip pr">🏆 ' + prs.length + '</span>' : '') +
+    '<div class="grow"><div class="ih-top"><span><b>' + dLong(s.date) + '</b> <span class="muted">' + wd(s.date) + '</span></span>' +
+    '<span class="chips ih-chips">' + (prs.length ? '<span class="chip pr">🏆 ' + prs.length + '</span>' : '') +
     (s.pain || s.painAreas ? '<span class="chip crit" title="Боль">⚠︎</span>' : '') +
     (opts.coach ? (s.coachComment ? '<span class="chip ok">✓ ответ</span>' : '<span class="chip warn">без ответа</span>') : (s.coachComment ? '<span class="chip ok">💬 тренер</span>' : '')) +
-    '</div></div>';
+    '</span></div><div class="muted small">' + esc(day ? (day.title || 'День ' + day.day) : (s.day ? 'День ' + s.day : 'Своя тренировка')) + (meta.length ? ', ' + meta.join(', ') : '') + '</div></div>' +
+    '</div>';
   if (open) {
-    h += '<div style="padding:10px 0 2px 48px">';
+    h += '<div class="item-body">';
     (s._groups || []).forEach(function (g) {
       var pr = prs.filter(function (p) { return exKey(p.exercise) === g.key; })[0];
-      h += '<div class="setline"><b>' + esc(g.name) + '</b>' + (pr ? ' <span class="chip pr">🏆 ' + prText(pr) + '</span>' : '') +
-        (opts.coach ? ' <button class="link small" data-a="voice" data-s="' + esc(s.id) + '" data-v="' + esc(g.name) + '" aria-label="Голосовое про ' + esc(g.name) + '">🎙</button>' : '') + (s._warm && s._warm[g.key] ? '<div class="w">Разминка: ' + esc(setsText(s._warm[g.key], true)) + '</div>' : '') + '<div class="s">' + esc(setsText(g.sets)) + '</div>' +
+      h += '<div class="setline">' + (opts.coach ? '<button class="micbtn" data-a="voice" data-s="' + esc(s.id) + '" data-v="' + esc(g.name) + '" aria-label="Голосовое про ' + esc(g.name) + '"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>' : '') + '<b>' + esc(g.name) + '</b>' + (pr ? ' <span class="chip pr">🏆 ' + prText(pr) + '</span>' : '') + (s._warm && s._warm[g.key] ? '<div class="w">Разминка: ' + esc(setsText(s._warm[g.key], true)) + '</div>' : '') + '<div class="s">' + esc(setsText(g.sets)) + '</div>' +
         (g.sets.some(function (x) { return x.note; }) ? '<div class="w">✎ ' + esc(g.sets.map(function (x, k) { return x.note ? 'подход ' + (k + 1) + ': ' + x.note : ''; }).filter(Boolean).join('; ')) + '</div>' : '') + '</div>';
     });
     var well = [];
@@ -1595,9 +1620,9 @@ function sessionItem(d, A, s, opts) {
       var val = S.comments[s.id] !== undefined ? S.comments[s.id] : s.coachComment;
       h += '<form data-a="saveComment" data-id="' + esc(s.id) + '" style="margin-top:14px"><label class="f"><span>Твой комментарий клиенту</span><textarea class="in" data-b="comments:' + esc(s.id) + '" placeholder="Техника, веса на следующий раз, что поправить">' + esc(val) + '</textarea></label>' +
         '<div class="row" style="margin-top:8px;flex-wrap:wrap;gap:8px"><button class="btn sm primary" type="submit">' + (s.coachComment ? 'Обновить комментарий' : 'Отправить комментарий') + '</button>' +
-        '<button class="btn sm" type="button" data-a="voice" data-s="' + esc(s.id) + '" data-v="">🎙 Голосовое</button>' +
+        '<button class="btn sm" type="button" data-a="voice" data-s="' + esc(s.id) + '" data-v=""><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> Голосовое</button>' +
         '<button class="btn sm" type="button" data-a="draftCmt" data-id="' + esc(s.id) + '">Черновик</button>' +
-        '<button class="btn sm danger right" type="button" data-a="delSession" data-id="' + esc(s.id) + '">' + (S.confirmDel === s.id ? 'Точно удалить?' : 'Удалить') + '</button></div></form>';
+        '<button class="btn sm danger" type="button" data-a="delSession" data-id="' + esc(s.id) + '">' + (S.confirmDel === s.id ? 'Точно удалить?' : 'Удалить') + '</button></div></form>';
     } else {
       if (s.coachComment) h += '<div class="quote" style="margin-top:12px"><p class="small muted">' + esc(d.coachName || 'Тренер') + '</p><p>' + esc(s.coachComment) + '</p></div>';
       h += '<div class="row" style="margin-top:14px;flex-wrap:wrap;gap:8px"><button class="btn sm" data-a="editSession" data-id="' + esc(s.id) + '">Изменить</button>' +
@@ -2281,7 +2306,7 @@ function clientsStats(list, now) {
 }
 function coachListView() {
   var o = S.overview, now = today();
-  var clients = o.clients.slice().sort(function (a, b) { return (b.active - a.active) || a.name.localeCompare(b.name, 'ru'); });
+  var clients = o.clients.slice().sort(function (a, b) { return (b.active - a.active) || ((a.tier === 'app') - (b.tier === 'app')) || a.name.localeCompare(b.name, 'ru'); });
   var active = clients.filter(function (c) { return c.active; });
   var paused = clients.filter(function (c) { return !c.active; });
   var h = '<div class="sec-head" style="margin-top:4px"><h1 class="h-hero">Клиенты</h1><button class="btn sm primary" data-a="newClient">Новый клиент</button></div>' +
@@ -2294,13 +2319,12 @@ function coachListView() {
     if (m.pain) flags.push('<span class="chip crit">⚠︎ боль</span>');
     if (m.unanswered) flags.push('<span class="chip">' + m.unanswered + ' без ответа</span>');
     if (!c.active) flags.push('<span class="chip">на паузе</span>');
-    if (c.tier === 'app') flags.push('<span class="chip">приложение</span>');
     if (c.renewReq) flags.push('<span class="chip ok">💳 хочет продлить ' + esc(c.renewReq.split('|')[0]) + ' мес.</span>');
     var bi = c.active && bdayIn((c.profile || {}).birthDate, now);
     if (bi && bi.days <= 7) flags.push('<span class="chip pr">🎂 ' + (bi.days === 0 ? 'сегодня ' + bi.age : 'через ' + bi.days + ' дн., ' + bi.age) + '</span>');
     var pl = payLeft(c);
     if (pl !== null && c.active) flags.push(pl < 0 ? '<span class="chip crit">оплата закончилась ' + dShort(c.paidUntil) + '</span>' : pl <= 5 ? '<span class="chip warn">оплачено до ' + dShort(c.paidUntil) + '</span>' : '');
-    return '<div class="client-row" data-a="openClient" data-id="' + esc(c.id) + '" role="button" tabindex="0"><div><b>' + esc(c.name) + '</b>' + (c.tgUsername ? ' <span class="muted small">@' + esc(c.tgUsername) + '</span>' : '') + '<div class="muted small">' +
+    return '<div class="client-row" data-a="openClient" data-id="' + esc(c.id) + '" role="button" tabindex="0"><div><b>' + esc(c.name) + '</b>' + (c.nick && c.nick !== c.name ? ' <span class="muted small">· ' + esc(c.nick) + '</span>' : '') + (c.tgUsername ? ' <span class="muted small">@' + esc(c.tgUsername) + '</span>' : '') + '<div class="muted small">' +
       (m.last ? 'Последняя ' + ago(m.last.date) : 'Еще не тренировался') + ', норма\u00a0' + c.perWeek + '\u00a0в\u00a0неделю</div>' +
       (m.week ? '<div style="margin-top:6px">' + barbell(m.week) + '</div>' : '') +
       (flags.length ? '<div class="chips" style="margin-top:8px">' + flags.join('') + '</div>' : '') + '</div>' +
@@ -2312,7 +2336,9 @@ function coachListView() {
     return '<div class="item"><div class="item-head"><div class="grow"><b>' + esc(c.name) + '</b><div class="small ' + (l < 0 ? 'critline' : 'warnline') + '">' + (l < 0 ? 'закончилось ' + dLong(c.paidUntil) : l === 0 ? 'заканчивается сегодня' : 'оплачено до ' + dLong(c.paidUntil) + ', ' + l + ' дн.') + '</div></div>' +
       '<button class="btn sm" data-a="openPay" data-id="' + esc(c.id) + '">Оплата</button></div></div>';
   }).join('') + '</div></section>';
-  h += '<div style="margin-top:12px;border-top:1px solid var(--line)">' + active.map(row).join('') + '</div>';
+  var actC = active.filter(function (c) { return c.tier !== 'app'; }), actA = active.filter(function (c) { return c.tier === 'app'; });
+  if (actC.length) h += '<section class="sec" style="margin-top:20px"><div class="sec-head"><h2>На ведении · ' + actC.length + '</h2></div><div class="clist">' + actC.map(row).join('') + '</div></section>';
+  if (actA.length) h += '<section class="sec" style="margin-top:20px"><div class="sec-head"><h2>Приложение · ' + actA.length + '</h2></div><div class="clist">' + actA.map(row).join('') + '</div></section>';
   var byId = {}; o.clients.forEach(function (c) { byId[c.id] = c; });
   var feed = o.sessions.slice().sort(function (a, b) { return String(b.createdAt).localeCompare(String(a.createdAt)); }).slice(0, 12);
   h += '<section class="sec"><div class="sec-head"><h2>Свежие отчеты</h2></div>';
@@ -2323,7 +2349,7 @@ function coachListView() {
       '<div class="chips">' + (s.pain ? '<span class="chip crit">⚠︎</span>' : '') + (s.hasCoachComment ? '<span class="chip ok">✓</span>' : '<span class="chip warn">без ответа</span>') + '</div></div></div>';
   }).join('') + '</div>';
   h += '</section>';
-  if (paused.length) h += '<section class="sec"><div class="sec-head"><h2>На паузе</h2></div><div style="border-top:1px solid var(--line)">' + paused.map(row).join('') + '</div></section>';
+  if (paused.length) h += '<section class="sec"><div class="sec-head"><h2>На паузе</h2></div><div class="clist">' + paused.map(row).join('') + '</div></section>';
   if (active.length) h += clientsStats(active, now);
   return h;
 }
@@ -2332,10 +2358,10 @@ function newClientView() {
   var n = S.newClient;
   return '<div class="row" style="margin-top:2px"><button class="icon-btn" data-a="toList" aria-label="Назад">‹</button><h2 class="grow">Новый клиент</h2></div>' +
     '<form data-a="createClient" class="stack" style="margin-top:18px">' +
-    '<label class="f"><span>Имя</span><input class="in" data-b="nc:name" value="' + esc(n.name) + '" placeholder="Иван Петров" required></label>' +
-    '<div class="grid2"><label class="f"><span>Тренировок в неделю</span><input class="in" type="number" inputmode="numeric" min="1" max="14" data-b="nc:perWeek" value="' + esc(n.perWeek) + '"></label>' +
-    '<label class="f"><span>Дата старта</span><input class="in" type="date" data-b="nc:startDate" value="' + esc(n.startDate) + '"></label></div>' +
-    '<label class="f"><span>Оплачено до (необязательно)</span><input class="in" type="date" data-b="nc:paidUntil" value="' + esc(n.paidUntil) + '"></label>' +
+    '<label class="f"><span>Как подписать (видишь только ты)</span><input class="in" data-b="nc:name" value="' + esc(n.name) + '" placeholder="Например: Кирилл зал" required></label>' +
+    '<p class="muted tiny">Свое имя, фамилию и сколько раз в неделю тренируется клиент укажет сам, когда откроет ссылку.</p>' +
+    '<div class="f"><span>Формат</span>' + tierSeg(n.tier, 'ncTier') + '<span class="muted tiny" style="margin-top:6px;display:block">' + (n.tier === 'app' ? 'Просто пользуется дневником. Без чата с тобой, оплаты и анкеты для тренера.' : 'Ты ведешь клиента: переписка, комментарии к тренировкам, анкета, оплата.') + '</span></div>' +
+    (n.tier === 'app' ? '' : '<label class="f"><span>Оплачено до (необязательно)</span><input class="in" type="date" data-b="nc:paidUntil" value="' + esc(n.paidUntil) + '"></label>') +
     '<label class="f"><span>Заметка для себя (клиент не видит)</span><textarea class="in" data-b="nc:note" placeholder="Цель, травмы, оборудование">' + esc(n.note) + '</textarea></label>' +
     '<button class="btn primary block" type="submit"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'Создаю…' : 'Создать и получить ссылку') + '</button></form>';
 }
@@ -2353,9 +2379,9 @@ function coachClientView() {
   if (S.linkJustCreated) h += '<p class="small" style="margin-top:14px">Клиент создан. Отправь ему личную ссылку и составь план во вкладке «План».</p>';
   if (c.botLink) h += '<p class="small" style="margin-top:12px">' + (c.tgConnected ? '<span class="chip ok">✓ Telegram подключен</span>' : '<span class="chip warn">Telegram не подключен</span> <span class="muted">отправь ссылку на бота</span>') + '</p>';
   var shareLink = c.botLink || c.link;
-  h += shareLink ? '<div class="linkbox"><input class="in" id="clientLink" readonly value="' + esc(shareLink) + '" aria-label="Личная ссылка клиента"><button class="btn sm" data-a="copyLink">Копировать</button>' +
-    '<a class="btn sm" href="https://t.me/share/url?url=' + encodeURIComponent(shareLink) + '&text=' + encodeURIComponent(c.botLink ? 'Твой дневник тренировок. Открой ссылку и нажми «Запустить»' : 'Твой дневник тренировок: план, отчеты и статистика') + '" target="_blank" rel="noopener">Telegram</a></div>'
+  h += shareLink ? '<div class="linkbox"><input class="in" id="clientLink" readonly value="' + esc(shareLink) + '" aria-label="Личная ссылка клиента"><button class="btn sm" data-a="copyLink">Копировать</button></div>'
     : '<p class="muted small" style="margin-top:12px">Ссылка появится, когда скрипт будет развернут как веб-приложение. Ключ клиента: ' + esc(c.token) + '</p>';
+  if (shareLink) h += inviteBox(c, shareLink, d);
   var tabs = [['reports', 'Отчеты'], ['plan', 'План'], ['stats', 'Прогресс'], ['health', 'Здоровье' + ((d.injuries || []).some(function (x) { return x.status === 'active'; }) ? ' •' : '')], ['profile', 'Профиль']];
   h += '<div class="tabs" role="tablist">' + tabs.map(function (t) { return '<button role="tab" class="' + (S.coachTab === t[0] ? 'on' : '') + '" data-a="tab" data-v="' + t[0] + '" aria-selected="' + (S.coachTab === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>';
   h += '<div style="margin-top:22px">';
@@ -3272,10 +3298,14 @@ var ACT = {
     api('coachOverview', pw).then(function (o) { store.set('mt_pw', pw); document.getElementById('toast').className = 'toast'; S.overview = o; S.coachView = 'list'; render(); })
       .catch(function (e) { S.pw = ''; S.coachView = 'login'; render(); toast(errText(e), true); });
   },
-  newClient: function () { S.newClient = { name: '', perWeek: 3, startDate: today(), note: '', paidUntil: addMonth(today()) }; S.coachView = 'new'; render(); },
+  newClient: function () { S.newClient = { name: '', perWeek: 3, startDate: today(), note: '', paidUntil: addMonth(today()), tier: 'coach' }; S.coachView = 'new'; render(); },
   createClient: function () {
     var n = S.newClient;
-    busyRun(api('coachSaveClient', S.pw, { name: n.name, perWeek: n.perWeek, startDate: n.startDate, note: n.note, active: true, paidUntil: n.paidUntil }), function (d) {
+    var pay = n.tier === 'app' ? '' : n.paidUntil;
+    busyRun(api('coachSaveClient', S.pw, { name: n.name, perWeek: n.perWeek, startDate: n.startDate, note: n.note, active: true, paidUntil: pay, tier: n.tier }).then(function (d) {
+      if ((d.client.tier || 'coach') === n.tier) return d;
+      return api('coachSaveClient', S.pw, { id: d.client.id, name: n.name, perWeek: n.perWeek, startDate: n.startDate, note: n.note, active: true, paidUntil: pay, tier: n.tier });
+    }), function (d) {
       openClientBundle(d, 'plan'); S.linkJustCreated = true; S.overviewStale = true;
       if (!S.planDraft.length) S.planDraft = [{ day: 'A', title: '', exercises: [blankEx()] }];
     });
@@ -4266,7 +4296,7 @@ renderCoach = function () {
   if (S.overview && ['list', 'pult', 'library', 'exercises'].indexOf(S.coachView) >= 0) { app.insertAdjacentHTML('beforeend', navBar()); S.navPop = ''; }
 };
 function tierSeg(cur, action) {
-  return '<div class="seg" style="display:grid;grid-template-columns:1fr 1fr"><button type="button" class="' + (cur !== 'app' ? 'on' : '') + '" data-a="' + action + '" data-v="coach">Онлайн-ведение</button><button type="button" class="' + (cur === 'app' ? 'on' : '') + '" data-a="' + action + '" data-v="app">Только приложение</button></div>';
+  return '<div class="seg" style="display:grid;grid-template-columns:1fr 1fr"><button type="button" class="' + (cur !== 'app' ? 'on' : '') + '" data-a="' + action + '" data-v="coach">На ведении</button><button type="button" class="' + (cur === 'app' ? 'on' : '') + '" data-a="' + action + '" data-v="app">Приложение</button></div>';
 }
 ACT.profTier = function (el) { S.prof.tier = el.dataset.v; S.still = true; render(); };
 
@@ -5366,6 +5396,102 @@ ACT.saveLog = function (el) {
   }
   S.finArm = 0;
   return saveLogV9(el);
+};
+
+/* ═══════════ v10: имя клиента, формат ведения, приглашение со ссылкой ═══════════ */
+ACT.ncTier = function (el) { S.newClient.tier = el.dataset.v; S.still = true; render(); };
+
+function invState(c) {
+  S.inv = S.inv || {};
+  if (!S.inv[c.id]) {
+    var saved = {}; try { saved = JSON.parse(localStorage.getItem('mt_inv_' + c.id) || '{}'); } catch (e) {}
+    S.inv[c.id] = { name: saved.name || String(c.nick || c.name || '').split(' ')[0], kind: saved.kind || 'cold', text: null };
+  }
+  return S.inv[c.id];
+}
+function invText(c, link, d, st) {
+  var n = st.name.trim(), plan = (d.plan || []).length && c.tier !== 'app';
+  if (st.kind === 'warm') return (n ? n + ', держи' : 'Держи') + ' бота, про которого рассказывал. Там учет тренировок: ' + (plan ? 'твой план от меня, ' : 'план, ') + 'веса, подходы и прогресс.\n\n' +
+    'Открой ссылку, нажми «Запустить» и зарегистрируйся:\n' + link + '\n\nЕсли что-то неудобно или непонятно, сразу пиши. Буду рад обратной связи.';
+  return 'Привет' + (n ? ', ' + n : '') + '! Я сделал бота для учета тренировок. В нем ' + (plan ? 'твой план от меня, ' : 'твой план, ') + 'туда записываешь веса и подходы прямо в зале, а он сам считает прогресс и напоминает о тренировках.\n\n' +
+    'Открой ссылку, нажми «Запустить» и пройди короткую регистрацию, это пара минут:\n' + link + '\n\nБуду рад обратной связи: что удобно, а что нет.';
+}
+function inviteBox(c, link, d) {
+  var st = invState(c), txt = st.text !== null ? st.text : invText(c, link, d, st);
+  return '<div class="card invite"><b>Сообщение со ссылкой</b>' +
+    '<div class="seg" style="display:grid;grid-template-columns:1fr 1fr;margin-top:10px"><button type="button" class="' + (st.kind === 'cold' ? 'on' : '') + '" data-a="invKind" data-id="' + esc(c.id) + '" data-v="cold">Первый раз</button><button type="button" class="' + (st.kind === 'warm' ? 'on' : '') + '" data-a="invKind" data-id="' + esc(c.id) + '" data-v="warm">Уже рассказал</button></div>' +
+    '<label class="f" style="margin-top:10px"><span>Имя в приветствии</span><input class="in" data-c="invName" data-id="' + esc(c.id) + '" value="' + esc(st.name) + '" placeholder="Кирилл"></label>' +
+    '<textarea class="in" id="invText" data-c="invEdit" data-id="' + esc(c.id) + '" aria-label="Текст сообщения">' + esc(txt) + '</textarea>' +
+    '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn sm primary" data-a="invCopy">Копировать</button>' +
+    '<a class="btn sm" href="https://t.me/share/url?url=' + encodeURIComponent(txt) + '" target="_blank" rel="noopener">Отправить в Telegram</a></div></div>';
+}
+function invSave(id) { var st = S.inv[id]; try { localStorage.setItem('mt_inv_' + id, JSON.stringify({ name: st.name, kind: st.kind })); } catch (e) {} }
+ACT.invKind = function (el) { var st = S.inv[el.dataset.id]; st.kind = el.dataset.v; st.text = null; invSave(el.dataset.id); S.still = true; render(); };
+CHG.invName = function (el) { var st = S.inv[el.dataset.id]; st.name = el.value.replace(/\s+/g, ' ').trim(); st.text = null; invSave(el.dataset.id); S.still = true; render(); };
+CHG.invEdit = function (el) { S.inv[el.dataset.id].text = el.value; S.still = true; render(); };
+ACT.invCopy = function () {
+  var ta = document.getElementById('invText'); if (!ta) return;
+  var done = function () { haptic('success'); toast('Скопировано. Вставь в чат с клиентом'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, function () { ta.select(); try { document.execCommand('copy'); done(); } catch (e) { toast('Выдели текст и скопируй вручную', true); } });
+  else { ta.select(); try { document.execCommand('copy'); done(); } catch (e) { toast('Выдели текст и скопируй вручную', true); } }
+};
+
+/* Клиент не видит, как его подписал тренер: в дневнике только имя, которое он ввел сам */
+var setDataV9 = setData;
+setData = function (d) {
+  if (S.mode === 'client' && d && d.client && !d.client._own) { d.client._own = true; d.client.name = d.client.nick || ''; }
+  return setDataV9(d);
+};
+ACT.nickField = function (el) { var v = el.value.replace(/\s+/g, ' ').trim().slice(0, 40); saveMyName(v); };
+function saveMyName(v, pw) {
+  if (!v) { toast('Напиши имя', true); return; }
+  S.data.client.nick = v; S.data.client.name = v; if (pw) S.data.client.perWeek = pw; render();
+  var p = { nick: v }; if (pw) p.perWeek = pw;
+  api('clientSaveProfile', S.token, p).then(function (d) { if (d && d.client) { S.data.client.nick = d.client.nick || v; S.data.client.name = S.data.client.nick; } render(); }).catch(function (e) { toast(errText(e), true); });
+}
+/* Главная: если имени еще нет, просим представиться */
+var homeViewV9 = homeView;
+homeView = function () {
+  var h = homeViewV9();
+  if (S.data && !S.data.client.nick) {
+    h = h.replace('<h1 class="hello"></h1>', '<h1 class="hello">Привет!</h1>');
+    var card = '<div class="card pad nameask"><b>Как тебя зовут?</b><p class="muted small" style="margin-top:2px">Имя и фамилия. ' + (isCoaching() ? 'Так тебя будет видеть тренер.' : 'Так дневник будет к тебе обращаться.') + '</p>' +
+      '<div class="row" style="gap:8px;margin-top:10px"><input class="in grow" id="nameAsk" maxlength="40" placeholder="Имя Фамилия" autocomplete="name"><button class="btn primary sm" data-a="nameAsk">Готово</button></div></div>';
+    h = h.indexOf('<div class="rings">') >= 0 ? h.replace('<div class="rings">', card + '<div class="rings">') : card + h;
+  }
+  return h;
+};
+ACT.nameAsk = function () { var el = document.getElementById('nameAsk'); saveMyName(el ? el.value.replace(/\s+/g, ' ').trim().slice(0, 40) : ''); };
+/* Знакомство: первым шагом имя и сколько раз в неделю */
+var welcomeViewV9 = welcomeView;
+welcomeView = function () {
+  var h = welcomeViewV9(), o = S.onb;
+  if (o.step !== 0) return h;
+  if (o.nick === undefined) o.nick = S.data.client.nick || '';
+  if (o.pw === undefined) o.pw = 0;
+  var pwBtns = [1, 2, 3, 4, 5, 6].map(function (n) { return '<button type="button" class="' + (o.pw === n ? 'on' : '') + '" data-a="onbPw" data-v="' + n + '">' + n + '</button>'; }).join('');
+  var block = '<div><h1 class="h-hero">Привет!</h1><p class="hero-sub">Это твой дневник тренировок. Настроим его под тебя, займет минуту.</p></div>' +
+    '<label class="f"><span>Как тебя зовут</span><input class="in" maxlength="40" data-c="onbNick" value="' + esc(o.nick) + '" placeholder="Имя Фамилия" autocomplete="name"></label>' +
+    '<div class="f"><span>Сколько раз в неделю тренируешься</span><div class="chips2 pwpick">' + pwBtns + '</div></div>';
+  return h.replace(/<div><h1 class="h-hero">Привет,[^<]*<\/h1><p class="hero-sub">[^<]*<\/p><\/div>/, block);
+};
+CHG.onbNick = function (el) { S.onb.nick = el.value.replace(/\s+/g, ' ').trim().slice(0, 40); };
+ACT.onbPw = function (el) { S.onb.pw = +el.dataset.v; S.still = true; render(); };
+var onbNextV9 = ACT.onbNext;
+ACT.onbNext = function () {
+  if (S.onb.step === 0) {
+    var inp = document.querySelector('[data-c="onbNick"]'); if (inp) S.onb.nick = inp.value.replace(/\s+/g, ' ').trim().slice(0, 40);
+    if (!S.onb.nick) { toast('Напиши, как тебя зовут', true); return; }
+    if (!S.onb.pw) { toast('Выбери, сколько раз в неделю тренируешься', true); return; }
+  }
+  onbNextV9();
+};
+var onbDoneV9 = ACT.onbDone;
+ACT.onbDone = function () {
+  var o = S.onb;
+  S.data.client.nick = o.nick; S.data.client.name = o.nick; if (o.pw) S.data.client.perWeek = o.pw;
+  o.p = Object.assign({}, o.p, { nick: o.nick }, o.pw ? { perWeek: o.pw } : {});
+  onbDoneV9();
 };
 
 })();
