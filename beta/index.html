@@ -776,6 +776,9 @@ button { touch-action: manipulation; }
 .prog .delta { grid-column: 2; grid-row: 1 / 3; }
 :not(.list) > .item + .item { margin-top: 8px; }
 .clist { display: grid; gap: 10px; }
+.cheer { margin-top: 10px; font-size: 15px; color: var(--chalk-2); }
+.main.coach { padding-bottom: calc(var(--nav-h) + 56px + env(safe-area-inset-bottom)); }
+.main.coach.has-savebar { padding-bottom: calc(var(--nav-h) + 150px + env(safe-area-inset-bottom)); }
 .clist .client-row { border-bottom: 0; }
 .client-row { padding: 14px 16px; }
 div.f > span:first-child { display: block; color: var(--muted); font-size: 13px; margin-bottom: 6px; }
@@ -5389,7 +5392,7 @@ ACT.saveLog = function (el) {
     var dn = L.blocks.filter(function (b) { return b.sets.some(function (x) { return parseInt(x.r, 10) > 0; }); }).length;
     if (plan.length > 1 && dn < plan.length && !(S.finArm && Date.now() - S.finArm < 6000)) {
       S.finArm = Date.now(); haptic('medium');
-      toast('Сделано ' + dn + ' из ' + plan.length + ' упражнений. Чтобы сохранить так, нажми ещё раз');
+      toast('Сделано ' + dn + ' из ' + plan.length + ' упражнений. Чтобы сохранить так, нажми еще раз');
       if (el && el.textContent) { var orig = el.textContent; el.textContent = 'Да, завершить (' + dn + ' из ' + plan.length + ')'; setTimeout(function () { if (el.isConnected && S.view === 'log' && !S.busy) el.textContent = orig; S.finArm = 0; }, 6000); }
       return;
     }
@@ -5492,6 +5495,42 @@ ACT.onbDone = function () {
   S.data.client.nick = o.nick; S.data.client.name = o.nick; if (o.pw) S.data.client.perWeek = o.pw;
   o.p = Object.assign({}, o.p, { nick: o.nick }, o.pw ? { perWeek: o.pw } : {});
   onbDoneV9();
+};
+
+/* v10: короткие подбадривающие подписи. Без пафоса, по фактам, меняются раз в день */
+function pickLine(pool, key) {
+  var str = today() + '|' + key, h = 0;
+  for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0;
+  return pool[Math.abs(h) % pool.length];
+}
+var CHEER = {
+  saved: ['Сделано. Результат собирается как раз из таких обычных дней.', 'Еще одна тренировка в копилку. Работает регулярность, а не героизм.', 'Пришел и отработал. Большинство до этого шага просто не доходят.', 'Хорошая работа. Теперь еда и сон доделают остальное.', 'Тело запоминает то, что ты делаешь регулярно. Сегодня ты сделал.'],
+  pr: ['Вот ради этого и записываем каждый подход.', 'Цифры не врут: ты сильнее, чем был.', 'Рекорд не случайность, а следствие прошлых тренировок.'],
+  first: 'Первая запись есть. Дальше будет видно, как ты растешь.',
+  norm: 'Норма недели закрыта. Все, что дальше, уже сверху.',
+  train: ['Главное прийти. Дальше план сделает свое.', 'Одна тренировка, и день засчитан.', 'Не нужно идеально. Нужно сделать.'],
+  rest: ['Мышцы растут как раз сейчас, на отдыхе.', 'Отдых тоже часть плана. Выспись и поешь нормально.'],
+  done: ['На сегодня все. Восстанавливайся.', 'День засчитан. Остальное сделает сон.']
+};
+var savedViewV9 = savedView;
+savedView = function () {
+  var h = savedViewV9(), A = S.A, s = A.sessions.filter(function (x) { return x.id === S.savedId; })[0];
+  if (!s) return h;
+  var prs = A.prBy[s.id] || [], w = weeks(S.data.client, A, today(), 1)[0], line;
+  if (A.sessions.length === 1) line = CHEER.first;
+  else if (prs.length) line = pickLine(CHEER.pr, 'pr' + s.id);
+  else if (w && w.done === w.norm) line = CHEER.norm;
+  else line = pickLine(CHEER.saved, 's' + s.id);
+  return h.replace(/(<p class="hero-sub">[\s\S]*?<\/p>)/, '$1<p class="cheer">' + esc(line) + '</p>');
+};
+var dayStatusV9 = dayStatus;
+dayStatus = function (d, A) {
+  var r = dayStatusV9(d, A);
+  if (!r.s) {
+    if (r.cls === 'ok') r.s = pickLine(CHEER.done, 'done');
+    else if (r.cls === 'go') r.s = pickLine(CHEER.train, 'go');
+  } else if (r.cls === 'rest') r.s += '. ' + pickLine(CHEER.rest, 'rest');
+  return r;
 };
 
 })();

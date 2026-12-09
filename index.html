@@ -759,6 +759,8 @@ button { touch-action: manipulation; }
 .card, .xcard, .item, .quote, .pe-day, .mcard, .kpis, .day, .paycard, .client-row, .fold, .pre, .linkbox, details.tbl, .gear, .bubble .bt, .daystat, .msg, .cbtn, .icon-btn { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 @keyframes setok { 0% { background: transparent; } 35% { background: var(--ok-bg); } 100% { background: transparent; } }
 .setrow.setpulse { border-radius: 14px; }
+.main.coach { padding-bottom: calc(var(--nav-h) + 56px + env(safe-area-inset-bottom)); }
+.main.coach.has-savebar { padding-bottom: calc(var(--nav-h) + 150px + env(safe-area-inset-bottom)); }
 </style>
 </head>
 <body>
@@ -5359,7 +5361,7 @@ ACT.saveLog = function (el) {
     var dn = L.blocks.filter(function (b) { return b.sets.some(function (x) { return parseInt(x.r, 10) > 0; }); }).length;
     if (plan.length > 1 && dn < plan.length && !(S.finArm && Date.now() - S.finArm < 6000)) {
       S.finArm = Date.now(); haptic('medium');
-      toast('Сделано ' + dn + ' из ' + plan.length + ' упражнений. Чтобы сохранить так, нажми ещё раз');
+      toast('Сделано ' + dn + ' из ' + plan.length + ' упражнений. Чтобы сохранить так, нажми еще раз');
       if (el && el.textContent) { var orig = el.textContent; el.textContent = 'Да, завершить (' + dn + ' из ' + plan.length + ')'; setTimeout(function () { if (el.isConnected && S.view === 'log' && !S.busy) el.textContent = orig; S.finArm = 0; }, 6000); }
       return;
     }
