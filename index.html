@@ -776,6 +776,14 @@ button { touch-action: manipulation; }
 .prog .delta { grid-column: 2; grid-row: 1 / 3; }
 :not(.list) > .item + .item { margin-top: 8px; }
 .clist { display: grid; gap: 10px; }
+.musl { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 8px; font-size: 12.5px; color: var(--chalk-2); }
+.xbody > .musl { margin: 12px 0 2px; }
+.mu { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+.mu i { font-style: normal; color: var(--yellow); font-size: 9px; letter-spacing: 1px; }
+.mu i s { text-decoration: none; color: var(--line); }
+.mu.l1 { color: var(--muted); }
+.tierchip { flex: none; border: 1px solid var(--line); cursor: pointer; }
+.tierchip.on { background: var(--acc-10); color: var(--chalk); border-color: var(--yellow); }
 .pe-btns { display: grid; gap: 6px; }
 .pe-btns .icon-btn { width: 36px; height: 36px; }
 .pe-ex .grid4 { grid-template-columns: .8fr 1fr .9fr 1.3fr; }
@@ -1603,7 +1611,7 @@ function sessionItem(d, A, s, opts) {
     '<div class="grow"><div class="ih-top"><span><b>' + dLong(s.date) + '</b> <span class="muted">' + wd(s.date) + '</span></span>' +
     '<span class="chips ih-chips">' + (prs.length ? '<span class="chip pr">🏆 ' + prs.length + '</span>' : '') +
     (s.pain || s.painAreas ? '<span class="chip crit" title="Боль">⚠︎</span>' : '') +
-    (opts.coach ? (s.coachComment ? '<span class="chip ok">✓ ответ</span>' : d.client.tier === 'app' ? '' : '<span class="chip warn">без ответа</span>') : (s.coachComment ? '<span class="chip ok">💬 тренер</span>' : '')) +
+    (opts.coach ? '' : (s.coachComment ? '<span class="chip ok">💬 тренер</span>' : '')) +
     '</span></div><div class="muted small">' + esc(day ? (day.title || 'День ' + day.day) : (s.day ? 'День ' + s.day : 'Своя тренировка')) + (meta.length ? ', ' + meta.join(', ') : '') + '</div></div>' +
     '</div>';
   if (open) {
@@ -2326,7 +2334,6 @@ function coachListView() {
     var flags = [];
     if (m.last && diffDays(m.last.date, now) >= 7) flags.push('<span class="chip warn">⚠︎ ' + diffDays(m.last.date, now) + ' дн. без тренировок</span>');
     if (m.pain) flags.push('<span class="chip crit">⚠︎ боль</span>');
-    if (m.unanswered && c.tier !== 'app') flags.push('<span class="chip">' + m.unanswered + ' без ответа</span>');
     if (!c.active) flags.push('<span class="chip">на паузе</span>');
     if (c.renewReq) flags.push('<span class="chip ok">💳 хочет продлить ' + esc(c.renewReq.split('|')[0]) + ' мес.</span>');
     var bi = c.active && bdayIn((c.profile || {}).birthDate, now);
@@ -2355,7 +2362,7 @@ function coachListView() {
   else h += '<div class="list">' + feed.map(function (s) {
     var c = byId[s.clientId]; if (!c) return '';
     return '<div class="item tap" data-a="openClient" data-id="' + esc(c.id) + '" data-s="' + esc(s.id) + '" role="button" tabindex="0"><div class="item-head"><div class="grow"><b>' + esc(c.name) + '</b><div class="muted small">' + dLong(s.date) + (s.day ? ', день ' + esc(s.day) : '') + (s.rpe ? ', RPE ' + kg(s.rpe) : '') + (s.duration ? ', ' + s.duration + ' мин' : '') + '</div></div>' +
-      '<div class="chips">' + (s.pain ? '<span class="chip crit">⚠︎</span>' : '') + (s.hasCoachComment ? '<span class="chip ok">✓</span>' : c.tier === 'app' ? '' : '<span class="chip warn">без ответа</span>') + '</div></div></div>';
+      '<div class="chips">' + (s.pain ? '<span class="chip crit">⚠︎</span>' : '') + '' + '</div></div></div>';
   }).join('') + '</div>';
   h += '</section>';
   if (paused.length) h += '<section class="sec"><div class="sec-head"><h2>На паузе</h2></div><div class="clist">' + paused.map(row).join('') + '</div></section>';
@@ -2379,7 +2386,8 @@ function newClientView() {
 function coachClientView() {
   var d = S.data, c = d.client;
   var h = '<div class="row" style="margin-top:2px"><button class="icon-btn" data-a="toList" aria-label="К списку клиентов">‹</button><div class="grow"><h2>' + esc(c.name) + '</h2><div class="muted small">' +
-    (c.active ? 'норма ' + c.perWeek + ' ' + plural(c.perWeek, 'тренировка', 'тренировки', 'тренировок') + ' в неделю' : 'на паузе, ссылка не работает') + '</div></div></div>';
+    (c.active ? 'норма ' + c.perWeek + ' ' + plural(c.perWeek, 'тренировка', 'тренировки', 'тренировок') + ' в неделю' : 'на паузе, ссылка не работает') + '</div></div></div>' +
+    '<div class="row" style="margin-top:10px;gap:8px;align-items:center"><span class="muted small">Формат:</span><button class="chip tierchip' + (c.tier === 'app' ? '' : ' on') + '" data-a="tierQuick"' + (S.busy ? ' disabled' : '') + '>' + (c.tier === 'app' ? 'Приложение' : 'На ведении') + '</button><button class="link small" data-a="tierQuick"' + (S.busy ? ' disabled' : '') + '>' + (c.tier === 'app' ? 'Перевести на ведение' : 'Перевести в приложение') + '</button></div>';
   var pl = profileLine(d);
   if (c.nick && c.nick !== c.name || c.tgUsername || c.tgName) h += '<p class="small" style="margin-top:8px">' +
     (c.nick && c.nick !== c.name ? '<span class="muted">в дневнике:</span> ' + esc(c.nick) + ' ' : '') +
@@ -2718,7 +2726,6 @@ function pultView() {
     return item(s.clientId, s.id, esc(cname(s.clientId)), dShort(s.date) + (s.rpe ? ' · RPE ' + s.rpe : '') + (s.duration ? ' · ' + s.duration + ' мин' : ''), (prs ? '<span class="chip pr">🏆 ' + prs + '</span>' : '') + (s.pain || s.painAreas ? '<span class="chip crit">⚠︎</span>' : '') + (s.coachComment ? '<span class="chip ok">✓</span>' : '<span class="chip warn">ответить</span>'));
   }).join(''), recent.length);
   var un = all.sessions.filter(function (s) { return !s.coachComment && s.date >= addDays(now, -14) && B[s.clientId] && B[s.clientId].d.client.tier !== 'app' && s.date < yest; });
-  h += sec('Ждут ответа', un.map(function (s) { return item(s.clientId, s.id, esc(cname(s.clientId)), dShort(s.date)); }).join(''), un.length);
   var pains = all.sessions.filter(function (s) { return (s.pain || s.painAreas) && s.date >= addDays(now, -7) && B[s.clientId]; });
   var cq = all.checkins.filter(function (c) { return c.week >= addDays(now, -7) && B[c.clientId] && (c.question || c.painAreas); });
   h += sec('Боль и вопросы', pains.map(function (s) { return item(s.clientId, s.id, '⚠︎ ' + esc(cname(s.clientId)), esc([s.painAreas, s.pain === 'да' ? '' : s.pain].filter(Boolean).join('. ') || 'боль') + ' · ' + dShort(s.date)); }).join('') +
@@ -3917,7 +3924,7 @@ function planView(d) {
       if (x.weight) meta.push(/^[\d.,]+$/.test(x.weight) ? x.weight + ' кг' : x.weight);
       if (x.rest) meta.push(/без/i.test(x.rest) ? x.rest : 'отдых ' + x.rest);
       return '<div class="pex' + (x._ss ? ' ss2' : '') + '"><div class="row"><span class="grow">' + exTitle(x.exercise) + '</span><span class="num muted small">' + esc(dose) + '</span></div>' +
-        (meta.length || x.note ? '<div class="muted tiny" style="margin-top:2px">' + esc(meta.join(' · ')) + (x.note ? (meta.length ? ' · ' : '') + esc(x.note) : '') + '</div>' : '') + '</div>';
+        (meta.length || x.note ? '<div class="muted tiny" style="margin-top:2px">' + esc(meta.join(' · ')) + (x.note ? (meta.length ? ' · ' : '') + esc(x.note) : '') + '</div>' : '') + musLine(x.exercise, x.tech) + '</div>';
     }).join('') + (next ? '<button class="btn primary block" style="margin-top:12px" data-a="startLog">' + ICO.play + ' Начать</button>' : '') + '</div>';
     return r + '</div>';
   }).join('') + '</div>';
@@ -5329,7 +5336,7 @@ app.addEventListener('scroll', function (e) {
 /* план: дни недели нажимаются */
 planView = function (d) {
   var h = planViewV5(d), days = trainDays(), mon = mondayOf(today()), i = 0;
-  h = h.replace(/<div class="pd([^"]*)">/g, function (m, cls) {
+  h = h.replace(/<div class="pd((?: [^"]*)?)">/g, function (m, cls) {
     var dt = addDays(mon, i); i++;
     return '<button class="pd' + cls + (days.indexOf(i) >= 0 ? ' planned' : '') + (S.pdSel === dt ? ' sel' : '') + '" data-a="pdPick" data-v="' + dt + '">';
   }).replace(/(<button class="pd[^>]*>[\s\S]*?<span class="dots">[\s\S]*?<\/span>)<\/div>/g, '$1</button>');
@@ -5373,7 +5380,7 @@ notifyRows = function (st, action, chg) {
   var h = notifyRowsV7(st, action, chg);
   if (!st.train) return h;
   var w = st.trainWhen === 'day' ? 'day' : 'eve', act = action === 'onbSw' ? 'onbWhen' : 'setWhen';
-  return h.replace('</div><div style="padding:0 0 14px">', '</div><div style="padding:0 0 14px">').replace(/(<div class="wdpick">[\s\S]*?<\/div>)/, '$1<div class="seg" style="display:grid;grid-template-columns:1fr 1fr;margin-top:10px"><button type="button" class="' + (w === 'eve' ? 'on' : '') + '" data-a="' + act + '" data-v="eve">Вечером накануне</button><button type="button" class="' + (w === 'day' ? 'on' : '') + '" data-a="' + act + '" data-v="day">Утром в день</button></div>');
+  return h.replace('</div><div style="padding:0 0 14px">', '</div><div style="padding:0 0 14px">').replace(/(<div class="wdpick">[\s\S]*?<\/div>)/, '$1<div class="seg" style="display:grid;grid-template-columns:1fr 1fr;margin-top:10px"><button type="button" class="' + (w === 'eve' ? 'on' : '') + '" data-a="' + act + '" data-v="eve">Накануне</button><button type="button" class="' + (w === 'day' ? 'on' : '') + '" data-a="' + act + '" data-v="day">Утром в день</button></div>');
 };
 ACT.setWhen = function (el) { saveSetting({ trainWhen: el.dataset.v }, true); S.still = true; render(); };
 ACT.onbWhen = function (el) { S.onb.s.trainWhen = el.dataset.v; render(); };
@@ -5544,6 +5551,129 @@ dayStatus = function (d, A) {
 };
 
 ACT.invOpen = function (el) { S.invOpen = S.invOpen || {}; S.invOpen[el.dataset.id] = true; S.still = true; render(); };
+
+/* ═══════════ v11: мышцы в упражнении, рекомендации, откуда узнал, формат одним нажатием ═══════════ */
+var MUS_RULES = [
+  [/разгибани\S* ног|разгибания ног/, [['Квадрицепс', 3]]],
+  [/сгибани\S* ног/, [['Бицепс бедра', 3], ['Икры', 1]]],
+  [/жим\S* ног\S*.*(высок|широк)/, [['Ягодицы', 3], ['Бицепс бедра', 2], ['Квадрицепс', 2]]],
+  [/жим\S* ног|гакк/, [['Квадрицепс', 3], ['Ягодицы', 2], ['Приводящие', 1]]],
+  [/ягодичн\S* мост|мостик|хип ?траст/, [['Ягодицы', 3], ['Бицепс бедра', 2], ['Квадрицепс', 1]]],
+  [/румынск|мертв/, [['Бицепс бедра', 3], ['Ягодицы', 3], ['Разгибатели спины', 2], ['Предплечья', 1]]],
+  [/станов/, [['Ягодицы', 3], ['Бицепс бедра', 3], ['Разгибатели спины', 3], ['Трапеция', 2], ['Предплечья', 2]]],
+  [/болгарск|выпад|зашагив|сплит/, [['Ягодицы', 3], ['Квадрицепс', 3], ['Приводящие', 2], ['Бицепс бедра', 1]]],
+  [/присед/, [['Квадрицепс', 3], ['Ягодицы', 3], ['Приводящие', 2], ['Разгибатели спины', 1]]],
+  [/отведени\S* (ног|бедр)|отведени\S* в тренаж|ягодичн\S* тренаж/, [['Средняя ягодичная', 3]]],
+  [/сведени\S* ног|приводящ/, [['Приводящие', 3]]],
+  [/гиперэкст/, [['Разгибатели спины', 3], ['Ягодицы', 2], ['Бицепс бедра', 2]]],
+  [/икр|носк/, [['Икры', 3]]],
+  [/пуловер/, [['Широчайшие', 3], ['Грудь', 1], ['Трицепс', 1]]],
+  [/подтяг|гравитрон|верхн\S* блок|вертикальн\S* тяг/, [['Широчайшие', 3], ['Большая круглая', 2], ['Бицепс', 2], ['Середина спины', 1]]],
+  [/шраг/, [['Трапеция', 3]]],
+  [/к подбородку|протяжк/, [['Средняя дельта', 3], ['Трапеция', 2]]],
+  [/обратн\S* бабочк|задн\S* дельт|в наклоне.*(разв|мах)|face ?pull|к лицу/, [['Задняя дельта', 3], ['Середина спины', 1]]],
+  [/тяга|гребл/, [['Середина спины', 3], ['Широчайшие', 3], ['Задняя дельта', 2], ['Бицепс', 2], ['Разгибатели спины', 1]]],
+  [/махи? вперед|подъем\S* перед собой/, [['Передняя дельта', 3]]],
+  [/(^|\s)махи?(\s|$)|разведени\S* в стороны|разводк\S* в стороны/, [['Средняя дельта', 3], ['Передняя дельта', 1], ['Трапеция', 1]]],
+  [/жим\S* (вверх|на плечи|сидя на плечи|стоя)|армейск|над голов|арнольд|жим\S* плеч/, [['Передняя дельта', 3], ['Средняя дельта', 2], ['Трицепс', 2]]],
+  [/брусь/, [['Грудь', 3], ['Трицепс', 3], ['Передняя дельта', 2]]],
+  [/молот/, [['Плечевая мышца', 3], ['Плечелучевая', 2], ['Бицепс', 2]]],
+  [/бицепс|сгибани\S* рук|скотт/, [['Бицепс', 3], ['Плечевая мышца', 2], ['Предплечья', 1]]],
+  [/трицепс|разгибани\S* рук|француз|жим узк/, [['Трицепс', 3]]],
+  [/бабочк|сведени|кроссовер|разводк|пек/, [['Грудь', 3], ['Передняя дельта', 2]]],
+  [/наклон.*жим|жим.*наклон/, [['Верх груди', 3], ['Передняя дельта', 2], ['Трицепс', 2]]],
+  [/отжимани/, [['Грудь', 3], ['Трицепс', 2], ['Передняя дельта', 2]]],
+  [/жим|хаммер/, [['Грудь', 3], ['Передняя дельта', 2], ['Трицепс', 2]]],
+  [/планк/, [['Пресс', 3], ['Косые', 2]]],
+  [/подъем\S* ног|римск/, [['Пресс', 3], ['Сгибатели бедра', 2]]],
+  [/пресс|скручив|ролик|вакуум/, [['Пресс', 3]]]
+];
+function musFor(name, tech) {
+  var m = /Работают:\s*([^\n.]+)/.exec(String(tech || ''));
+  if (m) {
+    var lv = { 'основная': 3, 'сильно помогает': 2, 'немного': 1 }, out = [];
+    m[1].split(',').forEach(function (p) { var q = /^\s*(.+?)\s*\((основная|сильно помогает|немного)\)/.exec(p); if (q) out.push([q[1].charAt(0).toUpperCase() + q[1].slice(1), lv[q[2]]]); });
+    if (out.length) return out;
+  }
+  var n = exKey(name) + ' ' + String(variantOf(name) || '').toLowerCase();
+  for (var i = 0; i < MUS_RULES.length; i++) if (MUS_RULES[i][0].test(n)) return MUS_RULES[i][1];
+  return null;
+}
+function musLine(name, tech) {
+  var m = musFor(name, tech); if (!m) return '';
+  return '<div class="musl">' + m.map(function (x) { return '<span class="mu l' + x[1] + '">' + esc(x[0]) + '<i>' + '●●●'.slice(0, x[1]) + '<s>' + '●●●'.slice(x[1]) + '</s></i></span>'; }).join('') + '</div>';
+}
+var exCardV10 = exCard;
+exCard = function (A, L, b, bi, open, full) {
+  var h = exCardV10(A, L, b, bi, open, full);
+  if (h.indexOf('<div class="xbody">') < 0 || !b.exercise) return h;
+  return h.replace('<div class="xbody">', '<div class="xbody">' + musLine(b.exercise, b.plan && b.plan.tech));
+};
+
+/* Порекомендовать: Адама (ведение) или сам дневник */
+refCard = function (d, show) {
+  if (!show || !d.refLink) return '';
+  var nm = d.coachName || 'Адам', kind = S.refKind || 'app', link = kind === 'coach' ? d.refLink : (d.appLink || d.refLink);
+  var text = kind === 'coach'
+    ? 'Тренируюсь с Адамом Первым: он ведет меня онлайн, составляет план, смотрит технику и прогресс. Если тоже хочешь результат, напиши ему через бота, он ответит лично:\n' + link
+    : 'Записываю тренировки в бесплатном дневнике: план, веса и подходы под рукой, он сам считает прогресс и напоминает о тренировках. Попробуй:\n' + link;
+  return '<section class="sec"><div class="card" style="padding:16px;display:grid;gap:10px"><b>Посоветовать другу</b>' +
+    '<div class="seg" style="display:grid;grid-template-columns:1fr 1fr"><button type="button" class="' + (kind === 'app' ? 'on' : '') + '" data-a="refKind" data-v="app">Дневник</button><button type="button" class="' + (kind === 'coach' ? 'on' : '') + '" data-a="refKind" data-v="coach">Тренера</button></div>' +
+    '<p class="muted small">' + (kind === 'coach' ? 'Друг напишет ' + esc(nm === 'Адам' ? 'Адаму' : nm) + ' в бота, и он ответит лично. Подойдет тому, кто хочет тренироваться с ним.' : 'Друг сразу получит свой бесплатный дневник: план, учет подходов, прогресс.') + '</p>' +
+    '<div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn sm primary" href="https://t.me/share/url?url=' + encodeURIComponent(text) + '" target="_blank" rel="noopener">Отправить другу</a>' +
+    '<button class="btn sm" data-a="copyRef2" data-v="' + esc(link) + '">Скопировать ссылку</button></div>' +
+    (d.refCount ? '<p class="small">По твоим ссылкам пришло: <b>' + d.refCount + '</b></p>' : '') + '</div></section>';
+};
+ACT.refKind = function (el) { S.refKind = el.dataset.v; S.still = true; render(); };
+ACT.copyRef2 = function (el) { var l = el.dataset.v; try { navigator.clipboard.writeText(l).then(function () { toast('Ссылка скопирована'); }, function () { prompt('Скопируй ссылку', l); }); } catch (e) { prompt('Скопируй ссылку', l); } };
+
+/* Откуда узнал: при регистрации, для статистики */
+var SOURCES = ['Instagram', 'Telegram', 'TikTok', 'YouTube', 'Посоветовал друг', 'Адам лично'];
+var welcomeViewV10 = welcomeView;
+welcomeView = function () {
+  var h = welcomeViewV10(), o = S.onb;
+  if (o.step !== 0) return h;
+  if (o.src === undefined) o.src = S.data.client.referred ? 'Посоветовал друг' : '';
+  var other = o.src && SOURCES.indexOf(o.src) < 0;
+  var block = '<div class="f"><span>Откуда узнал о дневнике</span><div class="chips2">' + SOURCES.concat(['Другое']).map(function (x) {
+    var on = x === 'Другое' ? (other || o.srcOther) : o.src === x;
+    return '<button type="button" class="' + (on ? 'on' : '') + '" data-a="onbSrc" data-v="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' +
+    (other || o.srcOther ? '<input class="in" style="margin-top:8px" maxlength="60" data-c="onbSrcText" value="' + esc(other ? o.src : '') + '" placeholder="Напиши, откуда">' : '') + '</div>';
+  return h.replace('<div class="f"><span>Сколько раз в неделю тренируешься</span>', block + '<div class="f"><span>Сколько раз в неделю тренируешься</span>');
+};
+ACT.onbSrc = function (el) { var v = el.dataset.v; if (v === 'Другое') { S.onb.srcOther = true; S.onb.src = ''; } else { S.onb.srcOther = false; S.onb.src = v; } S.still = true; render(); };
+CHG.onbSrcText = function (el) { S.onb.src = el.value.replace(/\s+/g, ' ').trim().slice(0, 60); };
+var onbNextV10 = ACT.onbNext;
+ACT.onbNext = function () {
+  if (S.onb.step === 0) {
+    var t = document.querySelector('[data-c="onbSrcText"]'); if (t) S.onb.src = t.value.replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (!S.onb.src) { toast('Подскажи, откуда узнал о дневнике', true); return; }
+  }
+  onbNextV10();
+};
+var onbDoneV10 = ACT.onbDone;
+ACT.onbDone = function () { if (S.onb && S.onb.src) S.onb.p = Object.assign({}, S.onb.p, { source: S.onb.src }); onbDoneV10(); };
+
+/* Статистика: откуда пришли */
+var clientsStatsV10 = clientsStats;
+clientsStats = function (list, now, key, title) {
+  var h = clientsStatsV10(list, now, key, title);
+  if (!S.cstatsOpen || !S.cstatsOpen[key || 'all']) return h;
+  var by = {}, n = 0;
+  list.forEach(function (c) { var v = String(c.source || '').trim(); if (!v) return; n++; by[v] = (by[v] || 0) + 1; });
+  var rows = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; });
+  var block = '<p class="muted small" style="margin-top:14px">Откуда узнали' + (n < list.length ? ' · ответили ' + n + ' из ' + list.length : '') + '</p>' +
+    (rows.length ? rows.map(function (k) { return '<div style="margin-top:8px"><div class="row small"><span class="grow">' + esc(k) + '</span><b>' + by[k] + '</b></div><div style="height:5px;border-radius:3px;background:var(--line);margin-top:3px"><div style="height:5px;border-radius:3px;background:var(--yellow);width:' + Math.round(by[k] / n * 100) + '%"></div></div></div>'; }).join('') : '<p class="small">Пока нет ответов. Вопрос задается новым людям при регистрации.</p>');
+  return h.replace(/<p class="muted small" style="margin-top:14px">Дни рождения/, block + '<p class="muted small" style="margin-top:14px">Дни рождения');
+};
+
+/* Формат клиента одним нажатием из карточки */
+ACT.tierQuick = function () {
+  var c = S.data.client, t = c.tier === 'app' ? 'coach' : 'app';
+  busyRun(api('coachSaveClient', S.pw, { id: c.id, name: c.name, perWeek: c.perWeek, startDate: c.startDate, note: c.note, active: c.active, paidUntil: c.paidUntil, tier: t }), function (d) {
+    openClientBundle(d); S.overviewStale = true; if (S.prof) S.prof.tier = t; toast(t === 'app' ? 'Теперь: просто пользуется приложением' : 'Теперь: на ведении');
+  });
+};
 
 })();
 </script>
