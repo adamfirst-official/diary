@@ -801,6 +801,12 @@ div.f > span:first-child { display: block; color: var(--muted); font-size: 13px;
 .linkbox { background: none; border: 0; padding: 0; }
 a.btn:not(.primary) { color: var(--chalk); text-decoration: none; }
 .invite textarea.in { min-height: 250px; font-size: 14px; line-height: 1.45; margin-top: 10px; }
+.whint { font-size: 12px; color: var(--muted); margin: 12px 0 -4px; }
+.latec { margin-top: 2px; padding: 14px 16px; display: grid; gap: 10px; }
+.latec .f { display: grid; gap: 6px; }
+.latelink { justify-self: center; color: var(--muted); padding: 4px 8px; }
+.latenote { margin-top: 12px; }
+.painrep { border-left: 3px solid var(--critical); }
 </style>
 </head>
 <body>
@@ -812,7 +818,7 @@ window.API_URL = 'https://script.google.com/macros/s/AKfycby1udyOTh1SHYSe1JQ77OT
 (function () {
   var q = new URLSearchParams(location.search);
   window.BOOT = { mode: q.has('coach') ? 'coach' : 'client', token: q.get('k') || q.get('c') || '',
-    view: q.has('review') ? 'review' : q.has('checkin') ? 'checkin' : q.has('month') ? 'month' : q.has('renew') ? 'renew' : q.has('injuries') ? 'injuries' : q.has('intake') ? 'intake' : '', month: /^\d{4}-\d{2}$/.test(q.get('month') || '') ? q.get('month') : '' };
+    view: q.has('review') ? 'review' : q.has('late') ? 'late' : q.has('checkin') ? 'checkin' : q.has('month') ? 'month' : q.has('renew') ? 'renew' : q.has('injuries') ? 'injuries' : q.has('intake') ? 'intake' : '', month: /^\d{4}-\d{2}$/.test(q.get('month') || '') ? q.get('month') : '' };
 })();
 </script>
 <script>
@@ -2333,7 +2339,9 @@ function coachListView() {
     var m = miniStats(c, o.sessions, now);
     var flags = [];
     if (m.last && diffDays(m.last.date, now) >= 7) flags.push('<span class="chip warn">⚠︎ ' + diffDays(m.last.date, now) + ' дн. без тренировок</span>');
-    if (m.pain) flags.push('<span class="chip crit">⚠︎ боль</span>');
+    var rp = painStreak(c.id, o.sessions, now);
+    if (rp >= 2) flags.push('<span class="chip crit">⚠︎ боль ' + rp + ' ' + plural(rp, 'раз', 'раза', 'раз') + ' подряд</span>');
+    else if (m.pain) flags.push('<span class="chip crit">⚠︎ боль</span>');
     if (!c.active) flags.push('<span class="chip">на паузе</span>');
     if (c.renewReq) flags.push('<span class="chip ok">💳 хочет продлить ' + esc(c.renewReq.split('|')[0]) + ' мес.</span>');
     var bi = c.active && bdayIn((c.profile || {}).birthDate, now);
@@ -2721,9 +2729,15 @@ function pultView() {
   function sec(title, inner, count) { return inner ? '<section class="sec"><div class="sec-head"><h2>' + title + '</h2>' + (count ? '<span class="muted small">' + count + '</span>' : '') + '</div>' + inner + '</section>' : ''; }
   function item(id, sid, main, sub, extra) { return '<div class="item"><div class="item-head tap" data-a="openClient" data-id="' + esc(id) + '"' + (sid ? ' data-s="' + esc(sid) + '"' : '') + ' role="button" tabindex="0"><div class="grow"><b>' + main + '</b>' + (sub ? '<div class="muted small">' + sub + '</div>' : '') + '</div>' + (extra || '') + '</div></div>'; }
   var recent = all.sessions.filter(function (s) { return s.date >= yest && B[s.clientId]; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  var rpl = act.map(function (c) { return { c: c, n: painStreak(c.id, all.sessions, now) }; }).filter(function (x) { return x.n >= 2; });
+  h += sec('⚠︎ Боль повторяется', rpl.map(function (x) {
+    var ps = all.sessions.filter(function (s) { return s.clientId === x.c.id && (s.pain || s.painAreas); }).sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, x.n);
+    return '<div class="item painrep"><div class="item-head tap" data-a="openClient" data-id="' + esc(x.c.id) + '" role="button" tabindex="0"><div class="grow"><b>' + esc(x.c.name) + '</b><div class="small" style="color:var(--crit-fg,#e5484d)">' + x.n + ' ' + plural(x.n, 'тренировка', 'тренировки', 'тренировок') + ' подряд с болью</div>' +
+      ps.map(function (s) { return '<div class="muted small">' + dShort(s.date) + ': ' + esc([s.painAreas, s.pain === 'да' ? '' : s.pain].filter(Boolean).join('. ') || 'боль') + '</div>'; }).join('') + '</div></div></div>';
+  }).join(''), rpl.length);
   h += sec('Тренировались вчера и сегодня', recent.map(function (s) {
     var prs = (B[s.clientId].A.prBy[s.id] || []).length;
-    return item(s.clientId, s.id, esc(cname(s.clientId)), dShort(s.date) + (s.rpe ? ' · RPE ' + s.rpe : '') + (s.duration ? ' · ' + s.duration + ' мин' : ''), (prs ? '<span class="chip pr">🏆 ' + prs + '</span>' : '') + (s.pain || s.painAreas ? '<span class="chip crit">⚠︎</span>' : '') + (s.coachComment ? '<span class="chip ok">✓</span>' : '<span class="chip warn">ответить</span>'));
+    return item(s.clientId, s.id, esc(cname(s.clientId)), dShort(s.date) + (s.rpe ? ' · RPE ' + s.rpe : '') + (s.duration ? ' · ' + s.duration + ' мин' : ''), (prs ? '<span class="chip pr">🏆 ' + prs + '</span>' : '') + (s.pain || s.painAreas ? '<span class="chip crit">⚠︎</span>' : ''));
   }).join(''), recent.length);
   var un = all.sessions.filter(function (s) { return !s.coachComment && s.date >= addDays(now, -14) && B[s.clientId] && B[s.clientId].d.client.tier !== 'app' && s.date < yest; });
   var pains = all.sessions.filter(function (s) { return (s.pain || s.painAreas) && s.date >= addDays(now, -7) && B[s.clientId]; });
@@ -5674,6 +5688,140 @@ ACT.tierQuick = function () {
     openClientBundle(d); S.overviewStale = true; if (S.prof) S.prof.tier = t; toast(t === 'app' ? 'Теперь: просто пользуется приложением' : 'Теперь: на ведении');
   });
 };
+
+/* ═══════════ v12: «тренировка была, но не записал», подсказка по весу, повторная боль ═══════════ */
+function painStreak(id, sessions, now) {
+  var mine = (sessions || []).filter(function (s) { return s.clientId === id; }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : String(a.createdAt) < String(b.createdAt) ? 1 : -1; });
+  if (!mine.length || diffDays(mine[0].date, now || today()) > 14) return 0;
+  var n = 0;
+  for (var i = 0; i < mine.length; i++) { if (mine[i].pain || mine[i].painAreas) n++; else break; }
+  return n;
+}
+/* что значит «кг» в этом упражнении */
+function wHint(name) {
+  var n = (String(name || '') + ' ' + String(variantOf(name) || '')).toLowerCase();
+  if (/гантел/.test(n)) return 'кг: вес одной гантели';
+  if (/гир/.test(n)) return 'кг: вес гири';
+  if (/штанг|гриф|смит|станов|румынск|мертв|присед|жим лежа|армейск|шраг/.test(n) && !/тренаж|блок|хаммер/.test(n)) return 'кг: общий вес вместе с грифом';
+  if (/тренаж|блок|кроссовер|хаммер|рычаж|гакк|жим ног|бабочк|пек|гравитрон/.test(n)) return 'кг: как на стеке или по блинам тренажера';
+  return '';
+}
+var exCardV11 = exCard;
+exCard = function (A, L, b, bi, open, full) {
+  var h = exCardV11(A, L, b, bi, open, full), w = h.indexOf('class="xbody"') >= 0 && b.exercise ? wHint(b.exercise) : '';
+  if (!w) return h;
+  return h.replace(/(<div class="sethead[^"]*">[\s\S]*?<\/div>)/, '<div class="whint">' + esc(w) + '</div>$1');
+};
+
+/* дни, когда по расписанию была тренировка, а записи нет */
+function missedDay(d, A, now) {
+  var days = trainDays(); if (!days.length || !A.sessions.length) return null;
+  var first = A.sessions[0].date, dates = {};
+  A.sessions.forEach(function (s) { dates[s.date] = 1; });
+  for (var i = 1; i <= 3; i++) {
+    var dt = addDays(now, -i);
+    if (dt < first) break;
+    if (dates[dt]) return null;
+    if (days.indexOf(isoWd(dt)) >= 0 && !store.get('mt_late_no_' + dt)) return dt;
+  }
+  return null;
+}
+function dayBefore(d, A, date) {
+  if (!d.plan.length) return '';
+  for (var i = A.sessions.length - 1; i >= 0; i--) {
+    var s = A.sessions[i]; if (s.date >= date) continue;
+    var idx = dayIdx(d, s.day); if (idx >= 0) return d.plan[(idx + 1) % d.plan.length].day;
+  }
+  return d.plan[0].day;
+}
+var WD_ON = { 1: 'В понедельник', 2: 'Во вторник', 3: 'В среду', 4: 'В четверг', 5: 'В пятницу', 6: 'В субботу', 7: 'В воскресенье' };
+function lateWhen(dt, now) { var i = diffDays(dt, now); return i === 1 ? 'Вчера' : i === 2 ? 'Позавчера' : WD_ON[isoWd(dt)]; }
+function latePanel(d, A, now) {
+  var L = S.late, has = {};
+  A.sessions.forEach(function (s) { has[s.date] = 1; });
+  var dts = []; for (var i = 1; i <= 7; i++) dts.push(addDays(now, -i));
+  var h = '<section class="card latec" id="latec"><div class="row"><b class="grow">Внести тренировку задним числом</b><button class="icon-btn" data-a="lateClose" aria-label="Закрыть">✕</button></div>' +
+    '<p class="muted small" style="margin-top:2px">Заполню по прошлому разу. Останется поправить, если что-то было иначе, и сохранить.</p>' +
+    '<div class="f"><span>Когда была</span><div class="chips2">' + dts.map(function (dt, j) {
+      return '<button type="button" class="' + (L.date === dt ? 'on' : '') + '" data-a="lateDate" data-v="' + dt + '">' + (j === 0 ? 'Вчера' : j === 1 ? 'Позавчера' : WD_SHORT[isoWd(dt) - 1] + ', ' + dShort(dt)) + (has[dt] ? ' ✓' : '') + '</button>';
+    }).join('') + '</div></div>';
+  if (d.plan.length > 1) h += '<div class="f"><span>Какая тренировка</span><div class="chips2">' + d.plan.map(function (x, j) {
+    return '<button type="button" class="' + (L.day === x.day ? 'on' : '') + '" data-a="lateDay" data-v="' + esc(x.day) + '"><b>' + dayLetter(j) + '</b> ' + esc(x.title || '') + '</button>';
+  }).join('') + '</div></div>';
+  if (has[L.date]) h += '<p class="muted small">За этот день уже есть запись. Если тренировок было две, внеси вторую.</p>';
+  return h + '<button class="btn primary block" data-a="lateGo">Заполнить по прошлому разу</button></section>';
+}
+var homeViewV11 = homeView;
+homeView = function () {
+  var h = homeViewV11(), d = S.data, A = S.A, now = today();
+  if (!d || !A || S.mode !== 'client') return h;
+  var i = h.indexOf('<section class="todayw">'); if (i < 0) return h;
+  var j = h.indexOf('</section>', i); if (j < 0) return h;
+  var add = '';
+  if (S.late) add = latePanel(d, A, now);
+  else {
+    var md = missedDay(d, A, now);
+    if (md) add = '<div class="card latec"><b>' + lateWhen(md, now) + ' был день тренировки</b><p class="muted small" style="margin-top:2px">Если тренировался, но не записал, внеси за минуту по прошлому разу. Так прогресс и серия будут честными.</p>' +
+      '<div class="row" style="gap:8px;margin-top:10px"><button class="btn primary sm" data-a="lateOpen" data-v="' + md + '">Внести</button><button class="btn sm ghost" data-a="lateNo" data-v="' + md + '">Не было</button></div></div>';
+    else if (A.sessions.length) add = '<button class="link small latelink" data-a="lateOpen">Тренировка была, но не записал?</button>';
+  }
+  return h.slice(0, j) + add + h.slice(j);
+};
+ACT.lateOpen = function (el) {
+  var d = S.data, now = today(), dt = (el && el.dataset.v) || missedDay(d, S.A, now) || addDays(now, -1);
+  S.late = { date: dt, day: dayBefore(d, S.A, dt) };
+  S.still = true; render();
+  setTimeout(function () { var c = document.getElementById('latec'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 30);
+};
+ACT.lateClose = function () { S.late = null; S.still = true; render(); };
+ACT.lateNo = function (el) { store.set('mt_late_no_' + el.dataset.v, 1); haptic('light'); S.still = true; render(); };
+ACT.lateDate = function (el) { S.late.date = el.dataset.v; S.late.day = dayBefore(S.data, S.A, S.late.date); S.still = true; render(); };
+ACT.lateDay = function (el) { S.late.day = el.dataset.v; S.still = true; render(); };
+ACT.lateGo = function () {
+  var d = S.data, A = S.A, Lt = S.late, day = dayOf(d, Lt.day);
+  var blocks = blocksForDay(day, null);
+  blocks.forEach(function (b) {
+    var ser = A.series[exKey(b.exercise)], last = null;
+    if (ser) for (var i = ser.points.length - 1; i >= 0; i--) if (ser.points[i].date < Lt.date) { last = ser.points[i]; break; }
+    if (!last) last = lastFor(A, b.exercise, null);
+    if (last && last.sets && last.sets.length) b.sets = last.sets.map(function (s) { return { w: s.weight > 0 ? String(s.weight) : '', r: String(s.reps), rir: '', done: true }; });
+  });
+  store.set('mt_late_no_' + Lt.date, 1);
+  S.late = null; S.exState = {}; S.exOpen = null;
+  S.log = { id: null, date: Lt.date, day: Lt.day, blocks: blocks, duration: '', rpe: null, sleep: null, energy: null, feelAfter: null, painOn: false, pain: '', painAreas: [], comment: '', late: true };
+  S.view = 'log'; render(); window.scrollTo(0, 0);
+};
+var liveLabelV11 = liveLabel;
+liveLabel = function (L) { return L && L.late && !L.id ? dLong(L.date) + ' · задним числом' : liveLabelV11(L); };
+var logViewV11 = logView;
+logView = function () {
+  var h = logViewV11(), L = S.log;
+  if (!L || !L.late || L.id) return h;
+  var note = '<div class="card tipc latenote"><span class="grow small">Заполнено как в прошлый раз. Поправь веса и повторы, если было иначе, и нажми «Завершить».</span></div>';
+  var k = h.indexOf('<div class="daychips">');
+  if (k < 0) k = h.indexOf('<div class="xcard');
+  return k < 0 ? h : h.slice(0, k) + note + h.slice(k);
+};
+var apiV12 = api;
+api = function (fn) {
+  var a = Array.prototype.slice.call(arguments);
+  if (fn === 'clientSaveSession' && a[2] && !a[2].id && S.log && S.log.late) a[2].late = true;
+  return apiV12.apply(null, a);
+};
+var sessionItemV11 = sessionItem;
+sessionItem = function (d, A, s, opts) {
+  var h = sessionItemV11(d, A, s, opts);
+  return s && s.late ? h.replace('<span class="chips ih-chips">', '<span class="chips ih-chips"><span class="chip" title="Внесена задним числом">🕓</span>') : h;
+};
+/* открыть из бота по кнопке «Тренировка была, но не записал» */
+var LATE_Q = BOOT && BOOT.view === 'late';
+function lateBoot() {
+  if (!LATE_Q || S.mode !== 'client' || !S.data || !S.A || !settings().onboarded) return;
+  LATE_Q = false; S.view = 'home'; ACT.lateOpen();
+}
+var setDataV12 = setData;
+setData = function (d) { setDataV12(d); if (LATE_Q) setTimeout(lateBoot, 0); };
+setTimeout(lateBoot, 0);
 
 })();
 </script>
