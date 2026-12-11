@@ -819,6 +819,11 @@ a.btn:not(.primary) { color: var(--chalk); text-decoration: none; }
 .nycard .nyrow { display: flex; align-items: center; gap: 8px; font-size: 16px; }
 .nycard .nyicon { font-size: 20px; }
 .nycard p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.sugg { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+.sugg button { border: 1px solid var(--acc-30, rgba(232,168,124,.4)); background: var(--acc-10, rgba(232,168,124,.12)); color: inherit; border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600; }
+.tipsc { padding: 14px 16px; margin-bottom: 12px; }
+.tipsc ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; line-height: 1.4; }
+.swapperm { margin: 4px 0; }
 </style>
 </head>
 <body>
@@ -3535,7 +3540,7 @@ function liveLabelV11(L) {
   return (m === null ? 'не начата' : m < 60 ? m + ' мин' : Math.floor(m / 60) + ' ч ' + pad(m % 60)) + ' · ' + done + ' из ' + L.blocks.length;
 }
 
-function logSheetsV5(L) {
+function logSheetsV16(L) {
   var h = '';
   if (S.swapEdit) {
     var sb = L.blocks[S.swapEdit.bi], alts = altsOf(sb.plan), orig = sb.orig || sb.exercise;
@@ -4226,7 +4231,7 @@ function logViewV11() {
     h += '<div class="card pre2">' + (st.askWeight ? '<label class="f"><span>Вес тела, кг</span><input class="in" type="text" inputmode="decimal" maxlength="6" data-b="log:bodyWeight" value="' + esc(L.bodyWeight || '') + '" placeholder="' + esc(lastBw() ? kg(lastBw()) : 'если взвешивался') + '"></label>' : '') +
       (st.askFeel ? '<div><p class="muted small" style="margin-bottom:8px">Настрой на тренировку</p>' + segBtns('energy', 1, 5, L.energy) + '<p class="muted tiny" style="margin-top:6px">1 совсем без сил, 5 рвусь в бой</p></div>' : '') + '</div>';
   }
-  if (!store.get('mt_hint_lp2')) h += '<div class="card tipc" style="margin-top:14px"><span class="ti">' + ICO.bolt + '</span><span class="grow small"><b>Как записывать</b><br>Впиши повторы, и подход засчитан: таймер отдыха стартует сам.<br>Нажми на <b>номер подхода</b>, и он запишется как в прошлый раз.<br>Удержи номер: дроп-сет, пометка, удалить.</span><button class="icon-btn" data-a="hintOff" aria-label="Понятно">✕</button></div>';
+  if (!store.get('mt_hint_lp3')) h += '<div class="card tipc" style="margin-top:14px"><span class="ti">' + ICO.bolt + '</span><span class="grow small"><b>Как записывать</b><br>Впиши повторы, и подход засчитан: таймер отдыха стартует сам.<br>Нажми на <b>номер подхода</b>, и он запишется как в прошлый раз.<br>Удержи номер: <b>пометка</b>, дроп-сет, удалить.<br>Когда вводишь вес или повторы, снизу появятся кнопки <b>«как в прошлом подходе»</b>.<br><b>Запас</b>: сколько повторов еще мог сделать, 0 значит до отказа.<br>Упражнение не подходит: <b>Еще → Заменить упражнение</b>, можно насовсем.</span><button class="icon-btn" data-a="hintOff" aria-label="Понятно">✕</button></div>';
   var allOpen = L.blocks.every(function (_, i) { return exOpenOf(L, i); });
   h += '<div class="row" style="margin-top:18px"><span class="grow muted small">' + L.blocks.length + ' ' + plural(L.blocks.length, 'упражнение', 'упражнения', 'упражнений') + '</span><button class="link small" data-a="allEx">' + (allOpen ? 'Свернуть все' : 'Развернуть все') + '</button></div>';
   var openSS = '';
@@ -4262,7 +4267,7 @@ function logViewV11() {
   return h;
 }
 var TIMER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>';
-ACT.hintOff = function () { store.set('mt_hint_lp2', 1); S.still = true; render(); };
+ACT.hintOff = function () { store.set('mt_hint_lp3', 1); S.still = true; render(); };
 ACT.restToggle = function () { var on = !restEnabled(); saveSetting({ rest: on }, true); if (!on) stopRest(); toast(on ? 'Таймер отдыха включен' : 'Таймер отдыха выключен'); S.still = true; render(); };
 
 /* меню подхода: пометки-подсказки */
@@ -5043,7 +5048,7 @@ function wHint(name) {
   return '';
 }
 
-function exCard (A, L, b, bi, open, full) {
+function exCardV15 (A, L, b, bi, open, full) {
   var h = exCardV11(A, L, b, bi, open, full), w = h.indexOf('class="xbody"') >= 0 && b.exercise ? wHint(b.exercise) : '';
   if (!w) return h;
   return h.replace(/(<div class="sethead[^"]*">[\s\S]*?<\/div>)/, '<div class="whint">' + esc(w) + '</div>$1');
@@ -5156,7 +5161,7 @@ function lateBoot() {
   LATE_Q = false; S.view = 'home'; ACT.lateOpen();
 }
 
-function setData (d) { setDataV12(d); if (LATE_Q) setTimeout(lateBoot, 0); }
+function setDataV16 (d) { setDataV12(d); if (LATE_Q) setTimeout(lateBoot, 0); }
 setTimeout(lateBoot, 0);
 /* ═══════════ v13: в числовые поля можно ввести только цифры ═══════════ */
 function cleanNumInput(el) {
@@ -5185,12 +5190,7 @@ var PRIVACY_TEXT = '<div class="privtext small">' +
   '<p><b>Где хранится.</b> На защищенных серверах, каждый день делается резервная копия.</p>' +
   '<p><b>Удаление.</b> Напиши Адаму, и все твои данные удалятся в течение 30 дней. Так же можно отозвать согласие.</p></div>';
 var LINK_WARN = 'Дневник привязан к твоему Telegram. Не пересылай никому ссылку на него.';
-function consentBlock(checked, chg) {
-  return '<div class="consentbox">' +
-    '<label class="consent"><input type="checkbox" data-c="' + chg + '"' + (checked ? ' checked' : '') + '><span>Согласен на обработку моих данных, включая данные о здоровье (самочувствие, боли, травмы), чтобы вести дневник. <button type="button" class="link" data-a="privacyToggle">' + (S.privOpen ? 'Скрыть' : 'Подробнее') + '</button></span></label>' +
-    (S.privOpen ? PRIVACY_TEXT : '') +
-    '<p class="muted small linkwarn">🔒 ' + LINK_WARN + '</p></div>';
-}
+
 ACT.privacyToggle = function () { S.privOpen = !S.privOpen; S.still = true; render(); };
 
 function welcomeView () {
@@ -5267,6 +5267,105 @@ function homeView () {
   var c = nyCard(); if (!c) return h;
   var i = h.search(/<(section|div) class="card/);
   return i < 0 ? c + h : h.slice(0, i) + c + h.slice(i);
+}
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v16: RIR только цифры, подсказки «как в прошлом подходе», замена упражнения насовсем, подсказки новичкам ═══════════ */
+/* RIR: только цифры, пометка ставится через удержание номера подхода */
+app.addEventListener('input', function (e) {
+  var el = e.target;
+  if (el && el.classList && el.classList.contains('rirt')) { var nv = el.value.replace(/\D/g, '').slice(0, 2); if (nv !== el.value) el.value = nv; }
+}, true);
+
+function exCard (A, L, b, bi, open, full) {
+  var h = exCardV15(A, L, b, bi, open, full);
+  h = h.split('<input class="in rirt" maxlength="16"').join('<input class="in rirt" inputmode="numeric" maxlength="2"');
+  if (h.indexOf('class="xfoot"') >= 0 && b.sets.length) h = h.replace('<button class="link small" data-a="addSet" data-i="' + bi + '">+ подход</button>', '<button class="link small" data-a="addSet" data-i="' + bi + '">+ подход</button><button class="link small" data-a="dupLast" data-i="' + bi + '">↻ повторить подход</button>');
+  return h;
+}
+ACT.dupLast = function (el) {
+  var b = S.log.blocks[+el.dataset.i], l = null;
+  for (var i = b.sets.length - 1; i >= 0; i--) if (String(b.sets[i].r).trim() || String(b.sets[i].w).trim()) { l = b.sets[i]; break; }
+  if (!l) { toast('Сначала запиши первый подход', true); return; }
+  b.sets.push({ w: l.w, r: l.r, rir: l.rir || '', done: !!String(l.r).trim() });
+  haptic('light'); saveDraft(); S.still = true; render();
+};
+
+/* при входе в пустое поле веса или повторов: кнопки «как в прошлом подходе» и «как в прошлый раз» */
+function dropSugg() { var x = app.querySelector('.sugg'); if (x) x.remove(); }
+app.addEventListener('focusin', function (e) {
+  var el = e.target; dropSugg();
+  if (!el || el.tagName !== 'INPUT' || !S.log) return;
+  var c = el.dataset.c, isW = c === 'wChange', isR = c === 'repDone' && el.dataset.k === 'sets';
+  if ((!isW && !isR) || String(el.value).trim()) return;
+  var b = S.log.blocks[+el.dataset.i], si = +el.dataset.j; if (!b) return;
+  var opts = [], key = isW ? 'w' : 'r';
+  for (var i = si - 1; i >= 0; i--) { var v = String(b.sets[i][key] || '').trim(); if (v) { opts.push({ t: 'как в ' + (i + 1) + '-м: ' + v.replace('.', ','), v: v }); break; } }
+  var ph = String(el.placeholder || '').trim();
+  if (ph && ph !== '–' && /^[\d.,]+$/.test(ph) && !opts.some(function (o) { return o.v.replace(',', '.') === ph.replace(',', '.'); })) opts.push({ t: 'как в прошлый раз: ' + ph, v: ph });
+  if (!opts.length) return;
+  var row = el.closest('.setrow'); if (!row) return;
+  var box = document.createElement('div'); box.className = 'sugg';
+  opts.forEach(function (o) {
+    var bt = document.createElement('button'); bt.type = 'button'; bt.textContent = o.t;
+    bt.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+    bt.addEventListener('touchstart', function (ev) { ev.preventDefault(); bt.click(); }, { passive: false });
+    bt.addEventListener('click', function () {
+      el.value = o.v.replace(',', '.'); dropSugg(); haptic('light');
+      if (isR) CHG.repDone(el);
+      else { CHG.wChange(el); var r = row.querySelector('input[data-c="repDone"]'); if (r && !String(r.value).trim()) setTimeout(function () { var r2 = app.querySelector('[data-row="' + el.dataset.i + '-' + si + '"] input[data-c="repDone"]'); if (r2) r2.focus(); }, 30); }
+    });
+    box.appendChild(bt);
+  });
+  row.appendChild(box);
+});
+app.addEventListener('focusout', function () { setTimeout(function () { var a = document.activeElement; if (!a || !a.closest || !a.closest('.setrow')) dropSugg(); }, 120); });
+
+/* замена упражнения насовсем: хранится в настройках клиента (и на этом телефоне) */
+function mySwaps() { var s = (settings().swaps) || store.get('mt_swaps') || {}; return typeof s === 'object' && s ? s : {}; }
+function applySwaps(d) {
+  if (S.mode !== 'client' || !d || !d.plan) return;
+  var sw = mySwaps();
+  d.plan.forEach(function (day) { (day.exercises || []).forEach(function (x) {
+    var base = x._orig || x.exercise, to = sw[exKey(base)];
+    if (to && to !== base) { x._orig = base; x.exercise = to; } else if (x._orig) { x.exercise = x._orig; delete x._orig; }
+  }); });
+}
+
+function setData (d) { applySwaps(d); setDataV16(d); }
+var swapPickV16 = ACT.swapPick;
+ACT.swapPick = function (el) {
+  var se = S.swapEdit, b = S.log && se ? S.log.blocks[se.bi] : null;
+  var perm = se && se.perm, base = b && b.plan ? (b.plan._orig || b.plan.exercise) : '';
+  swapPickV16(el);
+  if (!perm || !base) return;
+  var v = el.dataset.v, sw = Object.assign({}, mySwaps());
+  if (!v || exKey(v) === exKey(base)) delete sw[exKey(base)]; else sw[exKey(base)] = v;
+  store.set('mt_swaps', sw);
+  saveSetting({ swaps: sw }, true);
+  applySwaps(S.data); S.A = analyze(S.data);
+  toast(v ? 'Заменил в плане: теперь «' + v + '»' : 'Вернул упражнение из плана');
+};
+ACT.swapPerm = function () { if (S.swapEdit) { S.swapEdit.perm = !S.swapEdit.perm; S.still = true; render(); } };
+
+function logSheetsV5 (L) {
+  var h = logSheetsV16(L);
+  if (!S.swapEdit) return h;
+  var sb = L.blocks[S.swapEdit.bi], isPerm = sb && sb.plan && sb.plan._orig;
+  var tog = '<label class="consent swapperm"><input type="checkbox" data-a="swapPerm"' + (S.swapEdit.perm ? ' checked' : '') + '><span>Заменить в плане насовсем, а не только сегодня</span></label>' +
+    (isPerm ? '<button class="btn ghost block" data-a="swapBack">Вернуть «' + esc(sb.plan._orig) + '» в план</button>' : '');
+  var k = h.indexOf('<div class="row" style="gap:8px"><input class="in grow" id="swaptext"');
+  return k < 0 ? h : h.slice(0, k) + tog + h.slice(k);
+}
+ACT.swapBack = function () { var se = S.swapEdit, b = S.log.blocks[se.bi]; se.perm = true; ACT.swapPick({ dataset: { v: b.plan._orig } }); };
+
+/* согласие: коротко и без страшилок */
+function consentBlock (checked, chg) {
+  var coach = S.data && S.data.client && S.data.client.tier === 'coach';
+  return '<div class="consentbox">' +
+    '<label class="consent"><input type="checkbox" data-c="' + chg + '"' + (checked ? ' checked' : '') + '><span>Согласен на обработку данных, чтобы пользоваться дневником.' +
+    (coach ? ' Тренер видит твои тренировки и показатели (рост, вес, замеры), чтобы вести тебя.' : '') + '</span></label>' +
+    '<p class="muted small linkwarn">🔒 ' + LINK_WARN + '</p></div>';
 }
 
 /* ═══════════ запуск: после всех объявлений ═══════════ */
