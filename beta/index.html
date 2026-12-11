@@ -824,6 +824,8 @@ a.btn:not(.primary) { color: var(--chalk); text-decoration: none; }
 .tipsc { padding: 14px 16px; margin-bottom: 12px; }
 .tipsc ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; line-height: 1.4; }
 .swapperm { margin: 4px 0; }
+.savedline { font-size: 12px; color: var(--muted); margin: 0 0 6px; }
+#savedmark { color: var(--green, #1d8a5c); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -1749,7 +1751,7 @@ function logFromSessionV5(s) {
   return { id: s.id, date: s.date, day: s.day, blocks: blocks, duration: s.duration ? String(s.duration) : '', bodyWeight: s.bodyWeight ? String(s.bodyWeight) : '', rpe: s.rpe || null, sleep: s.sleep || null, energy: s.energy || null, feelAfter: s.feelAfter || null, painOn: !!(s.pain || s.painAreas), pain: s.pain && s.pain !== 'да' ? s.pain : '', painAreas: s.painAreas ? s.painAreas.split(', ') : [], comment: s.comment || '' };
 }
 var draftTimer = null;
-function saveDraft() {
+function saveDraftV17() {
   if (!S.log || S.log.id) return;
   clearTimeout(draftTimer);
   draftTimer = setTimeout(function () { store.set(draftKey(), S.log); }, 300);
@@ -3101,7 +3103,7 @@ app.addEventListener('submit', function (e) {
 var resizeT;
 window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(hydrate, 150); });
 
-function render() {
+function renderV17() {
   chartSeq = 0; CHARTS = {};
   if (S.mode === 'coach') renderCoach(); else renderClient();
   updateBack();
@@ -5135,7 +5137,7 @@ ACT.lateGo = function () {
 
 function liveLabel (L) { return L && L.late && !L.id ? dLong(L.date) + ' · задним числом' : liveLabelV11(L); }
 
-function logView () {
+function logViewV17 () {
   var h = logViewV11(), L = S.log;
   if (!L || !L.late || L.id) return h;
   var note = '<div class="card tipc latenote"><span class="grow small">Заполнено как в прошлый раз. Поправь веса и повторы, если было иначе, и нажми «Завершить».</span></div>';
@@ -5332,7 +5334,7 @@ function applySwaps(d) {
   }); });
 }
 
-function setData (d) { applySwaps(d); setDataV16(d); }
+function setDataV17 (d) { applySwaps(d); setDataV16(d); }
 var swapPickV16 = ACT.swapPick;
 ACT.swapPick = function (el) {
   var se = S.swapEdit, b = S.log && se ? S.log.blocks[se.bi] : null;
@@ -5367,6 +5369,65 @@ function consentBlock (checked, chg) {
     (coach ? ' Тренер видит твои тренировки и показатели (рост, вес, замеры), чтобы вести тебя.' : '') + '</span></label>' +
     '<p class="muted small linkwarn">🔒 ' + LINK_WARN + '</p></div>';
 }
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v17: тренировка не теряется: сохранение при сворачивании, возврат в тренировку, вопрос при закрытии ═══════════ */
+function logHasData(L) {
+  return !!(L && L.blocks && L.blocks.some(function (b) { return (b.sets || []).some(function (s) { return String(s.w || '').trim() || String(s.r || '').trim(); }); }));
+}
+function flushDraft() {
+  if (!S.log || S.log.id || S.mode !== 'client') return;
+  var a = document.activeElement;
+  if (a && a.dataset) {
+    if (a.dataset.b) bind(a);
+    if (a.dataset.c === 'rirText') CHG.rirText(a);
+  }
+  clearTimeout(draftTimer);
+  S.log.savedAt = Date.now();
+  store.set(draftKey(), S.log);
+  var m = document.getElementById('savedmark'); if (m) m.textContent = '✓ сохранено';
+}
+/* запас: сохранять сразу при вводе, а не после выхода из поля */
+app.addEventListener('input', function (e) { if (e.target.dataset && e.target.dataset.c === 'rirText') CHG.rirText(e.target); });
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flushDraft(); });
+window.addEventListener('pagehide', flushDraft);
+window.addEventListener('blur', flushDraft);
+if (TG && TG.onEvent) { try { TG.onEvent('deactivated', flushDraft); } catch (e) {} }
+
+function saveDraft () {
+  saveDraftV17();
+  var m = document.getElementById('savedmark'); if (m && S.log && !S.log.id) m.textContent = 'сохраняю…';
+  clearTimeout(S._smT); S._smT = setTimeout(function () { var m2 = document.getElementById('savedmark'); if (m2 && S.log && !S.log.id) m2.textContent = '✓ сохранено'; }, 400);
+}
+
+function logView () {
+  var h = logViewV17(), L = S.log;
+  if (!L || L.id || !logHasData(L)) return h;
+  return h.replace('<div class="logtop">', '<div class="savedline"><span id="savedmark">✓ сохранено</span> · записи не потеряются, даже если закрыть приложение</div><div class="logtop">');
+}
+/* вопрос «точно закрыть?» в Telegram, пока идет тренировка */
+
+function render () {
+  renderV17();
+  try {
+    if (!TG) return;
+    var on = S.view === 'log' && S.log && !S.log.id && logHasData(S.log);
+    if (on && TG.enableClosingConfirmation) TG.enableClosingConfirmation();
+    else if (!on && TG.disableClosingConfirmation) TG.disableClosingConfirmation();
+  } catch (e) {}
+}
+/* открыли приложение снова: сразу возвращаем в незаконченную тренировку (если ей меньше 12 часов) */
+function resumeDraft() {
+  if (S._resumed || S.mode !== 'client' || !S.data || S.view !== 'home' || S.log || !settings().onboarded) return;
+  S._resumed = true;
+  var dr = store.get(draftKey());
+  if (!dr || dr.id || !dr.blocks || !logHasData(dr)) return;
+  if (dr.savedAt && Date.now() - dr.savedAt > 12 * 3600 * 1000) return;
+  S.log = dr; S.log.restored = true; S.view = 'log'; render(); window.scrollTo(0, 0);
+  toast('Вернул тебя в тренировку');
+}
+
+function setData (d) { setDataV17(d); setTimeout(resumeDraft, 0); }
 
 /* ═══════════ запуск: после всех объявлений ═══════════ */
 
