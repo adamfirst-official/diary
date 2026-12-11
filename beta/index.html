@@ -5146,6 +5146,25 @@ function lateBoot() {
 
 function setData (d) { setDataV12(d); if (LATE_Q) setTimeout(lateBoot, 0); }
 setTimeout(lateBoot, 0);
+/* ═══════════ v13: в числовые поля можно ввести только цифры ═══════════ */
+function cleanNumInput(el) {
+  if (!el || el.tagName !== 'INPUT' || el.type === 'number') return;
+  var im = el.getAttribute('inputmode');
+  if (im !== 'numeric' && im !== 'decimal') return;
+  var v = el.value, nv;
+  if (el.dataset.c === 'restDefIn') nv = v.replace(/[^\d:]/g, '').slice(0, 5);
+  else if (im === 'numeric') nv = v.replace(/\D/g, '').slice(0, 6);
+  else {
+    var m = v.replace(/[^\d.,]/g, '').match(/^(\d*)([.,]?)(\d*)/);
+    nv = m[1].slice(0, 4) + m[2] + m[3].slice(0, 2);
+  }
+  if (nv === v) return;
+  var pos = Math.max(0, (el.selectionStart || nv.length) - (v.length - nv.length));
+  el.value = nv;
+  try { el.setSelectionRange(pos, pos); } catch (e) {}
+}
+app.addEventListener('input', function (e) { cleanNumInput(e.target); }, true);
+
 
 /* ═══════════ запуск: после всех объявлений ═══════════ */
 start();
