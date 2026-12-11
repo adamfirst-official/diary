@@ -807,6 +807,14 @@ a.btn:not(.primary) { color: var(--chalk); text-decoration: none; }
 .latelink { justify-self: center; color: var(--muted); padding: 4px 8px; }
 .latenote { margin-top: 12px; }
 .painrep { border-left: 3px solid var(--critical); }
+.consentbox { display: grid; gap: 8px; }
+.consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.4; cursor: pointer; }
+.consent input { width: 20px; height: 20px; margin-top: 1px; flex: none; accent-color: var(--accent); }
+.consent .link { padding: 0; font-size: inherit; }
+.privtext { display: grid; gap: 6px; padding: 10px 12px; border-radius: 12px; background: var(--card2, rgba(127,127,127,.08)); }
+.privtext p { margin: 0; }
+.linkwarn { margin: 0; }
+.consentcard { display: grid; gap: 12px; padding: 14px 16px; }
 </style>
 </head>
 <body>
@@ -4968,7 +4976,7 @@ ACT.copyRef2 = function (el) { var l = el.dataset.v; try { navigator.clipboard.w
 /* Откуда узнал: при регистрации, для статистики */
 var SOURCES = ['Instagram', 'Telegram', 'TikTok', 'YouTube', 'Посоветовал друг', 'Адам лично'];
 
-function welcomeView () {
+function welcomeViewV13 () {
   var h = welcomeViewV10(), o = S.onb;
   if (o.step !== 0) return h;
   if (o.src === undefined) o.src = S.data.client.referred ? 'Посоветовал друг' : '';
@@ -5076,7 +5084,7 @@ function latePanel(d, A, now) {
   return h + '<button class="btn primary block" data-a="lateGo">Заполнить по прошлому разу</button></section>';
 }
 
-function homeView () {
+function homeViewV13 () {
   var h = homeViewV11(), d = S.data, A = S.A, now = today();
   if (!d || !A || S.mode !== 'client') return h;
   var i = h.indexOf('<section class="todayw">'); if (i < 0) return h;
@@ -5165,6 +5173,55 @@ function cleanNumInput(el) {
 }
 app.addEventListener('input', function (e) { cleanNumInput(e.target); }, true);
 
+/* ═══════════ v14: согласие на обработку данных и привязка к Telegram ═══════════ */
+var PRIVACY_TEXT = '<div class="privtext small">' +
+  '<p><b>Что хранится.</b> Имя, Telegram-аккаунт, телефон (если указал), тренировки, замеры, фото прогресса, самочувствие, боли и травмы.</p>' +
+  '<p><b>Зачем.</b> Чтобы вести дневник, считать прогресс и присылать напоминания. Если ты на ведении, еще чтобы тренер составлял и правил программу.</p>' +
+  '<p><b>Кто видит.</b> Только ты и тренер Адам Первый. Данные никому не передаются и не продаются.</p>' +
+  '<p><b>Где хранится.</b> На защищенных серверах, каждый день делается резервная копия.</p>' +
+  '<p><b>Удаление.</b> Напиши Адаму, и все твои данные удалятся в течение 30 дней. Так же можно отозвать согласие.</p></div>';
+var LINK_WARN = 'Дневник привязан к твоему Telegram. Не пересылай никому ссылку на него.';
+function consentBlock(checked, chg) {
+  return '<div class="consentbox">' +
+    '<label class="consent"><input type="checkbox" data-c="' + chg + '"' + (checked ? ' checked' : '') + '><span>Согласен на обработку моих данных, включая данные о здоровье (самочувствие, боли, травмы), чтобы вести дневник. <button type="button" class="link" data-a="privacyToggle">' + (S.privOpen ? 'Скрыть' : 'Подробнее') + '</button></span></label>' +
+    (S.privOpen ? PRIVACY_TEXT : '') +
+    '<p class="muted small linkwarn">🔒 ' + LINK_WARN + '</p></div>';
+}
+ACT.privacyToggle = function () { S.privOpen = !S.privOpen; S.still = true; render(); };
+
+function welcomeView () {
+  var h = welcomeViewV13(), o = S.onb;
+  if (o.step !== 0) return h;
+  var i = h.lastIndexOf('<div class="foot">');
+  return i < 0 ? h : h.slice(0, i) + consentBlock(o.consent, 'onbConsent') + h.slice(i);
+}
+CHG.onbConsent = function (el) { S.onb.consent = el.checked; };
+var onbNextV13 = ACT.onbNext;
+ACT.onbNext = function () {
+  if (S.onb.step === 0 && !S.onb.consent) { toast('Отметь согласие на обработку данных', true); return; }
+  onbNextV13();
+};
+var onbDoneV13 = ACT.onbDone;
+ACT.onbDone = function () { if (S.onb && S.onb.consent) { S.onb.p = Object.assign({}, S.onb.p, { consent: true }); S.data.client.consent = true; } onbDoneV13(); };
+
+/* тем, кто зарегистрировался раньше: один раз попросить согласие */
+
+function homeView () {
+  var h = homeViewV13(), d = S.data;
+  if (S.mode !== 'client' || !d || !d.client || d.client.consent !== false || !settings().onboarded) return h;
+  var card = '<section class="card consentcard"><b>Пара важных моментов</b>' + consentBlock(S.consentTick, 'homeConsent') +
+    '<button class="btn primary block" data-a="consentSave"' + (S.busy ? ' disabled' : '') + '>Готово</button></section>';
+  var i = h.search(/<(section|div) class="card/);
+  return i < 0 ? card + h : h.slice(0, i) + card + h.slice(i);
+}
+CHG.homeConsent = function (el) { S.consentTick = el.checked; };
+ACT.consentSave = function () {
+  if (!S.consentTick) { toast('Отметь согласие, чтобы продолжить', true); return; }
+  S.data.client.consent = true; S.still = true; render();
+  api('clientSaveProfile', S.token, { consent: true }).catch(function (e) { S.data.client.consent = false; render(); toast(errText(e), true); });
+};
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
 
 /* ═══════════ запуск: после всех объявлений ═══════════ */
 start();
