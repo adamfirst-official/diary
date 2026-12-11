@@ -815,6 +815,10 @@ a.btn:not(.primary) { color: var(--chalk); text-decoration: none; }
 .privtext p { margin: 0; }
 .linkwarn { margin: 0; }
 .consentcard { display: grid; gap: 12px; padding: 14px 16px; }
+.nycard { padding: 14px 16px; display: grid; gap: 4px; }
+.nycard .nyrow { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.nycard .nyicon { font-size: 20px; }
+.nycard p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
 </style>
 </head>
 <body>
@@ -5206,7 +5210,7 @@ ACT.onbDone = function () { if (S.onb && S.onb.consent) { S.onb.p = Object.assig
 
 /* тем, кто зарегистрировался раньше: один раз попросить согласие */
 
-function homeView () {
+function homeViewV14 () {
   var h = homeViewV13(), d = S.data;
   if (S.mode !== 'client' || !d || !d.client || d.client.consent !== false || !settings().onboarded) return h;
   var card = '<section class="card consentcard"><b>Пара важных моментов</b>' + consentBlock(S.consentTick, 'homeConsent') +
@@ -5220,6 +5224,50 @@ ACT.consentSave = function () {
   S.data.client.consent = true; S.still = true; render();
   api('clientSaveProfile', S.token, { consent: true }).catch(function (e) { S.data.client.consent = false; render(); toast(errText(e), true); });
 };
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v15: новогодний отсчет и жесткие подбадривания (до 10 января) ═══════════ */
+var NY_DEC = [
+  'Пока все режут салаты, ты режешь лишнее.',
+  'Новый год начинается не 1 января. Он начинается с этой тренировки.',
+  'Встреть Новый год Гоггинс-версией себя: без договоров с ленью.',
+  'Мандарины подождут. Подход нет.',
+  'Через пару недель все начнут с понедельника. Ты уже начал.',
+  'Хочешь другой год? Стань другим человеком уже сейчас.',
+  'Слабость любит праздники. Не давай ей повода.',
+  'Никто не придет и не сделает это за тебя. Зал ждет.',
+  'Закрой этот год так, чтобы было не стыдно смотреть в зеркало.',
+  'Декабрь решает, с какой формой ты войдешь в январь.'
+];
+var NY_JAN = [
+  'Новый год, новый вес на штанге. Возьмись за себя.',
+  'Все обещали себе. Ты делаешь. Разница будет видна к марту.',
+  'Праздники кончились у тех, кто сдался. У тебя все только начинается.',
+  'Пока остальные доедают салаты, ты уже в зале.',
+  'Этот год можно прожить, а можно проработать. Выбирай второе.',
+  'Начни год активнее, чем закончил прошлый. Темп задаешь ты.',
+  'Обещания на Новый год живут неделю. Привычки живут всегда.'
+];
+function nyCard() {
+  var t = today(), m = +t.slice(5, 7), d = +t.slice(8, 10), y = +t.slice(0, 4);
+  if (m === 12 && d >= 11) {
+    var left = diffDays(t, (y + 1) + '-01-01');
+    var head = left === 1 ? 'Завтра Новый год' : 'До Нового года ' + left + ' ' + plural(left, 'день', 'дня', 'дней');
+    return '<section class="card nycard"><div class="nyrow"><span class="nyicon" aria-hidden="true">🎄</span><b>' + head + '</b></div><p>' + esc(pickLine(NY_DEC, 'ny')) + '</p></section>';
+  }
+  if (m === 1 && d <= 10) {
+    return '<section class="card nycard"><div class="nyrow"><span class="nyicon" aria-hidden="true">🎆</span><b>С Новым ' + y + ' годом</b></div><p>' + esc(pickLine(NY_JAN, 'ny')) + '</p></section>';
+  }
+  return '';
+}
+
+function homeView () {
+  var h = homeViewV14();
+  if (S.mode !== 'client' || !S.data) return h;
+  var c = nyCard(); if (!c) return h;
+  var i = h.search(/<(section|div) class="card/);
+  return i < 0 ? c + h : h.slice(0, i) + c + h.slice(i);
+}
 
 /* ═══════════ запуск: после всех объявлений ═══════════ */
 
