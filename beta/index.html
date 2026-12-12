@@ -847,6 +847,11 @@ a.btn:not(.primary) { color: var(--chalk); text-decoration: none; }
 .bodylg b.l3 { background: var(--yellow); } .bodylg b.l2 { background: var(--acc-2); opacity: .7; } .bodylg b.l1 { background: var(--acc-30); }
 .recrow { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .recrow b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.onbmore > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-md); font-weight: 600; }
+.onbmore > summary::-webkit-details-marker { display: none; }
+.onbmore > summary::after { content: ''; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s; }
+.onbmore[open] > summary::after { transform: rotate(-135deg); }
+.onbmore > summary .muted { font-weight: 400; }
 .recmore > summary { list-style: none; margin-top: 8px; cursor: pointer; }
 .recmore > summary::-webkit-details-marker { display: none; }
 </style>
@@ -2124,7 +2129,7 @@ var IK = [['goal', 'Чего хочешь добиться', 'Например: 
   ['work', 'Работа, сон, активность', 'Сидячая или на ногах, сколько шагов, сколько спишь'],
   ['extra', 'Что еще важно знать', 'Любые пожелания, страхи, что не нравится']];
 function openIntake() { var d = S.data, a = d.intake || {}; S.ik = {}; IK.forEach(function (q) { S.ik[q[0]] = a[q[0]] || ''; }); S.ik.injuries = []; S.ik.phone = d.client.phone || ''; S.injForm = null; S.prevView = S.view !== 'intake' ? S.view : S.prevView; S.view = 'intake'; }
-function intakeView() {
+function intakeViewV20() {
   var d = S.data, k = S.ik, areas = d.painAreasList || [];
   var h = '<div class="row" style="margin-top:2px"><button class="icon-btn" data-a="back" aria-label="Назад">‹</button><h2 class="grow">Анкета</h2></div>' +
     '<p class="muted small" style="margin-top:8px">Ответы видит только ' + esc(d.coachName) + '. Пиши как удобно, можно коротко. Пустые поля можно пропустить.</p><div class="stack sec" style="margin-top:18px">';
@@ -3976,7 +3981,7 @@ ACT.startMeasure = function () {
   MEAS.forEach(function (k) { S.meas[k[0]] = ''; S.meas['ph_' + k[0]] = last[k[0]] > 0 ? kg(last[k[0]]) : ''; });
   S.view = 'measure'; render(); window.scrollTo(0, 0);
 };
-function measureView() {
+function measureViewV20() {
   var M = S.meas;
   var h = '<div class="row"><button class="icon-btn" data-a="go" data-v="stats" aria-label="Назад">' + ICO.back + '</button><h2 class="grow">Замеры</h2></div>' +
     '<p class="muted small" style="margin-top:12px">Раз в месяц, утром натощак. Лента прилегает плотно, но не врезается. Можно заполнить не все.</p>' +
@@ -5214,7 +5219,7 @@ var LINK_WARN = 'Дневник привязан к твоему Telegram. Не 
 
 ACT.privacyToggle = function () { S.privOpen = !S.privOpen; S.still = true; render(); };
 
-function welcomeView () {
+function welcomeViewV14 () {
   var h = welcomeViewV13(), o = S.onb;
   if (o.step !== 0) return h;
   var i = h.lastIndexOf('<div class="foot">');
@@ -5534,6 +5539,97 @@ function statsViewInner (d, A) {
 }
 
 /* ═══════════ запуск: после всех объявлений ═══════════ */
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v20: короткая регистрация, замеры и анкета без лишнего ═══════════ */
+
+function welcomeView () {
+  var o = S.onb, p = o.p || (o.p = {});
+  if (o.nick === undefined) o.nick = S.data.client.nick || '';
+  if (o.pw === undefined) o.pw = 0;
+  if (o.src === undefined) o.src = S.data.client.referred ? 'Посоветовал друг' : '';
+  if (o.w === undefined) o.w = '';
+  var pwBtns = [1, 2, 3, 4, 5, 6].map(function (n) { return '<button type="button" class="' + (o.pw === n ? 'on' : '') + '" data-a="onbPw" data-v="' + n + '">' + n + '</button>'; }).join('');
+  var other = o.src && SOURCES.indexOf(o.src) < 0;
+  var src = '<div class="f"><span>Откуда узнал о дневнике</span><div class="chips2">' + SOURCES.concat(['Другое']).map(function (x) {
+      var on = x === 'Другое' ? (other || o.srcOther) : o.src === x;
+      return '<button type="button" class="' + (on ? 'on' : '') + '" data-a="onbSrc" data-v="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' +
+    (other || o.srcOther ? '<input class="in" style="margin-top:8px" maxlength="60" data-c="onbSrcText" value="' + esc(other ? o.src : '') + '" placeholder="Напиши, откуда">' : '') + '</div>';
+  var age = ageOf(p.birthDate), exp = /^\d{4}-\d{2}$/.test(p.experience || '') ? p.experience : '';
+  var yrs = [['Меньше года', 0], ['1 год', 1], ['2 года', 2], ['3 года', 3], ['5 лет', 5], ['10+', 10]];
+  var more = '<details class="onbmore"' + (o.moreOpen ? ' open' : '') + '><summary data-a="onbMore">Еще о себе <span class="muted">· по желанию</span></summary><div class="stack" style="margin-top:14px">' +
+    '<label class="f"><span>Дата рождения</span><input class="in" type="date" max="' + today() + '" min="1920-01-01" value="' + esc(p.birthDate || '') + '" data-c="onbProfField" data-k="birthDate"></label>' +
+    (age !== null ? '<p class="muted tiny" style="margin-top:-6px">' + age + ' ' + plural(age, 'год', 'года', 'лет') + '</p>' : '') +
+    '<div class="f"><span>Сколько тренируешься</span><div class="chips2">' + yrs.map(function (y) {
+      var ym = ymAdd(today().slice(0, 7), -Math.max(y[1] * 12, 6));
+      return '<button type="button" class="' + (exp === ym ? 'on' : '') + '" data-a="expYears" data-src="onbProf" data-v="' + y[1] + '">' + y[0] + '</button>'; }).join('') + '</div></div>' +
+    '<label class="f"><span>Главная цель <span class="muted">· своими словами</span></span><textarea class="in" rows="2" maxlength="160" data-c="onbProfField" data-k="goal" placeholder="Например: минус 5 кг и плюс сила в жиме">' + esc(pLabel(P_GOAL, p.goal) || p.goal || '') + '</textarea></label>' +
+    src + '</div></details>';
+  return '<div class="onb">' +
+    '<div><h1 class="h-hero">Привет!</h1><p class="hero-sub">Пара вопросов, и можно тренироваться.</p></div>' +
+    '<label class="f"><span>Как тебя зовут</span><input class="in" maxlength="40" data-c="onbNick" value="' + esc(o.nick) + '" placeholder="Имя" autocomplete="name"></label>' +
+    '<div class="f"><span>Сколько раз в неделю тренируешься</span><div class="chips2 pwpick">' + pwBtns + '</div></div>' +
+    '<div class="grid2"><label class="f"><span>Рост, см</span><input class="in" inputmode="numeric" maxlength="3" value="' + esc(p.height || '') + '" placeholder="178" data-c="onbProfField" data-k="height"></label>' +
+    '<label class="f"><span>Вес, кг</span><input class="in" inputmode="decimal" maxlength="6" value="' + esc(o.w) + '" placeholder="75" data-c="onbW"></label></div>' +
+    '<div class="f"><span>Пол</span>' + chipsPick(P_SEX, p.sex, 'onbProf', 'sex') + '</div>' +
+    more + consentBlock(o.consent, 'onbConsent') +
+    '<div class="foot"><button class="btn primary grow" data-a="onbDone"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'Сохраняю…' : 'Начать') + '</button></div>' +
+    '<p class="muted small" style="text-align:center">Тему, напоминания и звуки можно настроить потом: кружок справа вверху.</p></div>';
+}
+CHG.onbW = function (el) { S.onb.w = el.value; };
+ACT.onbMore = function (el, e) { if (e) e.preventDefault(); S.onb.moreOpen = !S.onb.moreOpen; S.still = true; render(); };
+var onbDoneV20 = ACT.onbDone;
+ACT.onbDone = function () {
+  var o = S.onb;
+  var inp = document.querySelector('[data-c="onbNick"]'); if (inp) o.nick = inp.value.replace(/\s+/g, ' ').trim().slice(0, 40);
+  var t = document.querySelector('[data-c="onbSrcText"]'); if (t) o.src = t.value.replace(/\s+/g, ' ').trim().slice(0, 60);
+  if (!o.nick) { toast('Напиши, как тебя зовут', true); return; }
+  if (!o.pw) { toast('Выбери, сколько раз в неделю тренируешься', true); return; }
+  if (!o.consent) { toast('Отметь согласие на обработку данных', true); return; }
+  if (o.p.height && (+o.p.height < 100 || +o.p.height > 230)) { toast('Проверь рост', true); return; }
+  var w = num(o.w);
+  if (o.w && (w < 30 || w > 300)) { toast('Проверь вес', true); return; }
+  if (!(w > 0)) return onbDoneV20();
+  S.busy = true; render();
+  api('clientSaveMeasure', S.token, { date: today(), weight: w }).catch(function () {}).then(function () { S.busy = false; onbDoneV20(); });
+};
+
+/* замеры: на виду только вес, остальное под кнопкой */
+
+function measureView () {
+  var h = measureViewV20(), M = S.meas;
+  var i = h.indexOf('<div class="grid2">'), j = h.indexOf('<p class="muted tiny">Талия:');
+  if (i < 0 || j < 0) return h;
+  var w = MEAS[0];
+  var rest = MEAS.slice(1).some(function (m) { return String(M[m[0]] || '').trim(); }) || (M.custom || []).length;
+  var cell = function (m) { return '<label class="f"><span>' + m[1] + '</span><div class="unit" data-u="' + m[2] + '"><input class="in" inputmode="decimal" data-b="meas:' + m[0] + '" value="' + esc(M[m[0]]) + '" placeholder="' + esc(M['ph_' + m[0]] || '') + '"></div></label>'; };
+  var tail = h.slice(i, j).replace(/^<div class="grid2">[\s\S]*?<\/div><\/label><\/div>(?=<div><p class="muted small" style="margin-bottom:8px">Свои замеры)/, '');
+  var mid = cell(w) + '<details class="onbmore"' + (rest || S.measMore ? ' open' : '') + '><summary data-a="measMore">Обхваты <span class="muted">· талия, грудь, руки</span></summary><div class="stack" style="margin-top:14px"><div class="grid2">' +
+    MEAS.slice(1).map(cell).join('') + '</div>' + tail + h.slice(j, h.indexOf('</p>', j) + 4) + '</div></details>';
+  return h.slice(0, i) + mid + h.slice(h.indexOf('</p>', j) + 4);
+}
+ACT.measMore = function (el, e) { if (e) e.preventDefault(); S.measMore = !S.measMore; S.still = true; render(); };
+
+/* анкета тренеру: главное сверху, остальное по желанию */
+
+function intakeView () {
+  var h = intakeViewV20();
+  var key = ['goal', 'where', 'days', 'health'];
+  var blocks = {}, re = /<label class="f"><span>[^<]*<\/span><textarea class="in" rows="2" maxlength="1500" data-b="ik:(\w+)"[\s\S]*?<\/textarea><\/label>/g, m;
+  while ((m = re.exec(h))) blocks[m[1]] = m[0];
+  var inj = h.match(/<div class="f"><span class="flabel">Травмы и операции[\s\S]*?(?=<label class="f"><span>Здоровье)/);
+  var phone = h.match(/<div class="f"><span class="flabel">Телефон[\s\S]*?<\/div>(?=<\/div><div class="sec">)/);
+  if (!inj || !phone || IK.some(function (q) { return !blocks[q[0]]; })) return h;
+  var top = key.map(function (k) { return blocks[k]; }).join('') + inj[0];
+  var restK = IK.map(function (q) { return q[0]; }).filter(function (k) { return key.indexOf(k) < 0; });
+  var filled = restK.some(function (k) { return String(S.ik[k] || '').trim(); });
+  var more = '<details class="onbmore"' + (filled || S.ikMore ? ' open' : '') + '><summary data-a="ikMore">Еще вопросы <span class="muted">· по желанию</span></summary><div class="stack" style="margin-top:14px">' +
+    restK.map(function (k) { return blocks[k]; }).join('') + phone[0] + '</div></details>';
+  var a = h.indexOf('<div class="stack sec" style="margin-top:18px">') + '<div class="stack sec" style="margin-top:18px">'.length;
+  var b = h.indexOf('</div><div class="sec"><button class="btn primary block" data-a="intakeSave"');
+  return h.slice(0, a) + top + more + h.slice(b);
+}
+ACT.ikMore = function (el, e) { if (e) e.preventDefault(); S.ikMore = !S.ikMore; S.still = true; render(); };
 
 /* ═══════════ запуск: после всех объявлений ═══════════ */
 start();
