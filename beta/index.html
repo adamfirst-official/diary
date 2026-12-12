@@ -826,6 +826,25 @@ a.btn:not(.primary) { color: var(--chalk); text-decoration: none; }
 .swapperm { margin: 4px 0; }
 .savedline { font-size: 12px; color: var(--muted); margin: 0 0 6px; }
 #savedmark { color: var(--green, #1d8a5c); font-weight: 600; }
+.musd > summary { list-style: none; cursor: pointer; }
+.musd > summary::-webkit-details-marker { display: none; }
+.xbody > .musd { margin: 12px 0 2px; }
+.xbody > .musd > .musl { margin: 0; }
+.bodybtn { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--yellow); padding: 1px 9px; border: 1px solid var(--acc-30); border-radius: 999px; }
+.bodybtn::after { content: '▾'; font-size: 10px; transition: transform .2s; }
+.musd[open] .bodybtn::after { transform: rotate(180deg); }
+.bodysvg { display: block; width: 100%; max-width: 300px; margin: 10px auto 2px; }
+.bodysvg .bb { fill: var(--steel-2); stroke: var(--line); stroke-width: .6; }
+.bodysvg .bp > * { fill: var(--line); fill-opacity: .45; stroke: var(--steel); stroke-width: .8; transition: fill .2s; }
+.bodysvg .bp.l1 > *, .bodysvg .bp.l3 > * { fill-opacity: 1; }
+.bodysvg .bp.l1 > * { fill: var(--acc-45); }
+.bodysvg .bp.l2 > * { fill: var(--acc-2); fill-opacity: .7; }
+.bodysvg .bp.l3 > * { fill: var(--yellow); }
+.bodysvg .bt { fill: var(--muted); font-size: 9px; }
+.bodylg { display: flex; justify-content: center; gap: 14px; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+.bodylg span { display: inline-flex; align-items: center; gap: 5px; }
+.bodylg b { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.bodylg b.l3 { background: var(--yellow); } .bodylg b.l2 { background: var(--acc-2); opacity: .7; } .bodylg b.l1 { background: var(--acc-30); }
 </style>
 </head>
 <body>
@@ -4956,10 +4975,6 @@ function musFor(name, tech) {
   for (var i = 0; i < MUS_RULES.length; i++) if (MUS_RULES[i][0].test(n)) return MUS_RULES[i][1];
   return null;
 }
-function musLine(name, tech) {
-  var m = musFor(name, tech); if (!m) return '';
-  return '<div class="musl">' + m.map(function (x) { return '<span class="mu l' + x[1] + '">' + esc(x[0]) + '<i>' + '●●●'.slice(0, x[1]) + '<s>' + '●●●'.slice(x[1]) + '</s></i></span>'; }).join('') + '</div>';
-}
 
 function exCardV11 (A, L, b, bi, open, full) {
   var h = exCardV10(A, L, b, bi, open, full);
@@ -5428,6 +5443,66 @@ function resumeDraft() {
 }
 
 function setData (d) { setDataV17(d); setTimeout(resumeDraft, 0); }
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v18: схема тела у упражнения (раскрывается по кнопке, точки остаются) ═══════════ */
+/* левая половина фигуры, правая отражается; [id, вид(f/b), svg-фигура] */
+var BODY_PARTS = [
+  ['fdelt', 'f', '<ellipse cx="28" cy="42" rx="7" ry="8"/>'],
+  ['sdelt', 'fb', '<ellipse cx="21" cy="45" rx="4" ry="7"/>'],
+  ['chest', 'f', '<path d="M50 47 L50 62 Q40 67 31 60 Q29 53 32 48 Z"/>'],
+  ['uchest', 'f', '<path d="M50 37 L50 47 L32 48 Q32 41 36 38 Z"/>'],
+  ['biceps', 'f', '<ellipse cx="21" cy="63" rx="5" ry="11"/>'],
+  ['forearm', 'fb', '<ellipse cx="17" cy="87" rx="4.5" ry="12"/>'],
+  ['abs', 'f', '<rect x="43.5" y="64" width="6" height="36" rx="3"/>'],
+  ['obl', 'f', '<path d="M42 66 L34 63 Q32 82 36 100 L42 100 Z"/>'],
+  ['hipf', 'f', '<ellipse cx="40" cy="107" rx="5" ry="4"/>'],
+  ['quad', 'f', '<path d="M47 113 L33 111 Q27 135 33 160 L45 160 Q47 136 47 113 Z"/>'],
+  ['add', 'f', '<ellipse cx="47" cy="128" rx="2.6" ry="13"/>'],
+  ['shin', 'f', '<ellipse cx="38" cy="184" rx="5" ry="18"/>'],
+  ['traps', 'b', '<path d="M50 27 L37 36 L42 40 L50 54 Z"/>'],
+  ['rdelt', 'b', '<ellipse cx="28" cy="42" rx="7" ry="8"/>'],
+  ['triceps', 'b', '<ellipse cx="21" cy="63" rx="5" ry="11"/>'],
+  ['rhomb', 'b', '<path d="M50 40 L42 40 L40 58 L50 60 Z"/>'],
+  ['teres', 'b', '<ellipse cx="33" cy="50" rx="4" ry="3"/>'],
+  ['lats', 'b', '<path d="M46 60 L36 54 L31 56 Q30 74 40 92 L46 90 Z"/>'],
+  ['erect', 'b', '<rect x="44" y="82" width="6" height="22" rx="3"/>'],
+  ['gmed', 'b', '<ellipse cx="33" cy="106" rx="6" ry="5"/>'],
+  ['glute', 'b', '<path d="M50 108 Q38 103 31 111 Q29 125 39 129 Q47 130 50 124 Z"/>'],
+  ['ham', 'b', '<path d="M47 129 L33 128 Q29 145 34 162 L45 162 Q48 145 47 129 Z"/>'],
+  ['calf', 'b', '<ellipse cx="38" cy="182" rx="6" ry="14"/>']
+];
+var MUS_PARTS = {
+  'грудь': ['chest', 'uchest'], 'верх груди': ['uchest'], 'передняя дельта': ['fdelt'], 'средняя дельта': ['sdelt'], 'задняя дельта': ['rdelt'],
+  'бицепс': ['biceps'], 'плечевая мышца': ['biceps'], 'плечелучевая': ['forearm'], 'предплечья': ['forearm'], 'трицепс': ['triceps'],
+  'пресс': ['abs'], 'косые': ['obl'], 'сгибатели бедра': ['hipf'], 'квадрицепс': ['quad'], 'приводящие': ['add'],
+  'икры': ['calf', 'shin'], 'трапеция': ['traps'], 'широчайшие': ['lats'], 'большая круглая': ['teres'], 'середина спины': ['rhomb'],
+  'разгибатели спины': ['erect'], 'ягодицы': ['glute'], 'средняя ягодичная': ['gmed'], 'бицепс бедра': ['ham']
+};
+function bodySvg(m) {
+  var lv = {};
+  m.forEach(function (x) { (MUS_PARTS[String(x[0]).toLowerCase()] || []).forEach(function (p) { lv[p] = Math.max(lv[p] || 0, x[1]); }); });
+  function fig(view, ox) {
+    var parts = BODY_PARTS.filter(function (p) { return p[1].indexOf(view) >= 0; }).map(function (p) {
+      return '<g class="bp l' + (lv[p[0]] || 0) + '">' + p[2] + '</g>';
+    }).join('');
+    var base = '<circle cx="50" cy="15" r="10" class="bb"/><rect x="45" y="24" width="10" height="9" rx="3" class="bb"/>' +
+      '<path class="bb" d="M50 33 L37 35 L31 56 L35 104 L32 112 L68 112 L65 104 L69 56 L63 35 Z"/>' +
+      '<path class="bb" d="M33 37 Q22 38 18 58 L13 99 L19 100 L25 63 Q28 52 34 47 Z"/><path class="bb" d="M67 37 Q78 38 82 58 L87 99 L81 100 L75 63 Q72 52 66 47 Z"/>' +
+      '<ellipse cx="15" cy="104" rx="4" ry="5" class="bb"/><ellipse cx="85" cy="104" rx="4" ry="5" class="bb"/>' +
+      '<ellipse cx="38" cy="207" rx="6" ry="4" class="bb"/><ellipse cx="62" cy="207" rx="6" ry="4" class="bb"/>' +
+      '<path class="bb" d="M33 160 L45 160 L44 200 L33 200 Z"/><path class="bb" d="M67 160 L55 160 L56 200 L67 200 Z"/>';
+    return '<g transform="translate(' + ox + ' 0)">' + base + parts + '<g transform="translate(100 0) scale(-1 1)">' + parts + '</g>' +
+      '<text x="50" y="224" text-anchor="middle" class="bt">' + (view === 'f' ? 'спереди' : 'сзади') + '</text></g>';
+  }
+  return '<svg viewBox="0 0 230 230" class="bodysvg" role="img" aria-label="Схема работающих мышц">' + fig('f', 5) + fig('b', 125) + '</svg>';
+}
+function musLine(name, tech) {
+  var m = musFor(name, tech); if (!m) return '';
+  var dots = m.map(function (x) { return '<span class="mu l' + x[1] + '">' + esc(x[0]) + '<i>' + '●●●'.slice(0, x[1]) + '<s>' + '●●●'.slice(x[1]) + '</s></i></span>'; }).join('');
+  return '<details class="musd"><summary class="musl">' + dots + '<span class="bodybtn">схема</span></summary>' + bodySvg(m) +
+    '<div class="bodylg"><span><b class="l3"></b>основная</span><span><b class="l2"></b>помогает</span><span><b class="l1"></b>немного</span></div></details>';
+}
 
 /* ═══════════ запуск: после всех объявлений ═══════════ */
 
