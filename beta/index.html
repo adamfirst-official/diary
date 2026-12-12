@@ -2668,7 +2668,7 @@ var ACT = {
   toggle: function (el) { var id = el.dataset.id; S.open[id] = !S.open[id]; S.confirmDel = null; render(); },
   startLog: function () {
     var dr = store.get(draftKey());
-    if (dr && !dr.id && dr.blocks) { S.log = dr; S.log.restored = true; } else S.log = newLog();
+    if (dr && !dr.id && dr.blocks) { if (!dr.late && dr.date && dr.date < today()) dr.date = today(); S.log = dr; S.log.restored = true; } else S.log = newLog();
     S.view = 'log'; render(); window.scrollTo(0, 0);
   },
   resetLog: function () { store.del(draftKey()); S.log = newLog(); render(); },
@@ -5447,6 +5447,7 @@ function resumeDraft() {
   var dr = store.get(draftKey());
   if (!dr || dr.id || !dr.blocks || !logHasData(dr)) return;
   if (dr.savedAt && Date.now() - dr.savedAt > 12 * 3600 * 1000) return;
+  if (!dr.late && dr.date && dr.date < today()) dr.date = today();
   S.log = dr; S.log.restored = true; S.view = 'log'; render(); window.scrollTo(0, 0);
   toast('Вернул тебя в тренировку');
 }
