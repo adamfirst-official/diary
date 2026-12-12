@@ -957,7 +957,7 @@ function planRir(plan) {
   var m = plan && String(plan.note || '').match(/RIR\s*(\d+(?:\s*[-–]\s*\d+)?)/i);
   return m ? m[1].replace(/\s+/g, '') : '';
 }
-function toast(msg, isErr) {
+function toastV21(msg, isErr) {
   var t = document.getElementById('toast');
   t.textContent = msg;
   t.className = 'toast show' + (isErr ? ' err' : '');
@@ -2419,7 +2419,7 @@ var BMI_L = [['low', 'худощавое (ИМТ до 20)'], ['normal', 'сре�
 function bmiBand(d) {
   var p = d.client.profile || {}, bw = bwPoints(d), w = bw.length ? bw[bw.length - 1].avg : 0;
   if (!p.height || !w) return '';
-  var b = w / Math.pow(p.height / 100, 2);
+  var b = isImp() ? (w / LB_K) / Math.pow(p.height * IN_K / 100, 2) : w / Math.pow(p.height / 100, 2);
   return b < 20 ? 'low' : b <= 27 ? 'normal' : 'high';
 }
 function tplTags(t) {
@@ -3788,13 +3788,13 @@ function profileLine(d) {
   var p = (d.client && d.client.profile) || {}, out = [], age = ageOf(p.birthDate), bw = bwPoints(d), w = bw.length ? bw[bw.length - 1].avg : 0;
   if (age !== null) out.push(age + ' ' + plural(age, 'год', 'года', 'лет'));
   if (p.sex) out.push(p.sex === 'm' ? 'м' : 'ж');
-  if (p.height) out.push(kg(p.height) + ' см');
+  if (p.height) out.push(htText(p.height));
   if (w) out.push(kg(w) + ' кг');
   if (p.experience) out.push('стаж ' + expText(p.experience));
   if (p.goal) out.push(pLabel(P_GOAL, p.goal) ? pLabel(P_GOAL, p.goal).toLowerCase() : p.goal);
   return out.join(' · ');
 }
-function profileFields(p, act, chg) {
+function profileFieldsV21(p, act, chg) {
   var age = ageOf(p.birthDate), exp = /^\d{4}-\d{2}$/.test(p.experience || '') ? p.experience : '';
   var goal = pLabel(P_GOAL, p.goal) || p.goal || '';
   var yrs = [['Меньше года', 0], ['1 год', 1], ['2 года', 2], ['3 года', 3], ['5 лет', 5], ['10+', 10]];
@@ -3880,7 +3880,7 @@ function trainRows(st, action) {
     swRow('askFeel', 'Самочувствие', 'Настрой до тренировки и как себя чувствуешь после', st.askFeel, action) + '</div>' +
     '<p class="muted small" style="margin-top:8px">Таймер отдыха включается и выключается прямо на тренировке. Сигнал работает, пока дневник открыт.</p>';
 }
-function settingsView() {
+function settingsViewV21() {
   var st = settings(), coach = S.mode === 'coach', d = S.data;
   var h = '<div class="row"><button class="icon-btn" data-a="back" aria-label="Назад">' + ICO.back + '</button><h2 class="grow">Профиль</h2></div>';
   if (!coach) {
@@ -4087,7 +4087,7 @@ function susOf(b, s, si, last) {
     var f2 = w >= refW * 5 ? Math.round(w / 10 * 2) / 2 : null;
     return { k: 'w', text: kg(w) + ' кг? В прошлый раз ' + kg(refW) + ' кг', fix: f2 };
   }
-  if (w > 400) return { k: 'w', text: kg(w) + ' кг? Проверь вес', fix: null };
+  if (w > (isImp() ? 880 : 400)) return { k: 'w', text: kg(w) + ' кг? Проверь вес', fix: null };
   return null;
 }
 function anySus(L) {
@@ -5170,7 +5170,7 @@ function logViewV17 () {
   return k < 0 ? h : h.slice(0, k) + note + h.slice(k);
 }
 
-function api (fn) {
+function apiV21 (fn) {
   var a = Array.prototype.slice.call(arguments);
   if (fn === 'clientSaveSession' && a[2] && !a[2].id && S.log && S.log.late) a[2].late = true;
   return apiV12.apply(null, a);
@@ -5431,7 +5431,7 @@ function logView () {
 }
 /* вопрос «точно закрыть?» в Telegram, пока идет тренировка */
 
-function render () {
+function renderV21 () {
   renderV17();
   try {
     if (!TG) return;
@@ -5451,7 +5451,7 @@ function resumeDraft() {
   toast('Вернул тебя в тренировку');
 }
 
-function setData (d) { setDataV17(d); setTimeout(resumeDraft, 0); }
+function setDataV21 (d) { setDataV17(d); setTimeout(resumeDraft, 0); }
 
 /* ═══════════ запуск: после всех объявлений ═══════════ */
 /* ═══════════ v18: схема тела у упражнения (раскрывается по кнопке, точки остаются) ═══════════ */
@@ -5543,7 +5543,7 @@ function statsViewInner (d, A) {
 /* ═══════════ запуск: после всех объявлений ═══════════ */
 /* ═══════════ v20: короткая регистрация, замеры и анкета без лишнего ═══════════ */
 
-function welcomeView () {
+function welcomeViewV21 () {
   var o = S.onb, p = o.p || (o.p = {});
   if (o.nick === undefined) o.nick = S.data.client.nick || '';
   if (o.pw === undefined) o.pw = 0;
@@ -5586,9 +5586,9 @@ ACT.onbDone = function () {
   if (!o.nick) { toast('Напиши, как тебя зовут', true); return; }
   if (!o.pw) { toast('Выбери, сколько раз в неделю тренируешься', true); return; }
   if (!o.consent) { toast('Отметь согласие на обработку данных', true); return; }
-  if (o.p.height && (+o.p.height < 100 || +o.p.height > 230)) { toast('Проверь рост', true); return; }
+  if (o.p.height && (+o.p.height * (isImp() ? IN_K : 1) < 100 || +o.p.height * (isImp() ? IN_K : 1) > 230)) { toast('Проверь рост', true); return; }
   var w = num(o.w);
-  if (o.w && (w < 30 || w > 300)) { toast('Проверь вес', true); return; }
+  if (o.w && (w / (isImp() ? LB_K : 1) < 30 || w / (isImp() ? LB_K : 1) > 300)) { toast('Проверь вес', true); return; }
   if (!(w > 0)) return onbDoneV20();
   S.busy = true; render();
   api('clientSaveMeasure', S.token, { date: today(), weight: w }).catch(function () {}).then(function () { S.busy = false; onbDoneV20(); });
@@ -5630,6 +5630,126 @@ function intakeView () {
   return h.slice(0, a) + top + more + h.slice(b);
 }
 ACT.ikMore = function (el, e) { if (e) e.preventDefault(); S.ikMore = !S.ikMore; S.still = true; render(); };
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v21: фунты, футы и дюймы (на сервере всегда кг и см) ═══════════ */
+var LB_K = 2.20462, IN_K = 2.54;
+function isImp() { return S.mode === 'client' && store.get('mt_units') === 'imp'; }
+function unitsNow() { return isImp() ? 'imp' : 'met'; }
+function uR1(x) { return Math.round(x * 10) / 10; }
+function uNum(v, f) { var n = num(v); return n > 0 ? uR1(n * f) : v; }
+function uStr(s, f) {
+  if (!s) return s;
+  return String(s).replace(/\d+(?:[.,]\d+)?/g, function (m) { var n = parseFloat(m.replace(',', '.')); return String(f > 1 ? Math.round(n * f) : uR1(n * f)).replace('.', ','); })
+    .replace(f > 1 ? /кг/g : /lb/g, f > 1 ? 'lb' : 'кг');
+}
+function uTarget(t, f) { if (t && (t.kind === 'weight' || t.kind === 'lift' || t.exercise)) { t.value = uNum(t.value, f); if (t.startValue !== undefined && t.startValue !== '') t.startValue = uNum(t.startValue, f); } }
+/* перевод всех данных дневника в нужные единицы, по месту */
+function convData(d, to) {
+  if (!d || !d.client) return d;
+  var from = d.__u || 'met'; if (from === to) return d;
+  var m = to === 'imp' ? LB_K : 1 / LB_K, l = to === 'imp' ? 1 / IN_K : IN_K;
+  (d.sets || []).forEach(function (s) { if (s.weight > 0) s.weight = uNum(s.weight, m); });
+  (d.sessions || []).forEach(function (s) { if (s.bodyWeight) s.bodyWeight = uNum(s.bodyWeight, m); });
+  (d.checkins || []).forEach(function (c) { if (c.weight) c.weight = uNum(c.weight, m); });
+  (d.measures || []).forEach(function (x) {
+    Object.keys(x).forEach(function (k) { if (k === 'date' || k === 'custom' || k === 'id') return; if (num(x[k]) > 0) x[k] = uNum(x[k], k === 'weight' ? m : l); });
+    (x.custom || []).forEach(function (c) { c.v = uNum(c.v, l); });
+  });
+  var p = d.client.profile; if (p && p.height) p.height = String(uNum(p.height, l));
+  uTarget(d.client.target, m); if (p) uTarget(p.target, m);
+  (d.plan || []).forEach(function (day) { (day.exercises || []).forEach(function (x) { x.weight = uStr(x.weight, m); x.step = uStr(x.step, m); }); });
+  d.__u = to; return d;
+}
+/* то, что уходит на сервер, обратно в кг и см */
+function toMetricArgs(fn, a) {
+  var x = a[2]; if (!x || typeof x !== 'object') return a;
+  x = JSON.parse(JSON.stringify(x)); var m = 1 / LB_K, l = IN_K;
+  if (fn === 'clientSaveSession') { (x.sets || []).forEach(function (s) { if (num(s.weight) > 0) s.weight = Math.round(num(s.weight) * m * 100) / 100; }); if (num(x.bodyWeight) > 0) x.bodyWeight = String(Math.round(num(x.bodyWeight) * m * 100) / 100); }
+  else if (fn === 'clientSaveMeasure') { Object.keys(x).forEach(function (k) { if (k === 'date' || k === 'custom') return; if (num(x[k]) > 0) x[k] = Math.round(num(x[k]) * (k === 'weight' ? m : l) * 10) / 10; }); (x.custom || []).forEach(function (c) { c.v = Math.round(num(c.v) * l * 10) / 10; }); }
+  else if (fn === 'clientSaveCheckin') { if (num(x.weight) > 0) x.weight = String(Math.round(num(x.weight) * m * 100) / 100); }
+  else if (fn === 'clientSaveProfile') {
+    if (num(x.height) > 0) x.height = String(Math.round(num(x.height) * l));
+    if (x.target) { x.target = Object.assign({}, x.target); ['value', 'startValue'].forEach(function (k) { if (num(x.target[k]) > 0) x.target[k] = Math.round(num(x.target[k]) * m * 100) / 100; }); }
+  } else return a;
+  a = a.slice(); a[2] = x; return a;
+}
+
+function api (fn) {
+  var a = Array.prototype.slice.call(arguments), imp = isImp();
+  if (imp && /^client/.test(fn)) a = toMetricArgs(fn, a);
+  var p = apiV21.apply(null, a);
+  return imp ? p.then(function (d) { if (d && d.client && S.mode === 'client') convData(d, unitsNow()); return d; }) : p;
+}
+
+function setData (d) {
+  if (S.mode === 'client' && d && d.client) {
+    var su = d.client.settings && d.client.settings.units;
+    if (su && !store.get('mt_units')) store.set('mt_units', su);
+    convData(d, unitsNow());
+  }
+  setDataV21(d);
+}
+/* подписи: кг → lb, см → in */
+function impText(s) {
+  return String(s).replace(/(\d)([\s ]?)кг(?![а-яё])/g, '$1$2lb').replace(/, кг(?![а-яё])/g, ', lb').replace(/(^|[\s(])кг(?![а-яё])/g, '$1lb').replace(/(^|[^А-ЯЁа-яё])КГ(?![А-ЯЁ])/g, '$1LB')
+    .replace(/(\d)([\s ])см(?![а-яё])/g, '$1$2in').replace(/, см(?![а-яё])/g, ', in')
+    .replace(/(\d) т(?![а-яё])/g, '$1k lb');
+}
+function impDom(root) {
+  if (!isImp() || !root) return;
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+  while ((n = w.nextNode())) { if (/кг|КГ|см|\d т/.test(n.nodeValue)) { var v = impText(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } }
+  root.querySelectorAll('[data-u="кг"]').forEach(function (e) { e.setAttribute('data-u', 'lb'); });
+  root.querySelectorAll('[data-u="см"]').forEach(function (e) { e.setAttribute('data-u', 'in'); });
+  root.querySelectorAll('[placeholder*="кг"],[placeholder*="см"]').forEach(function (e) { e.placeholder = impText(e.placeholder); });
+}
+
+function render () { renderV21(); impDom(app); }
+
+function toast (msg, isErr) { return toastV21(isImp() ? impText(msg) : msg, isErr); }
+/* рост: футы и дюймы двумя полями */
+function htText(h) { if (!isImp()) return kg(h) + ' см'; var i = Math.round(+h), ft = Math.floor(i / 12); return ft + '′' + (i - ft * 12) + '″'; }
+function htImpInputs(val, chg) {
+  var i = Math.round(num(val)) || 0, ft = i ? Math.floor(i / 12) : '', inch = i ? i - ft * 12 : '';
+  return '<div class="f"><span>Рост, фут и дюйм</span><div class="row" style="gap:8px"><div class="unit grow" data-u="ft"><input class="in" inputmode="numeric" maxlength="1" value="' + ft + '" placeholder="5" data-c="htImp" data-p="ft" data-src="' + chg + '"></div>' +
+    '<div class="unit grow" data-u="in"><input class="in" inputmode="numeric" maxlength="2" value="' + inch + '" placeholder="10" data-c="htImp" data-p="in" data-src="' + chg + '"></div></div></div>';
+}
+CHG.htImp = function (el) {
+  var box = el.closest('.f'), ft = num(box.querySelector('[data-p="ft"]').value) || 0, i = num(box.querySelector('[data-p="in"]').value) || 0;
+  if (i > 11) { i = 11; box.querySelector('[data-p="in"]').value = '11'; }
+  var tot = ft * 12 + i, fn = CHG[el.dataset.src] || ACT[el.dataset.src];
+  if (fn && tot > 0) fn({ value: String(tot), dataset: { k: 'height' }, tagName: 'INPUT' });
+};
+function swapHeightInput(h, chg) {
+  if (!isImp()) return h;
+  var re = new RegExp('<label class="f"><span>Рост, см</span><input[^>]*data-c="' + chg + '" data-k="height"[^>]*></label>');
+  var m = h.match(re); if (!m) return h;
+  var v = (m[0].match(/value="([^"]*)"/) || [])[1] || '';
+  return h.replace(m[0], htImpInputs(v, chg));
+}
+
+function profileFields (p, act, chg) { return swapHeightInput(profileFieldsV21(p, act, chg), chg); }
+
+function welcomeView () { return swapHeightInput(welcomeViewV21(), 'onbProfField').replace('<span>Вес, кг</span>', isImp() ? '<span>Вес, lb</span>' : '<span>Вес, кг</span>').replace('placeholder="75" data-c="onbW"', isImp() ? 'placeholder="165" data-c="onbW"' : 'placeholder="75" data-c="onbW"'); }
+/* выбор в настройках */
+
+function settingsView () {
+  var h = settingsViewV21(), u = unitsNow();
+  var sec = '<section class="sec"><div class="sec-head"><h3>Единицы</h3></div><div class="chips2" role="group">' +
+    [['met', 'Килограммы и сантиметры'], ['imp', 'Фунты, футы и дюймы']].map(function (o) { return '<button type="button" class="' + (u === o[0] ? 'on' : '') + '" data-a="setUnits" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') +
+    '</div><p class="muted small" style="margin-top:8px">Все прошлые записи пересчитаются сами.</p></section>';
+  var i = h.indexOf('<section class="sec"><div class="sec-head"><h3>Оформление</h3>');
+  return i < 0 ? h + sec : h.slice(0, i) + sec + h.slice(i);
+}
+ACT.setUnits = function (el) {
+  var v = el.dataset.v === 'imp' ? 'imp' : 'met';
+  if (v === unitsNow()) return;
+  if (S.log) { toast('Сначала заверши тренировку', true); return; }
+  store.set('mt_units', v); saveSetting({ units: v }, true);
+  if (S.data) setData(S.data);
+  render(); toast(v === 'imp' ? 'Теперь в фунтах и дюймах' : 'Теперь в килограммах и сантиметрах');
+};
 
 /* ═══════════ запуск: после всех объявлений ═══════════ */
 start();
