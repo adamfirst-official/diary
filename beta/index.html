@@ -850,6 +850,9 @@ a.btn:not(.primary) { color: var(--chalk); text-decoration: none; }
 .nudge .nd-t { font-weight: 700; font-size: 18px; margin-top: 2px; }
 .nudge p { margin: 2px 0 12px; }
 .linkbtn { display: block; margin: 10px auto 0; border: 0; background: none; font: inherit; padding: 6px 10px; cursor: pointer; }
+button, .tap, .chips2 button { transition: transform .22s cubic-bezier(.34,1.45,.64,1), background-color .25s cubic-bezier(.4,0,.2,1), color .25s cubic-bezier(.4,0,.2,1), border-color .25s cubic-bezier(.4,0,.2,1), box-shadow .25s cubic-bezier(.4,0,.2,1); }
+button:active, .tap:active { transform: scale(.97); transition-duration: .08s; }
+@media (prefers-reduced-motion: reduce) { button, .tap { transition: none !important; } }
 .onbmore > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-md); font-weight: 600; }
 .onbmore > summary::-webkit-details-marker { display: none; }
 .onbmore > summary::after { content: ''; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s; }
@@ -5709,7 +5712,7 @@ function impDom(root) {
   root.querySelectorAll('[placeholder*="кг"],[placeholder*="см"]').forEach(function (e) { e.placeholder = impText(e.placeholder); });
 }
 
-function render () { renderV21(); impDom(app); }
+function renderV24 () { renderV21(); impDom(app); }
 
 function toast (msg, isErr) { return toastV21(isImp() ? impText(msg) : msg, isErr); }
 /* рост: футы и дюймы двумя полями */
@@ -5908,6 +5911,60 @@ ACT.startDay = function (el) {
   L.day = el.dataset.v; L.blocks = blocksForDay(day, null);
   S.log = L; S.view = 'log'; render(); window.scrollTo(0, 0);
 };
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v24: плавность. Экраны проявляются, карточки плавно растут и сжимаются, выбранное мягко «пружинит» ═══════════ */
+var MO_EASE = 'cubic-bezier(.4,0,.2,1)', MO_SPRING = 'cubic-bezier(.34,1.45,.64,1)', MO_DUR = 320;
+var moReduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var moTap = 0;
+document.addEventListener('click', function () { moTap = Date.now(); }, true);
+document.addEventListener('change', function () { moTap = Date.now(); }, true);
+function moKeys(root) {
+  var map = {}, seen = {};
+  root.querySelectorAll('.card, section, .onbmore').forEach(function (el) {
+    if (el.parentElement && el.parentElement.closest('.card, section, .onbmore') && el.parentElement.closest('.card, section, .onbmore') !== el && root.contains(el.parentElement.closest('.card, section, .onbmore'))) return;
+    var t = el.querySelector('[data-id]'), hd = el.querySelector('h2, h3, summary, .tt, b');
+    var k = (el.className.split(' ')[0] || el.tagName) + '|' + (t ? t.dataset.id : '') + '|' + (hd ? hd.textContent.slice(0, 24) : '');
+    seen[k] = (seen[k] || 0) + 1; map[k + '#' + seen[k]] = el;
+  });
+  return map;
+}
+function moOnKeys(root) {
+  var s = {};
+  root.querySelectorAll('.on, [aria-pressed="true"]').forEach(function (el) { s[(el.dataset.a || '') + ':' + (el.dataset.v || el.dataset.i || el.textContent.slice(0, 12))] = 1; });
+  return s;
+}
+
+function render () {
+  var active = !moReduce && Date.now() - moTap < 700 && app && app.firstChild;
+  var view = S.view, prevView = S._moView, before = null, onB = null;
+  if (active && view === prevView) {
+    before = {}; var m = moKeys(app); Object.keys(m).forEach(function (k) { before[k] = m[k].getBoundingClientRect().height; });
+    onB = moOnKeys(app);
+  }
+  renderV24();
+  S._moView = S.view;
+  if (!active) return;
+  if (S.view !== prevView) {
+    app.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: MO_DUR, easing: MO_EASE });
+    return;
+  }
+  var after = moKeys(app);
+  Object.keys(after).forEach(function (k) {
+    if (!(k in before)) return;
+    var el = after[k], h0 = before[k], h1 = el.getBoundingClientRect().height;
+    if (Math.abs(h1 - h0) < 3) return;
+    el.animate([{ height: h0 + 'px', overflow: 'hidden' }, { height: h1 + 'px', overflow: 'hidden' }], { duration: MO_DUR, easing: MO_EASE });
+    if (h1 > h0) {
+      var kids = el.children, last = kids[kids.length - 1];
+      if (last && last.getBoundingClientRect().top - el.getBoundingClientRect().top >= h0 - 4) last.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: MO_DUR, easing: MO_EASE });
+    }
+  });
+  app.querySelectorAll('.on, [aria-pressed="true"]').forEach(function (el) {
+    var k = (el.dataset.a || '') + ':' + (el.dataset.v || el.dataset.i || el.textContent.slice(0, 12));
+    if (onB && !onB[k]) el.animate([{ transform: 'scale(.9)', opacity: .6 }, { transform: 'scale(1)', opacity: 1 }], { duration: 360, easing: MO_SPRING });
+  });
+}
 
 /* ═══════════ запуск: после всех объявлений ═══════════ */
 start();
