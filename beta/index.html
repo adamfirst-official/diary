@@ -845,6 +845,10 @@ a.btn:not(.primary) { color: var(--chalk); text-decoration: none; }
 .bodylg span { display: inline-flex; align-items: center; gap: 5px; }
 .bodylg b { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 .bodylg b.l3 { background: var(--yellow); } .bodylg b.l2 { background: var(--acc-2); opacity: .7; } .bodylg b.l1 { background: var(--acc-30); }
+.recrow { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.recrow b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.recmore > summary { list-style: none; margin-top: 8px; cursor: pointer; }
+.recmore > summary::-webkit-details-marker { display: none; }
 </style>
 </head>
 <body>
@@ -1484,7 +1488,7 @@ function shrinkImage(file, cb) {
   img.src = url;
 }
 
-function statsViewInner(d, A) {
+function statsViewInnerV19(d, A) {
   var now = today();
   var ym = S.statsMonth || now.slice(0, 7);
   var ms = monthStats(d.client, A, ym, now);
@@ -5502,6 +5506,31 @@ function musLine(name, tech) {
   var dots = m.map(function (x) { return '<span class="mu l' + x[1] + '">' + esc(x[0]) + '<i>' + '●●●'.slice(0, x[1]) + '<s>' + '●●●'.slice(x[1]) + '</s></i></span>'; }).join('');
   return '<details class="musd"><summary class="musl">' + dots + '<span class="bodybtn">схема</span></summary>' + bodySvg(m) +
     '<div class="bodylg"><span><b class="l3"></b>основная</span><span><b class="l2"></b>помогает</span><span><b class="l1"></b>немного</span></div></details>';
+}
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v19: личные рекорды одним списком ═══════════ */
+function recordsBlock(A) {
+  var rows = Object.keys(A.series).map(function (k) {
+    var ser = A.series[k], best = null;
+    ser.points.forEach(function (p) {
+      (p.sets || []).forEach(function (x) {
+        var w = +x.weight || 0, r = +x.reps || 0;
+        if (!best || w > best.w || (w === best.w && r > best.r)) best = { w: w, r: r, date: p.date };
+      });
+    });
+    return best ? { name: ser.name, w: best.w, r: best.r, date: best.date } : null;
+  }).filter(Boolean).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  if (!rows.length) return '';
+  var row = function (x) { return '<div class="recrow"><div class="grow"><div>' + esc(x.name) + '</div><div class="muted tiny">' + dShort(x.date) + '</div></div><b>' + (x.w > 0 ? kg(x.w) + ' кг × ' + x.r : x.r + ' повт.') + '</b></div>'; };
+  var h = '<section class="sec"><div class="sec-head"><h2>Личные рекорды</h2></div><div class="list rec" style="border-top:0">' + rows.slice(0, 6).map(row).join('') + '</div>';
+  if (rows.length > 6) h += '<details class="recmore"><summary class="link small">Показать все (' + rows.length + ')</summary><div class="list rec" style="border-top:0">' + rows.slice(6).map(row).join('') + '</div></details>';
+  return h + '<p class="muted tiny" style="margin-top:8px">Самый тяжелый подход в каждом упражнении за все время.</p></section>';
+}
+
+function statsViewInner (d, A) {
+  var h = statsViewInnerV19(d, A), k = h.indexOf('<section class="sec"><div class="sec-head"><h2>Сила за месяц');
+  return k < 0 ? h : h.slice(0, k) + recordsBlock(A) + h.slice(k);
 }
 
 /* ═══════════ запуск: после всех объявлений ═══════════ */
