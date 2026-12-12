@@ -3515,7 +3515,7 @@ function planViewV5(d) {
       if (x.rest) meta.push(/без/i.test(x.rest) ? x.rest : 'отдых ' + x.rest);
       return '<div class="pex' + (x._ss ? ' ss2' : '') + '"><div class="row"><span class="grow">' + exTitle(x.exercise) + '</span><span class="num muted small">' + esc(dose) + '</span></div>' +
         (meta.length || x.note ? '<div class="muted tiny" style="margin-top:2px">' + esc(meta.join(' · ')) + (x.note ? (meta.length ? ' · ' : '') + esc(x.note) : '') + '</div>' : '') + musLine(x.exercise, x.tech) + '</div>';
-    }).join('') + (next ? '<button class="btn primary block" style="margin-top:12px" data-a="startLog">' + ICO.play + ' Начать</button>' : '') + '</div>';
+    }).join('') + (next ? '<button class="btn primary block" style="margin-top:12px" data-a="startLog">' + ICO.play + ' Начать</button>' : '<button class="btn block" style="margin-top:12px" data-a="startDay" data-v="' + esc(day.day) + '">' + ICO.play + ' Начать эту тренировку</button>') + '</div>';
     return r + '</div>';
   }).join('') + '</div>';
   h += '</section>';
@@ -4243,7 +4243,7 @@ function exCardV10(A, L, b, bi, open, full) {
       '<button data-a="addWarm" data-i="' + bi + '">+ разминочный подход</button>' +
       (!warm.length ? '<button data-a="warmFormula" data-i="' + bi + '">Разминка по формуле</button>' : '<button data-a="delWarm" data-i="' + bi + '">− разминочный подход</button>') +
       '<button data-a="rmOpen" data-i="' + bi + '">Максимум на 1 раз</button>' +
-      (b.plan ? '<button data-a="openSwap" data-i="' + bi + '">Заменить упражнение</button>' : '') +
+      '<button data-a="openSwap" data-i="' + bi + '">Заменить упражнение</button>' +
       (b.sets.length > 1 ? '<button data-a="delSet" data-i="' + bi + '" data-j="' + (b.sets.length - 1) + '">Убрать последний подход</button>' : '') + '</div>' : '');
   return h + '</div></div>';
 }
@@ -5449,7 +5449,7 @@ function resumeDraft() {
   S._resumed = true;
   var dr = store.get(draftKey());
   if (!dr || dr.id || !dr.blocks || !logHasData(dr)) return;
-  if (dr.savedAt && Date.now() - dr.savedAt > 12 * 3600 * 1000) return;
+  if (dr.savedAt && Date.now() - dr.savedAt > 6 * 3600 * 1000) return;
   if (!dr.late && dr.date && dr.date < today()) dr.date = today();
   S.log = dr; S.log.restored = true; S.view = 'log'; render(); window.scrollTo(0, 0);
   toast('Вернул тебя в тренировку');
@@ -5686,7 +5686,7 @@ function api (fn) {
   return imp ? p.then(function (d) { if (d && d.client && S.mode === 'client') convData(d, unitsNow()); return d; }) : p;
 }
 
-function setData (d) {
+function setDataV23 (d) {
   if (S.mode === 'client' && d && d.client) {
     var su = d.client.settings && d.client.settings.units;
     if (su && !store.get('mt_units')) store.set('mt_units', su);
@@ -5870,6 +5870,44 @@ function homeView () {
   var i = h.search(/<(section|div) class="card/);
   return i < 0 ? h + c : h.slice(0, i) + c + h.slice(i);
 }
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v23: незавершенная тренировка сама сохраняется через 6 часов, старт любого дня из плана ═══════════ */
+var DRAFT_TTL = 6 * 3600 * 1000;
+function staleDraft() {
+  var dr = store.get(draftKey());
+  if (!dr || dr.id || !dr.blocks || !logHasData(dr)) return null;
+  return Date.now() - (dr.savedAt || 0) > DRAFT_TTL ? dr : null;
+}
+function autoSaveDraft() {
+  if (S._autoSaving || S.mode !== 'client' || !S.data || (S.log && !S.log.restored)) return;
+  var L = staleDraft(); if (!L) return;
+  var sets = collectSets(L);
+  if (!sets.length) { store.del(draftKey()); return; }
+  if (S.log && S.log.restored) { S.log = null; if (S.view === 'log') S.view = 'home'; }
+  S._autoSaving = true; store.del(draftKey());
+  var ad = autoDur(L), dur = String(L.duration || '').trim() || (ad ? String(ad.min) : '');
+  var pa = L.painOn && String(L.painWhere || '').trim() ? [String(L.painWhere).trim()] : (L.painOn ? (L.painAreas || []) : []);
+  var payload = { id: null, date: L.date, day: L.day, duration: dur, bodyWeight: String(L.bodyWeight || '').replace(',', '.'), rpe: L.rpe, sleep: L.sleep, energy: L.energy, feelAfter: L.feelAfter, painAreas: pa, pain: L.painOn ? (L.pain || (pa.length ? '' : 'да')) : '', comment: L.comment, sets: sets };
+  var n = {}; sets.forEach(function (s) { n[s.exercise] = 1; });
+  api('clientSaveSession', S.token, payload).then(function (d) {
+    S._autoSaving = false; setData(d); render();
+    toast('Сохранил незаконченную тренировку за ' + dLong(L.date) + ': ' + Object.keys(n).length + ' упр. Можно изменить в истории');
+  }).catch(function () { S._autoSaving = false; store.set(draftKey(), L); });
+}
+
+function setData (d) { setDataV23(d); setTimeout(autoSaveDraft, 0); }
+var startLogV23 = ACT.startLog;
+ACT.startLog = function (el) { if (staleDraft()) autoSaveDraft(); startLogV23(el); };
+/* старт любого дня из плана */
+ACT.startDay = function (el) {
+  var dr = store.get(draftKey());
+  if (dr && !dr.id && dr.blocks && logHasData(dr) && !staleDraft()) { toast('Сначала закончи начатую тренировку'); return ACT.startLog(); }
+  if (staleDraft()) autoSaveDraft();
+  var L = newLog(), day = dayOf(S.data, el.dataset.v);
+  L.day = el.dataset.v; L.blocks = blocksForDay(day, null);
+  S.log = L; S.view = 'log'; render(); window.scrollTo(0, 0);
+};
 
 /* ═══════════ запуск: после всех объявлений ═══════════ */
 start();
