@@ -6590,6 +6590,74 @@ ACT.voice = function (el) {
 };
 
 /* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v37: база упражнений. Ищешь по словам («жим лежа», «bench», «смит»), выбираешь, потом название можно поменять как угодно ═══════════ */
+var EX_BASE = [["Жим штанги лежа", "грудь", "bench press жим лёжа горизонтальная скамья"], ["Жим штанги лежа на наклонной скамье", "грудь", "incline верх груди наклон"], ["Жим штанги лежа головой вниз", "грудь", "decline низ груди"], ["Жим гантелей лежа", "грудь", "dumbbell press гантели"], ["Жим гантелей на наклонной скамье", "грудь", "incline верх груди"], ["Жим в Смите лежа", "грудь", "смит смита"], ["Жим в Смите на наклонной скамье", "грудь", "смит смита верх груди"], ["Жим в тренажере сидя от груди", "грудь", "хаммер chest press"], ["Разводка гантелей лежа", "грудь", "флай fly разведения"], ["Разводка гантелей на наклонной скамье", "грудь", "флай верх груди"], ["Сведение рук в тренажере (бабочка)", "грудь", "пек дек pec deck бабочка"], ["Сведение рук в кроссовере", "грудь", "кроссовер cable fly"], ["Отжимания от пола", "грудь", "push up"], ["Отжимания на брусьях", "грудь", "брусья dips трицепс"], ["Пуловер с гантелью", "грудь", "pullover"], ["Подтягивания", "спина", "pull up широким хватом"], ["Подтягивания обратным хватом", "спина", "chin up бицепс"], ["Подтягивания в гравитроне", "спина", "гравитрон с поддержкой"], ["Тяга верхнего блока к груди", "спина", "вертикальная тяга lat pulldown широчайшие"], ["Тяга верхнего блока узким хватом", "спина", "вертикальная тяга v-рукоять"], ["Тяга горизонтального блока", "спина", "горизонтальная тяга сидя seated row"], ["Тяга штанги в наклоне", "спина", "bent over row"], ["Тяга гантели одной рукой в наклоне", "спина", "одной рукой dumbbell row"], ["Тяга гантелей в наклоне", "спина", "dumbbell row"], ["Тяга Т-грифа", "спина", "т гриф t-bar"], ["Тяга в рычажном тренажере", "спина", "хаммер рычажная"], ["Пуловер на верхнем блоке прямыми руками", "спина", "пуловер блок straight arm"], ["Гиперэкстензия", "спина", "поясница разгибатели"], ["Становая тяга", "спина", "deadlift классическая"], ["Становая тяга сумо", "ноги", "сумо sumo deadlift"], ["Румынская тяга со штангой", "ноги", "rdl мертвая бицепс бедра"], ["Румынская тяга с гантелями", "ноги", "rdl гантели"], ["Шраги со штангой", "спина", "трапеции shrugs"], ["Шраги с гантелями", "спина", "трапеции shrugs"], ["Жим штанги стоя", "плечи", "армейский жим overhead press военный"], ["Жим гантелей сидя", "плечи", "над головой shoulder press"], ["Жим в тренажере для плеч", "плечи", "тренажер shoulder press"], ["Жим Арнольда", "плечи", "arnold"], ["Махи гантелями в стороны", "плечи", "средняя дельта lateral raise разведения"], ["Махи в стороны в кроссовере", "плечи", "средняя дельта блок"], ["Махи гантелями перед собой", "плечи", "передняя дельта front raise"], ["Махи гантелями в наклоне", "плечи", "задняя дельта rear delt"], ["Обратная бабочка", "плечи", "задняя дельта reverse fly пек дек"], ["Тяга каната к лицу", "плечи", "face pull задняя дельта"], ["Тяга штанги к подбородку", "плечи", "протяжка upright row"], ["Подъем штанги на бицепс", "руки", "бицепс curl"], ["Подъем гантелей на бицепс", "руки", "бицепс curl"], ["Молотки с гантелями", "руки", "бицепс hammer"], ["Подъем на бицепс на скамье Скотта", "руки", "бицепс скотт preacher"], ["Подъем на бицепс в кроссовере", "руки", "бицепс блок"], ["Концентрированный подъем на бицепс", "руки", "бицепс"], ["Разгибание рук на блоке", "руки", "трицепс pushdown канат"], ["Разгибание руки из-за головы", "руки", "трицепс французский overhead"], ["Французский жим лежа", "руки", "трицепс skull crusher"], ["Жим штанги узким хватом", "руки", "трицепс close grip"], ["Разгибание руки с гантелью в наклоне", "руки", "трицепс kickback"], ["Отжимания от скамьи", "руки", "трицепс обратные"], ["Сгибание запястий", "руки", "предплечья"], ["Приседания со штангой", "ноги", "присед squat"], ["Фронтальные приседания", "ноги", "присед front squat"], ["Приседания в Смите", "ноги", "присед смит смита"], ["Гоблет-присед", "ноги", "присед с гантелью goblet"], ["Приседания плие", "ноги", "присед сумо plie"], ["Жим ногами", "ноги", "платформа leg press"], ["Гакк-присед", "ноги", "присед гакк hack"], ["Болгарские выпады", "ноги", "выпады сплит присед bulgarian"], ["Выпады с гантелями", "ноги", "выпады lunges"], ["Выпады назад", "ноги", "выпады reverse lunge"], ["Выпады в Смите", "ноги", "выпады смит"], ["Зашагивания на платформу", "ноги", "step up зашагивание"], ["Разгибание ног сидя", "ноги", "квадрицепс leg extension"], ["Сгибание ног лежа", "ноги", "бицепс бедра leg curl"], ["Сгибание ног сидя", "ноги", "бицепс бедра leg curl"], ["Подъем на носки стоя", "ноги", "икры calf raise"], ["Подъем на носки сидя", "ноги", "икры камбаловидная"], ["Подъем на носки в тренажере для жима ногами", "ноги", "икры"], ["Сведение ног в тренажере", "ноги", "приводящие adductor"], ["Ягодичный мост со штангой", "ягодицы", "hip thrust мост"], ["Ягодичный мост в Смите или в тренажере", "ягодицы", "hip thrust мост смит"], ["Ягодичный мостик на полу", "ягодицы", "glute bridge мостик"], ["Отведение ноги в кроссовере", "ягодицы", "отведение назад kickback"], ["Разведение ног в тренажере", "ягодицы", "отведение средняя ягодичная abductor"], ["Обратная гиперэкстензия", "ягодицы", "reverse hyper"], ["Гиперэкстензия на ягодицы", "ягодицы", "гиперэкстензия круглая спина"], ["Тяга кабеля между ног", "ягодицы", "pull through"], ["Скручивания на полу", "пресс", "crunch"], ["Скручивания на блоке", "пресс", "молитва cable crunch"], ["Подъем ног в висе", "пресс", "hanging leg raise"], ["Подъем ног лежа", "пресс", "leg raise"], ["Подъем коленей в упоре на локтях", "пресс", "captain chair"], ["Планка", "пресс", "plank"], ["Боковая планка", "пресс", "косые side plank"], ["Русские скручивания", "пресс", "косые russian twist"], ["Ролик для пресса", "пресс", "ab wheel"], ["Вакуум", "пресс", "живот"], ["Мертвый жук", "пресс", "dead bug кор"], ["Беговая дорожка", "кардио", "бег ходьба"], ["Велотренажер", "кардио", "велик bike"], ["Эллипс", "кардио", "орбитрек"], ["Гребной тренажер", "кардио", "гребля row"], ["Степпер", "кардио", "лестница"], ["Скакалка", "кардио", "прыжки"], ["Берпи", "кардио", "burpee"]];
+(function () {
+  var st = document.createElement('style');
+  st.textContent = '.exsug{position:fixed;z-index:70;background:var(--steel);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.18);overflow:auto;max-height:46vh;padding:4px;-webkit-overflow-scrolling:touch}' +
+    '.exsug button{display:flex;width:100%;align-items:baseline;justify-content:space-between;gap:10px;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:10px 10px;border-radius:10px}' +
+    '.exsug button:active,.exsug button.hl{background:color-mix(in srgb,var(--yellow) 14%,transparent)}.exsug small{color:var(--muted);font-size:11.5px;white-space:nowrap}.exsug b{font-weight:600}';
+  document.head.appendChild(st);
+})();
+function exNorm(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]+/g, ' ').trim(); }
+function exOwn() {
+  var m = {};
+  try { if (S.mode === 'coach') exCatalog().forEach(function (n) { m[n] = 1; }); else if (S.data && S.data.plan) exNames(S.data).forEach(function (n) { m[n] = 1; }); } catch (e) {}
+  return Object.keys(m).filter(String);
+}
+function exSearch(q) {
+  var toks = exNorm(q).split(' ').filter(String); if (!toks.length) return [];
+  var own = exOwn(), seen = {}, out = [];
+  var hit = function (hay) { var ws = hay.split(' '); return toks.every(function (t) { return ws.some(function (w) { return w.indexOf(t) === 0 || (t.length >= 5 && w.indexOf(t.slice(0, 4)) === 0); }); }); };
+  own.forEach(function (n) { var h = exNorm(n); if (hit(h)) { seen[h] = 1; out.push({ n: n, g: 'мои', s: 100 + (h.indexOf(toks[0]) === 0 ? 10 : 0) - n.length / 100 }); } });
+  EX_BASE.forEach(function (x) {
+    var hn = exNorm(x[0]); if (seen[hn]) return;
+    if (hit(hn + ' ' + exNorm(x[2]) + ' ' + exNorm(x[1]))) out.push({ n: x[0], g: x[1], s: (hit(hn) ? 20 : 0) + (hn.indexOf(toks[0]) === 0 ? 10 : 0) - x[0].length / 100 });
+  });
+  return out.sort(function (a, b) { return b.s - a.s; }).slice(0, 8);
+}
+var EXS = null;
+function exsClose() { if (EXS && EXS.box) EXS.box.remove(); EXS = null; }
+function exsShow(inp) {
+  var list = exSearch(inp.value);
+  if (!list.length || (list.length === 1 && exNorm(list[0].n) === exNorm(inp.value))) { if (EXS && EXS.box) EXS.box.style.display = 'none'; return; }
+  if (!EXS || EXS.inp !== inp) { exsClose(); EXS = { inp: inp, box: document.createElement('div') }; EXS.box.className = 'exsug'; document.body.appendChild(EXS.box); }
+  var r = inp.getBoundingClientRect(), b = EXS.box, below = window.innerHeight - r.bottom;
+  b.style.display = 'block'; b.style.left = r.left + 'px'; b.style.width = r.width + 'px';
+  if (below < 220 && r.top > below) { b.style.top = ''; b.style.bottom = (window.innerHeight - r.top + 6) + 'px'; } else { b.style.bottom = ''; b.style.top = (r.bottom + 6) + 'px'; }
+  b.innerHTML = list.map(function (x) { return '<button type="button" data-n="' + esc(x.n) + '"><b>' + esc(x.n) + '</b><small>' + esc(x.g) + '</small></button>'; }).join('');
+  if (typeof i18nDom === 'function') i18nDom(b);
+}
+function exsPick(inp, name) {
+  inp.value = name;
+  inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true }));
+  exsClose();
+  try { if (TG && TG.HapticFeedback) TG.HapticFeedback.selectionChanged(); } catch (e) {}
+}
+function isExInput(el) { return el && el.tagName === 'INPUT' && (/^ex/.test(el.getAttribute('list') || '') || el.dataset.exl || el.id === 'exB'); }
+document.addEventListener('focusin', function (e) {
+  var el = e.target; if (!isExInput(el)) return;
+  if (el.getAttribute('list')) { el.dataset.exl = el.getAttribute('list'); el.removeAttribute('list'); }
+  el.setAttribute('autocomplete', 'off'); if (el.value) exsShow(el);
+});
+document.addEventListener('input', function (e) { if (isExInput(e.target) && e.isTrusted) exsShow(e.target); }, true);
+document.addEventListener('focusout', function (e) { if (isExInput(e.target)) setTimeout(function () { if (EXS && EXS.inp === e.target && document.activeElement !== e.target) exsClose(); }, 200); });
+document.addEventListener('pointerdown', function (e) {
+  var b = e.target.closest && e.target.closest('.exsug button'); if (!b || !EXS) return;
+  e.preventDefault(); exsPick(EXS.inp, b.dataset.n);
+}, true);
+window.addEventListener('scroll', function () { if (EXS && EXS.inp && document.activeElement === EXS.inp) exsShow(EXS.inp); else exsClose(); }, { passive: true });
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* новое упражнение сразу раскрыто, курсор в названии, подсказки базы под ним */
+var addBlockV37 = ACT.addBlock;
+ACT.addBlock = function () {
+  S.exState = S.exState || {}; S.exState[S.log.blocks.length] = true;
+  addBlockV37();
+  setTimeout(function () { var ins = app.querySelectorAll('input[data-b$=".exercise"]'); var el = ins[ins.length - 1]; if (el) { el.scrollIntoView({ block: 'center' }); el.focus(); } }, 30);
+};
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
 start();
 
 })();
