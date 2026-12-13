@@ -5365,7 +5365,7 @@ app.addEventListener('focusin', function (e) {
 app.addEventListener('focusout', function () { setTimeout(function () { var a = document.activeElement; if (!a || !a.closest || !a.closest('.setrow')) dropSugg(); }, 120); });
 
 /* замена упражнения насовсем: хранится в настройках клиента (и на этом телефоне) */
-function mySwaps() { var s = (settings().swaps) || store.get('mt_swaps') || {}; return typeof s === 'object' && s ? s : {}; }
+function mySwaps() { var a = store.get('mt_swaps'), b = settings().swaps; return Object.assign({}, a && typeof a === 'object' ? a : {}, b && typeof b === 'object' ? b : {}); }
 function applySwaps(d) {
   if (S.mode !== 'client' || !d || !d.plan) return;
   var sw = mySwaps();
