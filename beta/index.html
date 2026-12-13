@@ -3207,7 +3207,7 @@ function haptic(kind) {
 
 /* ════════════ Тема и настройки ════════════ */
 var DEF_SET = { theme: 'auto', hour: 10, idle: true, measure: true, comment: true, checkin: true, rest: true, vibro: true, sound: true, onboarded: true, logMode: 'full', restDef: 90, flash: false, askWeight: true, askFeel: true, train: false, days: [] };
-function settings() {
+function settingsV27() {
   if (S.mode === 'client' && S.data && S.data.client && S.data.client.settings) return Object.assign({}, DEF_SET, S.data.client.settings);
   return Object.assign({}, DEF_SET, { theme: store.get('mt_theme') || 'auto', rest: store.get('mt_rest_on') === true, vibro: store.get('mt_vibro') !== false, sound: store.get('mt_sound') !== false });
 }
@@ -4614,7 +4614,7 @@ ACT.toCoach = ACT.pickCoach;
 
 /* разбор от тренера по кнопке из бота */
 
-function afterFirstData (d) {
+function afterFirstDataV27 (d) {
   var rv = BOOT.view === 'review';
   afterFirstDataV7(d);
   if (rv && d.client.tier === 'app') { S.view = 'adam'; setTimeout(function () { ACT.wantCoach(); }, 400); }
@@ -5652,7 +5652,7 @@ function toMetricArgs(fn, a) {
   a = a.slice(); a[2] = x; return a;
 }
 
-function api (fn) {
+function apiV27 (fn) {
   var a = Array.prototype.slice.call(arguments), imp = isImp();
   if (imp && /^client/.test(fn)) a = toMetricArgs(fn, a);
   var p = apiV21.apply(null, a);
@@ -6024,7 +6024,7 @@ function impDom (root) { impDomV26b(root); impDomLatin(root); }
 function toast (msg, isErr) { return toastV26(i18nOn() ? trStr(String(msg), true) : msg, isErr); }
 /* выбор языка в настройках, рядом с единицами */
 
-function settingsView () {
+function settingsViewV27 () {
   var h = settingsViewV26(), l = langNow();
   var sec = '<section class="sec"><div class="sec-head"><h3>Язык</h3></div>' + chipRow(LANGS, l, 'setLang') + '</section>';
   var i = h.indexOf('<section class="sec"><div class="sec-head"><h3>Единицы</h3>');
@@ -6040,6 +6040,38 @@ function setData (d) {
   if (S.mode === 'client' && d && d.client && d.client.settings && d.client.settings.lang && !store.get('mt_lang')) store.set('mt_lang', d.client.settings.lang);
   setDataV26(d);
   if (S.mode === 'client') document.documentElement.lang = langNow();
+}
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v27: бета, «как новый пользователь»: регистрация с нуля, ничего не сохраняется ═══════════ */
+var IS_BETA = /\/beta\//.test(location.pathname) || location.protocol === 'file:';
+var FRESH = IS_BETA && /[?&]fresh\b/.test(location.search);
+var FRESH_WRITES = { clientSaveSettings: 1, clientSaveProfile: 1, clientSaveMeasure: 1, clientSaveInjury: 1, clientSaveIntake: 1 };
+
+function settings () { var s = settingsV27(); if (FRESH && S.mode === 'client') s.onboarded = false; return s; }
+
+function api (fn) { if (FRESH && FRESH_WRITES[fn]) return Promise.resolve(S.data); return apiV27.apply(null, arguments); }
+function freshStart() {
+  FRESH = true; S.log = null;
+  S.onb = { step: 0, s: clone(settings()), p: {}, nick: '', consent: false };
+  S.view = 'welcome'; render(); window.scrollTo(0, 0);
+}
+
+function afterFirstData (d) { afterFirstDataV27(d); if (FRESH && S.mode === 'client') { S.onb = { step: 0, s: clone(settings()), p: {}, nick: '', consent: false }; S.view = 'welcome'; } }
+var onbDoneV27 = ACT.onbDone;
+ACT.onbDone = function () {
+  if (!FRESH) return onbDoneV27.apply(this, arguments);
+  var o = S.onb;
+  if (!o.nick || !o.consent) { o.step = 0; render(); return; }
+  FRESH = false; S.onb = null; S.view = 'home'; render(); window.scrollTo(0, 0);
+  toast('Тест закончен. Ничего не сохранилось, твой дневник как был');
+};
+ACT.freshTest = function () { freshStart(); };
+
+function settingsView () {
+  var h = settingsViewV27();
+  if (!IS_BETA) return h;
+  return h + '<section class="sec"><div class="sec-head"><h3>Для теста</h3></div><button class="btn block" data-a="freshTest">Пройти регистрацию как новый пользователь</button><p class="muted small" style="margin-top:8px">Покажет все экраны регистрации с нуля. Ничего не сохранится.</p></section>';
 }
 
 /* ═══════════ запуск: после всех объявлений ═══════════ */
