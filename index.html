@@ -826,6 +826,82 @@ a.btn:not(.primary) { color: var(--chalk); text-decoration: none; }
 .swapperm { margin: 4px 0; }
 .savedline { font-size: 12px; color: var(--muted); margin: 0 0 6px; }
 #savedmark { color: var(--green, #1d8a5c); font-weight: 600; }
+.musd > summary { list-style: none; cursor: pointer; }
+.musd > summary::-webkit-details-marker { display: none; }
+.xbody > .musd { margin: 12px 0 2px; }
+.xbody > .musd > .musl { margin: 0; }
+.bodybtn { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--yellow); padding: 1px 9px; border: 1px solid var(--acc-30); border-radius: 999px; }
+.bodybtn::after { content: '▾'; font-size: 10px; transition: transform .2s; }
+.musd[open] .bodybtn::after { transform: rotate(180deg); }
+.bodysvg { display: block; width: 100%; max-width: 300px; margin: 10px auto 2px; }
+.bodysvg .bb { fill: var(--steel-2); stroke: var(--line); stroke-width: .6; }
+.bodysvg .bp > * { fill: var(--line); fill-opacity: .45; stroke: var(--steel); stroke-width: .8; transition: fill .2s; }
+.bodysvg .bp.l1 > *, .bodysvg .bp.l3 > * { fill-opacity: 1; }
+.bodysvg .bp.l1 > * { fill: var(--acc-45); }
+.bodysvg .bp.l2 > * { fill: var(--acc-2); fill-opacity: .7; }
+.bodysvg .bp.l3 > * { fill: var(--yellow); }
+.bodysvg .bt { fill: var(--muted); font-size: 9px; }
+.bodylg { display: flex; justify-content: center; gap: 14px; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+.bodylg span { display: inline-flex; align-items: center; gap: 5px; }
+.bodylg b { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.bodylg b.l3 { background: var(--yellow); } .bodylg b.l2 { background: var(--acc-2); opacity: .7; } .bodylg b.l1 { background: var(--acc-30); }
+.recrow { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.recrow b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nudge .nd-t { font-weight: 700; font-size: 18px; margin-top: 2px; }
+.nudge p { margin: 2px 0 12px; }
+.linkbtn { display: block; margin: 10px auto 0; border: 0; background: none; font: inherit; padding: 6px 10px; cursor: pointer; }
+button, .tap, .chips2 button { transition: transform .22s cubic-bezier(.34,1.45,.64,1), background-color .25s cubic-bezier(.4,0,.2,1), color .25s cubic-bezier(.4,0,.2,1), border-color .25s cubic-bezier(.4,0,.2,1), box-shadow .25s cubic-bezier(.4,0,.2,1); }
+button:active, .tap:active { transform: scale(.97); transition-duration: .08s; }
+@media (prefers-reduced-motion: reduce) { button, .tap { transition: none !important; } }
+.bodyA { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: 280px; margin: 12px auto 0; }
+.bodyA svg { width: 100%; height: auto; display: block; }
+.bodyA .bA-o { fill: none; stroke: var(--line); stroke-width: 3; }
+.bodyA .bA, .bodyA .bA-s { stroke: var(--steel); stroke-width: 2.5; }
+.bodyA .bA-s { fill: color-mix(in srgb, var(--muted) 12%, transparent); }
+.bodyA .bA.l0 { fill: color-mix(in srgb, var(--muted) 30%, transparent); }
+.bodyA .bA.l1 { fill: color-mix(in srgb, var(--yellow) 38%, var(--steel)); }
+.bodyA .bA.l2 { fill: color-mix(in srgb, var(--yellow) 68%, var(--steel)); }
+.bodyA .bA.l3 { fill: var(--yellow); }
+.bodyAcap { display: grid; grid-template-columns: 1fr 1fr; max-width: 280px; margin: 2px auto 6px; text-align: center; font-size: 11.5px; color: var(--muted); }
+.bodylg b.l1 { background: color-mix(in srgb, var(--yellow) 38%, var(--steel)) !important; } .bodylg b.l2 { background: color-mix(in srgb, var(--yellow) 68%, var(--steel)) !important; opacity: 1 !important; }
+.bodyB svg { isolation: isolate; }
+.bodyB .bB { fill: var(--yellow); mix-blend-mode: multiply; }
+.bodyB .bB.l1 { opacity: .35; } .bodyB .bB.l2 { opacity: .62; } .bodyB .bB.l3 { opacity: .92; }
+[data-theme="dark"] .bodyB .bB { mix-blend-mode: screen; }
+[data-theme="dark"] .bodyB .bB.l1 { opacity: .3; } [data-theme="dark"] .bodyB .bB.l2 { opacity: .55; } [data-theme="dark"] .bodyB .bB.l3 { opacity: .85; }
+.bodyB { max-width: 360px; gap: 0; }
+.main > .ny2 { margin-top: 12px; }
+.startc { display: grid; gap: 12px; }
+.startc .tt { font-size: 20px; }
+.ny2 { position: relative; overflow: hidden; padding: 18px 18px 16px; background: linear-gradient(160deg, #1d2a24 0%, #14201b 60%, #1a1712 100%); color: #f3ede4; border: 0; }
+.ny2 .ny2-top { position: relative; display: flex; align-items: center; gap: 12px; }
+.ny2 .ny2-num { font-size: 44px; line-height: 1; font-weight: 700; letter-spacing: -1px; color: #f3ede4; font-variant-numeric: tabular-nums; }
+.ny2 .ny2-lbl { font-size: 14px; line-height: 1.25; color: rgba(243,237,228,.75); }
+.ny2 .ny2-star { margin-left: auto; color: #d8b26e; font-size: 20px; text-shadow: 0 0 12px rgba(216,178,110,.7); animation: nyTw 3.2s ease-in-out infinite; }
+.ny2 .ny2-star.big { position: relative; display: block; margin: 0 auto 6px; font-size: 30px; text-align: center; }
+.ny2 .ny2-line { position: relative; margin: 12px 0 0; font-size: 15px; line-height: 1.4; color: #f3ede4; }
+.ny2-done { border-radius: var(--r-lg, 22px); margin: 12px 0 4px; text-align: center; padding: 22px 20px; }
+.ny2-done .ny2-line { margin: 0; font-size: 17px; font-weight: 600; }
+.nysnow { position: absolute; inset: 0; pointer-events: none; }
+.nysnow i { position: absolute; top: -8px; border-radius: 50%; background: rgba(255,255,255,.75); animation: nyFall 10s linear infinite; }
+@keyframes nyFall { 0% { transform: translate3d(0,-10px,0); opacity: 0; } 10% { opacity: .9; } 100% { transform: translate3d(14px,240px,0); opacity: 0; } }
+@keyframes nyTw { 0%,100% { opacity: .65; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .nysnow i, .ny2 .ny2-star { animation: none !important; } .nysnow { display: none; } }
+.top.nytop { padding-top: 10px; }
+.nygar { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 22px; pointer-events: none; overflow: visible; }
+.nygar .bulb ellipse { filter: drop-shadow(0 0 3px currentColor); }
+.nygar .bulb.b0 { color: #d8b26e; } .nygar .bulb.b1 { color: #c4553f; } .nygar .bulb.b2 { color: #5e8c62; } .nygar .bulb.b3 { color: #e8d3a3; }
+.nygar .bulb { animation: nyGlow 2.4s ease-in-out infinite; }
+@keyframes nyGlow { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+.nytree { width: 15px; height: 18px; margin-left: 6px; vertical-align: -3px; display: inline-block; }
+@media (prefers-reduced-motion: reduce) { .nygar .bulb { animation: none; opacity: .9; } }
+.onbmore > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-md); font-weight: 600; }
+.onbmore > summary::-webkit-details-marker { display: none; }
+.onbmore > summary::after { content: ''; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s; }
+.onbmore[open] > summary::after { transform: rotate(-135deg); }
+.onbmore > summary .muted { font-weight: 400; }
+.recmore > summary { list-style: none; margin-top: 8px; cursor: pointer; }
+.recmore > summary::-webkit-details-marker { display: none; }
 </style>
 </head>
 <body>
@@ -929,7 +1005,7 @@ function planRir(plan) {
   var m = plan && String(plan.note || '').match(/RIR\s*(\d+(?:\s*[-–]\s*\d+)?)/i);
   return m ? m[1].replace(/\s+/g, '') : '';
 }
-function toast(msg, isErr) {
+function toastV21(msg, isErr) {
   var t = document.getElementById('toast');
   t.textContent = msg;
   t.className = 'toast show' + (isErr ? ' err' : '');
@@ -1465,7 +1541,7 @@ function shrinkImage(file, cb) {
   img.src = url;
 }
 
-function statsViewInner(d, A) {
+function statsViewInnerV19(d, A) {
   var now = today();
   var ym = S.statsMonth || now.slice(0, 7);
   var ms = monthStats(d.client, A, ym, now);
@@ -1723,7 +1799,7 @@ function blocksForDay(day, keep) {
     return { exercise: x.exercise, plan: x, sets: sets, warm: prev ? (prev.warm || []) : [], extra: false };
   }).concat((keep || []).filter(function (b) { return b.extra; }));
 }
-function newLog() {
+function newLogV32() {
   var d = S.data, nd = nextDay(d, S.A);
   return { id: null, date: today(), day: nd ? nd.day : '', blocks: blocksForDay(nd, null), duration: '', rpe: null, sleep: null, energy: null, feelAfter: null, painOn: false, pain: '', painAreas: [], comment: '' };
 }
@@ -2101,7 +2177,7 @@ var IK = [['goal', 'Чего хочешь добиться', 'Например: 
   ['work', 'Работа, сон, активность', 'Сидячая или на ногах, сколько шагов, сколько спишь'],
   ['extra', 'Что еще важно знать', 'Любые пожелания, страхи, что не нравится']];
 function openIntake() { var d = S.data, a = d.intake || {}; S.ik = {}; IK.forEach(function (q) { S.ik[q[0]] = a[q[0]] || ''; }); S.ik.injuries = []; S.ik.phone = d.client.phone || ''; S.injForm = null; S.prevView = S.view !== 'intake' ? S.view : S.prevView; S.view = 'intake'; }
-function intakeView() {
+function intakeViewV20() {
   var d = S.data, k = S.ik, areas = d.painAreasList || [];
   var h = '<div class="row" style="margin-top:2px"><button class="icon-btn" data-a="back" aria-label="Назад">‹</button><h2 class="grow">Анкета</h2></div>' +
     '<p class="muted small" style="margin-top:8px">Ответы видит только ' + esc(d.coachName) + '. Пиши как удобно, можно коротко. Пустые поля можно пропустить.</p><div class="stack sec" style="margin-top:18px">';
@@ -2391,7 +2467,7 @@ var BMI_L = [['low', 'худощавое (ИМТ до 20)'], ['normal', 'сре�
 function bmiBand(d) {
   var p = d.client.profile || {}, bw = bwPoints(d), w = bw.length ? bw[bw.length - 1].avg : 0;
   if (!p.height || !w) return '';
-  var b = w / Math.pow(p.height / 100, 2);
+  var b = (isLb() ? w / LB_K : w) / Math.pow((isIn() ? p.height * IN_K : p.height) / 100, 2);
   return b < 20 ? 'low' : b <= 27 ? 'normal' : 'high';
 }
 function tplTags(t) {
@@ -3162,7 +3238,7 @@ function haptic(kind) {
 
 /* ════════════ Тема и настройки ════════════ */
 var DEF_SET = { theme: 'auto', hour: 10, idle: true, measure: true, comment: true, checkin: true, rest: true, vibro: true, sound: true, onboarded: true, logMode: 'full', restDef: 90, flash: false, askWeight: true, askFeel: true, train: false, days: [] };
-function settings() {
+function settingsV27() {
   if (S.mode === 'client' && S.data && S.data.client && S.data.client.settings) return Object.assign({}, DEF_SET, S.data.client.settings);
   return Object.assign({}, DEF_SET, { theme: store.get('mt_theme') || 'auto', rest: store.get('mt_rest_on') === true, vibro: store.get('mt_vibro') !== false, sound: store.get('mt_sound') !== false });
 }
@@ -3484,7 +3560,7 @@ function planViewV5(d) {
       if (x.rest) meta.push(/без/i.test(x.rest) ? x.rest : 'отдых ' + x.rest);
       return '<div class="pex' + (x._ss ? ' ss2' : '') + '"><div class="row"><span class="grow">' + exTitle(x.exercise) + '</span><span class="num muted small">' + esc(dose) + '</span></div>' +
         (meta.length || x.note ? '<div class="muted tiny" style="margin-top:2px">' + esc(meta.join(' · ')) + (x.note ? (meta.length ? ' · ' : '') + esc(x.note) : '') + '</div>' : '') + musLine(x.exercise, x.tech) + '</div>';
-    }).join('') + (next ? '<button class="btn primary block" style="margin-top:12px" data-a="startLog">' + ICO.play + ' Начать</button>' : '') + '</div>';
+    }).join('') + (next ? '<button class="btn primary block" style="margin-top:12px" data-a="startLog">' + ICO.play + ' Начать</button>' : '<button class="btn block" style="margin-top:12px" data-a="startDay" data-v="' + esc(day.day) + '">' + ICO.play + ' Начать эту тренировку</button>') + '</div>';
     return r + '</div>';
   }).join('') + '</div>';
   h += '</section>';
@@ -3492,11 +3568,6 @@ function planViewV5(d) {
 }
 
 /* ── прогресс: графики и история ── */
-function progressView() {
-  var tab = S.progTab || 'stats';
-  var h = '<h1 class="hello">Прогресс</h1><div class="seg" style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr"><button class="' + (tab === 'stats' ? 'on' : '') + '" data-a="progTab" data-v="stats">Графики</button><button class="' + (tab === 'hist' ? 'on' : '') + '" data-a="progTab" data-v="hist">История</button></div>';
-  return h + (tab === 'hist' ? '<div style="margin-top:22px">' + historyView(S.data, S.A, false) + '</div>' : statsView(S.data, S.A));
-}
 
 /* ── вкладка «Тренер» для ведения ── */
 
@@ -3760,13 +3831,13 @@ function profileLine(d) {
   var p = (d.client && d.client.profile) || {}, out = [], age = ageOf(p.birthDate), bw = bwPoints(d), w = bw.length ? bw[bw.length - 1].avg : 0;
   if (age !== null) out.push(age + ' ' + plural(age, 'год', 'года', 'лет'));
   if (p.sex) out.push(p.sex === 'm' ? 'м' : 'ж');
-  if (p.height) out.push(kg(p.height) + ' см');
+  if (p.height) out.push(htText(p.height));
   if (w) out.push(kg(w) + ' кг');
   if (p.experience) out.push('стаж ' + expText(p.experience));
   if (p.goal) out.push(pLabel(P_GOAL, p.goal) ? pLabel(P_GOAL, p.goal).toLowerCase() : p.goal);
   return out.join(' · ');
 }
-function profileFields(p, act, chg) {
+function profileFieldsV21(p, act, chg) {
   var age = ageOf(p.birthDate), exp = /^\d{4}-\d{2}$/.test(p.experience || '') ? p.experience : '';
   var goal = pLabel(P_GOAL, p.goal) || p.goal || '';
   var yrs = [['Меньше года', 0], ['1 год', 1], ['2 года', 2], ['3 года', 3], ['5 лет', 5], ['10+', 10]];
@@ -3852,7 +3923,7 @@ function trainRows(st, action) {
     swRow('askFeel', 'Самочувствие', 'Настрой до тренировки и как себя чувствуешь после', st.askFeel, action) + '</div>' +
     '<p class="muted small" style="margin-top:8px">Таймер отдыха включается и выключается прямо на тренировке. Сигнал работает, пока дневник открыт.</p>';
 }
-function settingsView() {
+function settingsViewV21() {
   var st = settings(), coach = S.mode === 'coach', d = S.data;
   var h = '<div class="row"><button class="icon-btn" data-a="back" aria-label="Назад">' + ICO.back + '</button><h2 class="grow">Профиль</h2></div>';
   if (!coach) {
@@ -3953,7 +4024,7 @@ ACT.startMeasure = function () {
   MEAS.forEach(function (k) { S.meas[k[0]] = ''; S.meas['ph_' + k[0]] = last[k[0]] > 0 ? kg(last[k[0]]) : ''; });
   S.view = 'measure'; render(); window.scrollTo(0, 0);
 };
-function measureView() {
+function measureViewV20() {
   var M = S.meas;
   var h = '<div class="row"><button class="icon-btn" data-a="go" data-v="stats" aria-label="Назад">' + ICO.back + '</button><h2 class="grow">Замеры</h2></div>' +
     '<p class="muted small" style="margin-top:12px">Раз в месяц, утром натощак. Лента прилегает плотно, но не врезается. Можно заполнить не все.</p>' +
@@ -4059,7 +4130,7 @@ function susOf(b, s, si, last) {
     var f2 = w >= refW * 5 ? Math.round(w / 10 * 2) / 2 : null;
     return { k: 'w', text: kg(w) + ' кг? В прошлый раз ' + kg(refW) + ' кг', fix: f2 };
   }
-  if (w > 400) return { k: 'w', text: kg(w) + ' кг? Проверь вес', fix: null };
+  if (w > (isLb() ? 880 : 400)) return { k: 'w', text: kg(w) + ' кг? Проверь вес', fix: null };
   return null;
 }
 function anySus(L) {
@@ -4212,7 +4283,7 @@ function exCardV10(A, L, b, bi, open, full) {
       '<button data-a="addWarm" data-i="' + bi + '">+ разминочный подход</button>' +
       (!warm.length ? '<button data-a="warmFormula" data-i="' + bi + '">Разминка по формуле</button>' : '<button data-a="delWarm" data-i="' + bi + '">− разминочный подход</button>') +
       '<button data-a="rmOpen" data-i="' + bi + '">Максимум на 1 раз</button>' +
-      (b.plan ? '<button data-a="openSwap" data-i="' + bi + '">Заменить упражнение</button>' : '') +
+      '<button data-a="openSwap" data-i="' + bi + '">Заменить упражнение</button>' +
       (b.sets.length > 1 ? '<button data-a="delSet" data-i="' + bi + '" data-j="' + (b.sets.length - 1) + '">Убрать последний подход</button>' : '') + '</div>' : '');
   return h + '</div></div>';
 }
@@ -4569,7 +4640,7 @@ ACT.toCoach = ACT.pickCoach;
 
 /* разбор от тренера по кнопке из бота */
 
-function afterFirstData (d) {
+function afterFirstDataV27 (d) {
   var rv = BOOT.view === 'review';
   afterFirstDataV7(d);
   if (rv && d.client.tier === 'app') { S.view = 'adam'; setTimeout(function () { ACT.wantCoach(); }, 400); }
@@ -4887,7 +4958,7 @@ var CHEER = {
   done: ['На сегодня все. Восстанавливайся.', 'День засчитан. Остальное сделает сон.']
 };
 
-function savedView () {
+function savedViewV29 () {
   var h = savedViewV9(), A = S.A, s = A.sessions.filter(function (x) { return x.id === S.savedId; })[0];
   if (!s) return h;
   var prs = A.prBy[s.id] || [], w = weeks(S.data.client, A, today(), 1)[0], line;
@@ -4955,10 +5026,6 @@ function musFor(name, tech) {
   var n = exKey(name) + ' ' + String(variantOf(name) || '').toLowerCase();
   for (var i = 0; i < MUS_RULES.length; i++) if (MUS_RULES[i][0].test(n)) return MUS_RULES[i][1];
   return null;
-}
-function musLine(name, tech) {
-  var m = musFor(name, tech); if (!m) return '';
-  return '<div class="musl">' + m.map(function (x) { return '<span class="mu l' + x[1] + '">' + esc(x[0]) + '<i>' + '●●●'.slice(0, x[1]) + '<s>' + '●●●'.slice(x[1]) + '</s></i></span>'; }).join('') + '</div>';
 }
 
 function exCardV11 (A, L, b, bi, open, full) {
@@ -5146,13 +5213,13 @@ function logViewV17 () {
   return k < 0 ? h : h.slice(0, k) + note + h.slice(k);
 }
 
-function api (fn) {
+function apiV21 (fn) {
   var a = Array.prototype.slice.call(arguments);
   if (fn === 'clientSaveSession' && a[2] && !a[2].id && S.log && S.log.late) a[2].late = true;
   return apiV12.apply(null, a);
 }
 
-function sessionItem (d, A, s, opts) {
+function sessionItemV34 (d, A, s, opts) {
   var h = sessionItemV11(d, A, s, opts);
   return s && s.late ? h.replace('<span class="chips ih-chips">', '<span class="chips ih-chips"><span class="chip" title="Внесена задним числом">🕓</span>') : h;
 }
@@ -5195,7 +5262,7 @@ var LINK_WARN = 'Дневник привязан к твоему Telegram. Не 
 
 ACT.privacyToggle = function () { S.privOpen = !S.privOpen; S.still = true; render(); };
 
-function welcomeView () {
+function welcomeViewV14 () {
   var h = welcomeViewV13(), o = S.onb;
   if (o.step !== 0) return h;
   var i = h.lastIndexOf('<div class="foot">');
@@ -5250,20 +5317,8 @@ var NY_JAN = [
   'Начни год активнее, чем закончил прошлый. Темп задаешь ты.',
   'Обещания на Новый год живут неделю. Привычки живут всегда.'
 ];
-function nyCard() {
-  var t = today(), m = +t.slice(5, 7), d = +t.slice(8, 10), y = +t.slice(0, 4);
-  if (m === 12 && d >= 11) {
-    var left = diffDays(t, (y + 1) + '-01-01');
-    var head = left === 1 ? 'Завтра Новый год' : 'До Нового года ' + left + ' ' + plural(left, 'день', 'дня', 'дней');
-    return '<section class="card nycard"><div class="nyrow"><span class="nyicon" aria-hidden="true">🎄</span><b>' + head + '</b></div><p>' + esc(pickLine(NY_DEC, 'ny')) + '</p></section>';
-  }
-  if (m === 1 && d <= 10) {
-    return '<section class="card nycard"><div class="nyrow"><span class="nyicon" aria-hidden="true">🎆</span><b>С Новым ' + y + ' годом</b></div><p>' + esc(pickLine(NY_JAN, 'ny')) + '</p></section>';
-  }
-  return '';
-}
 
-function homeView () {
+function homeViewV22 () {
   var h = homeViewV14();
   if (S.mode !== 'client' || !S.data) return h;
   var c = nyCard(); if (!c) return h;
@@ -5407,7 +5462,7 @@ function logView () {
 }
 /* вопрос «точно закрыть?» в Telegram, пока идет тренировка */
 
-function render () {
+function renderV21 () {
   renderV17();
   try {
     if (!TG) return;
@@ -5422,15 +5477,914 @@ function resumeDraft() {
   S._resumed = true;
   var dr = store.get(draftKey());
   if (!dr || dr.id || !dr.blocks || !logHasData(dr)) return;
-  if (dr.savedAt && Date.now() - dr.savedAt > 12 * 3600 * 1000) return;
+  if (dr.savedAt && Date.now() - dr.savedAt > 6 * 3600 * 1000) return;
   if (!dr.late && dr.date && dr.date < today()) dr.date = today();
   S.log = dr; S.log.restored = true; S.view = 'log'; render(); window.scrollTo(0, 0);
   toast('Вернул тебя в тренировку');
 }
 
-function setData (d) { setDataV17(d); setTimeout(resumeDraft, 0); }
+function setDataV21 (d) { setDataV17(d); setTimeout(resumeDraft, 0); }
 
 /* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v18: схема тела у упражнения (раскрывается по кнопке, точки остаются) ═══════════ */
+/* левая половина фигуры, правая отражается; [id, вид(f/b), svg-фигура] */
+
+var MUS_PARTS = {
+  'грудь': ['chest', 'uchest'], 'верх груди': ['uchest'], 'передняя дельта': ['fdelt'], 'средняя дельта': ['sdelt'], 'задняя дельта': ['rdelt'],
+  'бицепс': ['biceps'], 'плечевая мышца': ['biceps'], 'плечелучевая': ['forearm'], 'предплечья': ['forearm'], 'трицепс': ['triceps'],
+  'пресс': ['abs'], 'косые': ['obl'], 'сгибатели бедра': ['hipf'], 'квадрицепс': ['quad'], 'приводящие': ['add'],
+  'икры': ['calf', 'shin'], 'трапеция': ['traps'], 'широчайшие': ['lats'], 'большая круглая': ['teres'], 'середина спины': ['rhomb'],
+  'разгибатели спины': ['erect'], 'ягодицы': ['glute'], 'средняя ягодичная': ['gmed'], 'бицепс бедра': ['ham']
+};
+
+function musLine(name, tech) {
+  var m = musFor(name, tech); if (!m) return '';
+  var dots = m.map(function (x) { return '<span class="mu l' + x[1] + '">' + esc(x[0]) + '<i>' + '●●●'.slice(0, x[1]) + '<s>' + '●●●'.slice(x[1]) + '</s></i></span>'; }).join('');
+  return '<details class="musd"><summary class="musl">' + dots + '<span class="bodybtn">схема</span></summary>' + bodySvg(m) +
+    '<div class="bodylg"><span><b class="l3"></b>основная</span><span><b class="l2"></b>помогает</span><span><b class="l1"></b>немного</span></div></details>';
+}
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v19: личные рекорды одним списком ═══════════ */
+function recordsBlock(A) {
+  var rows = Object.keys(A.series).map(function (k) {
+    var ser = A.series[k], best = null;
+    ser.points.forEach(function (p) {
+      (p.sets || []).forEach(function (x) {
+        var w = +x.weight || 0, r = +x.reps || 0;
+        if (!best || w > best.w || (w === best.w && r > best.r)) best = { w: w, r: r, date: p.date };
+      });
+    });
+    return best ? { name: ser.name, w: best.w, r: best.r, date: best.date } : null;
+  }).filter(Boolean).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  if (!rows.length) return '';
+  var row = function (x) { return '<div class="recrow"><div class="grow"><div>' + esc(x.name) + '</div><div class="muted tiny">' + dShort(x.date) + '</div></div><b>' + (x.w > 0 ? kg(x.w) + ' кг × ' + x.r : x.r + ' повт.') + '</b></div>'; };
+  var h = '<section class="sec"><div class="sec-head"><h2>Личные рекорды</h2></div><div class="list rec" style="border-top:0">' + rows.slice(0, 6).map(row).join('') + '</div>';
+  if (rows.length > 6) h += '<details class="recmore"><summary class="link small">Показать все (' + rows.length + ')</summary><div class="list rec" style="border-top:0">' + rows.slice(6).map(row).join('') + '</div></details>';
+  return h + '<p class="muted tiny" style="margin-top:8px">Самый тяжелый подход в каждом упражнении за все время.</p></section>';
+}
+
+function statsViewInner (d, A) {
+  var h = statsViewInnerV19(d, A), k = h.indexOf('<section class="sec"><div class="sec-head"><h2>Сила за месяц');
+  return k < 0 ? h : h.slice(0, k) + recordsBlock(A) + h.slice(k);
+}
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v20: короткая регистрация, замеры и анкета без лишнего ═══════════ */
+
+function welcomeViewV21 () {
+  var o = S.onb, p = o.p || (o.p = {});
+  if (o.nick === undefined) o.nick = S.data.client.nick || '';
+  if (o.pw === undefined) o.pw = 0;
+  if (o.src === undefined) o.src = S.data.client.referred ? 'Посоветовал друг' : '';
+  if (o.w === undefined) o.w = '';
+  var pwBtns = [1, 2, 3, 4, 5, 6].map(function (n) { return '<button type="button" class="' + (o.pw === n ? 'on' : '') + '" data-a="onbPw" data-v="' + n + '">' + n + '</button>'; }).join('');
+  var other = o.src && SOURCES.indexOf(o.src) < 0;
+  var src = '<div class="f"><span>Откуда узнал о дневнике</span><div class="chips2">' + SOURCES.concat(['Другое']).map(function (x) {
+      var on = x === 'Другое' ? (other || o.srcOther) : o.src === x;
+      return '<button type="button" class="' + (on ? 'on' : '') + '" data-a="onbSrc" data-v="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' +
+    (other || o.srcOther ? '<input class="in" style="margin-top:8px" maxlength="60" data-c="onbSrcText" value="' + esc(other ? o.src : '') + '" placeholder="Напиши, откуда">' : '') + '</div>';
+  var age = ageOf(p.birthDate), exp = /^\d{4}-\d{2}$/.test(p.experience || '') ? p.experience : '';
+  var yrs = [['Меньше года', 0], ['1 год', 1], ['2 года', 2], ['3 года', 3], ['5 лет', 5], ['10+', 10]];
+  var more = '<details class="onbmore"' + (o.moreOpen ? ' open' : '') + '><summary data-a="onbMore">Еще о себе <span class="muted">· по желанию</span></summary><div class="stack" style="margin-top:14px">' +
+    '<label class="f"><span>Дата рождения</span><input class="in" type="date" max="' + today() + '" min="1920-01-01" value="' + esc(p.birthDate || '') + '" data-c="onbProfField" data-k="birthDate"></label>' +
+    (age !== null ? '<p class="muted tiny" style="margin-top:-6px">' + age + ' ' + plural(age, 'год', 'года', 'лет') + '</p>' : '') +
+    '<div class="f"><span>Сколько тренируешься</span><div class="chips2">' + yrs.map(function (y) {
+      var ym = ymAdd(today().slice(0, 7), -Math.max(y[1] * 12, 6));
+      return '<button type="button" class="' + (exp === ym ? 'on' : '') + '" data-a="expYears" data-src="onbProf" data-v="' + y[1] + '">' + y[0] + '</button>'; }).join('') + '</div></div>' +
+    '<label class="f"><span>Главная цель <span class="muted">· своими словами</span></span><textarea class="in" rows="2" maxlength="160" data-c="onbProfField" data-k="goal" placeholder="Например: минус 5 кг и плюс сила в жиме">' + esc(pLabel(P_GOAL, p.goal) || p.goal || '') + '</textarea></label>' +
+    src + '</div></details>';
+  return '<div class="onb">' +
+    '<div><h1 class="h-hero">Привет!</h1><p class="hero-sub">Пара вопросов, и можно тренироваться.</p></div>' +
+    '<label class="f"><span>Как тебя зовут</span><input class="in" maxlength="40" data-c="onbNick" value="' + esc(o.nick) + '" placeholder="Имя" autocomplete="name"></label>' +
+    '<div class="f"><span>Сколько раз в неделю тренируешься</span><div class="chips2 pwpick">' + pwBtns + '</div></div>' +
+    '<div class="grid2"><label class="f"><span>Рост, см</span><input class="in" inputmode="numeric" maxlength="3" value="' + esc(p.height || '') + '" placeholder="178" data-c="onbProfField" data-k="height"></label>' +
+    '<label class="f"><span>Вес, кг</span><input class="in" inputmode="decimal" maxlength="6" value="' + esc(o.w) + '" placeholder="75" data-c="onbW"></label></div>' +
+    '<div class="f"><span>Пол</span>' + chipsPick(P_SEX, p.sex, 'onbProf', 'sex') + '</div>' +
+    more + consentBlock(o.consent, 'onbConsent') +
+    '<div class="foot"><button class="btn primary grow" data-a="onbDone"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'Сохраняю…' : 'Начать') + '</button></div>' +
+    '<p class="muted small" style="text-align:center">Тему, напоминания и звуки можно настроить потом: кружок справа вверху.</p></div>';
+}
+CHG.onbW = function (el) { S.onb.w = el.value; };
+ACT.onbMore = function (el, e) { if (e) e.preventDefault(); S.onb.moreOpen = !S.onb.moreOpen; S.still = true; render(); };
+var onbDoneV20 = ACT.onbDone;
+ACT.onbDone = function () {
+  var o = S.onb;
+  var inp = document.querySelector('[data-c="onbNick"]'); if (inp) o.nick = inp.value.replace(/\s+/g, ' ').trim().slice(0, 40);
+  var t = document.querySelector('[data-c="onbSrcText"]'); if (t) o.src = t.value.replace(/\s+/g, ' ').trim().slice(0, 60);
+  if (!o.nick) { toast('Напиши, как тебя зовут', true); return; }
+  if (!o.pw) { toast('Выбери, сколько раз в неделю тренируешься', true); return; }
+  if (!o.consent) { toast('Отметь согласие на обработку данных', true); return; }
+  if (o.p.height && (+o.p.height * (isIn() ? IN_K : 1) < 100 || +o.p.height * (isIn() ? IN_K : 1) > 230)) { toast('Проверь рост', true); return; }
+  var w = num(o.w);
+  if (o.w && (w / (isLb() ? LB_K : 1) < 30 || w / (isLb() ? LB_K : 1) > 300)) { toast('Проверь вес', true); return; }
+  if (!(w > 0)) return onbDoneV20();
+  S.busy = true; render();
+  api('clientSaveMeasure', S.token, { date: today(), weight: w }).catch(function () {}).then(function () { S.busy = false; onbDoneV20(); });
+};
+
+/* замеры: на виду только вес, остальное под кнопкой */
+
+function measureView () {
+  var h = measureViewV20(), M = S.meas;
+  var i = h.indexOf('<div class="grid2">'), j = h.indexOf('<p class="muted tiny">Талия:');
+  if (i < 0 || j < 0) return h;
+  var w = MEAS[0];
+  var rest = MEAS.slice(1).some(function (m) { return String(M[m[0]] || '').trim(); }) || (M.custom || []).length;
+  var cell = function (m) { return '<label class="f"><span>' + m[1] + '</span><div class="unit" data-u="' + m[2] + '"><input class="in" inputmode="decimal" data-b="meas:' + m[0] + '" value="' + esc(M[m[0]]) + '" placeholder="' + esc(M['ph_' + m[0]] || '') + '"></div></label>'; };
+  var tail = h.slice(i, j).replace(/^<div class="grid2">[\s\S]*?<\/div><\/label><\/div>(?=<div><p class="muted small" style="margin-bottom:8px">Свои замеры)/, '');
+  var mid = cell(w) + '<details class="onbmore"' + (rest || S.measMore ? ' open' : '') + '><summary data-a="measMore">Обхваты <span class="muted">· талия, грудь, руки</span></summary><div class="stack" style="margin-top:14px"><div class="grid2">' +
+    MEAS.slice(1).map(cell).join('') + '</div>' + tail + h.slice(j, h.indexOf('</p>', j) + 4) + '</div></details>';
+  return h.slice(0, i) + mid + h.slice(h.indexOf('</p>', j) + 4);
+}
+ACT.measMore = function (el, e) { if (e) e.preventDefault(); S.measMore = !S.measMore; S.still = true; render(); };
+
+/* анкета тренеру: главное сверху, остальное по желанию */
+
+function intakeView () {
+  var h = intakeViewV20();
+  var key = ['goal', 'where', 'days', 'health'];
+  var blocks = {}, re = /<label class="f"><span>[^<]*<\/span><textarea class="in" rows="2" maxlength="1500" data-b="ik:(\w+)"[\s\S]*?<\/textarea><\/label>/g, m;
+  while ((m = re.exec(h))) blocks[m[1]] = m[0];
+  var inj = h.match(/<div class="f"><span class="flabel">Травмы и операции[\s\S]*?(?=<label class="f"><span>Здоровье)/);
+  var phone = h.match(/<div class="f"><span class="flabel">Телефон[\s\S]*?<\/div>(?=<\/div><div class="sec">)/);
+  if (!inj || !phone || IK.some(function (q) { return !blocks[q[0]]; })) return h;
+  var top = key.map(function (k) { return blocks[k]; }).join('') + inj[0];
+  var restK = IK.map(function (q) { return q[0]; }).filter(function (k) { return key.indexOf(k) < 0; });
+  var filled = restK.some(function (k) { return String(S.ik[k] || '').trim(); });
+  var more = '<details class="onbmore"' + (filled || S.ikMore ? ' open' : '') + '><summary data-a="ikMore">Еще вопросы <span class="muted">· по желанию</span></summary><div class="stack" style="margin-top:14px">' +
+    restK.map(function (k) { return blocks[k]; }).join('') + phone[0] + '</div></details>';
+  var a = h.indexOf('<div class="stack sec" style="margin-top:18px">') + '<div class="stack sec" style="margin-top:18px">'.length;
+  var b = h.indexOf('</div><div class="sec"><button class="btn primary block" data-a="intakeSave"');
+  return h.slice(0, a) + top + more + h.slice(b);
+}
+ACT.ikMore = function (el, e) { if (e) e.preventDefault(); S.ikMore = !S.ikMore; S.still = true; render(); };
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v21: фунты, футы и дюймы (на сервере всегда кг и см) ═══════════ */
+var LB_K = 2.20462, IN_K = 2.54;
+function uW() { var v = store.get('mt_uw'); if (!v && store.get('mt_units') === 'imp') v = 'lb'; return v === 'lb' ? 'lb' : 'kg'; }
+function uL() { var v = store.get('mt_ul'); if (!v && store.get('mt_units') === 'imp') v = 'in'; return v === 'in' ? 'in' : 'cm'; }
+function isLb() { return S.mode === 'client' && uW() === 'lb'; }
+function isIn() { return S.mode === 'client' && uL() === 'in'; }
+function isImp() { return isLb() || isIn(); }
+function unitsNow() { return (isLb() ? 'lb' : 'kg') + '-' + (isIn() ? 'in' : 'cm'); }
+function uParse(u) { u = u === 'imp' ? 'lb-in' : u === 'met' || !u ? 'kg-cm' : u; var p = String(u).split('-'); return { w: p[0] === 'lb' ? 'lb' : 'kg', l: p[1] === 'in' ? 'in' : 'cm' }; }
+function uR1(x) { return Math.round(x * 10) / 10; }
+function uNum(v, f) { var n = num(v); return n > 0 ? uR1(n * f) : v; }
+function uStr(s, f) {
+  if (!s) return s;
+  return String(s).replace(/\d+(?:[.,]\d+)?/g, function (m) { var n = parseFloat(m.replace(',', '.')); return String(f > 1 ? Math.round(n * f) : uR1(n * f)).replace('.', ','); })
+    .replace(f > 1 ? /кг/g : /lb/g, f > 1 ? 'lb' : 'кг');
+}
+function uTarget(t, f) { if (t && (t.kind === 'weight' || t.kind === 'lift' || t.exercise)) { t.value = uNum(t.value, f); if (t.startValue !== undefined && t.startValue !== '') t.startValue = uNum(t.startValue, f); } }
+/* перевод всех данных дневника в нужные единицы, по месту */
+function convData(d, to) {
+  if (!d || !d.client) return d;
+  var F = uParse(d.__u), T = uParse(to); if (F.w === T.w && F.l === T.l) { d.__u = to; return d; }
+  var m = F.w === T.w ? 1 : T.w === 'lb' ? LB_K : 1 / LB_K, l = F.l === T.l ? 1 : T.l === 'in' ? 1 / IN_K : IN_K;
+  (d.sets || []).forEach(function (s) { if (s.weight > 0) s.weight = uNum(s.weight, m); });
+  (d.sessions || []).forEach(function (s) { if (s.bodyWeight) s.bodyWeight = uNum(s.bodyWeight, m); });
+  (d.checkins || []).forEach(function (c) { if (c.weight) c.weight = uNum(c.weight, m); });
+  (d.measures || []).forEach(function (x) {
+    Object.keys(x).forEach(function (k) { if (k === 'date' || k === 'custom' || k === 'id') return; if (num(x[k]) > 0) x[k] = uNum(x[k], k === 'weight' ? m : l); });
+    (x.custom || []).forEach(function (c) { c.v = uNum(c.v, l); });
+  });
+  var p = d.client.profile; if (p && p.height) p.height = String(uNum(p.height, l));
+  uTarget(d.client.target, m); if (p) uTarget(p.target, m);
+  (d.plan || []).forEach(function (day) { (day.exercises || []).forEach(function (x) { x.weight = uStr(x.weight, m); x.step = uStr(x.step, m); }); });
+  d.__u = to; return d;
+}
+/* то, что уходит на сервер, обратно в кг и см */
+function toMetricArgs(fn, a) {
+  var x = a[2]; if (!x || typeof x !== 'object') return a;
+  x = JSON.parse(JSON.stringify(x)); var m = isLb() ? 1 / LB_K : 1, l = isIn() ? IN_K : 1;
+  if (fn === 'clientSaveSession') { (x.sets || []).forEach(function (s) { if (num(s.weight) > 0) s.weight = Math.round(num(s.weight) * m * 100) / 100; }); if (num(x.bodyWeight) > 0) x.bodyWeight = String(Math.round(num(x.bodyWeight) * m * 100) / 100); }
+  else if (fn === 'clientSaveMeasure') { Object.keys(x).forEach(function (k) { if (k === 'date' || k === 'custom') return; if (num(x[k]) > 0) x[k] = Math.round(num(x[k]) * (k === 'weight' ? m : l) * 10) / 10; }); (x.custom || []).forEach(function (c) { c.v = Math.round(num(c.v) * l * 10) / 10; }); }
+  else if (fn === 'clientSaveCheckin') { if (num(x.weight) > 0) x.weight = String(Math.round(num(x.weight) * m * 100) / 100); }
+  else if (fn === 'clientSaveProfile') {
+    if (num(x.height) > 0) x.height = String(Math.round(num(x.height) * l));
+    if (x.target) { x.target = Object.assign({}, x.target); ['value', 'startValue'].forEach(function (k) { if (num(x.target[k]) > 0) x.target[k] = Math.round(num(x.target[k]) * m * 100) / 100; }); }
+  } else return a;
+  a = a.slice(); a[2] = x; return a;
+}
+
+function apiV27 (fn) {
+  var a = Array.prototype.slice.call(arguments), imp = isImp();
+  if (imp && /^client/.test(fn)) a = toMetricArgs(fn, a);
+  var p = apiV21.apply(null, a);
+  return imp ? p.then(function (d) { if (d && d.client && S.mode === 'client') convData(d, unitsNow()); return d; }) : p;
+}
+
+function setDataV23 (d) {
+  if (S.mode === 'client' && d && d.client) {
+    var su = d.client.settings && d.client.settings.units;
+    if (su && !store.get('mt_uw') && !store.get('mt_ul') && !store.get('mt_units')) { var U = uParse(su); store.set('mt_uw', U.w); store.set('mt_ul', U.l); }
+    convData(d, unitsNow());
+  }
+  setDataV21(d);
+}
+/* подписи: кг → lb, см → in */
+function impTextV26(s) {
+  s = String(s);
+  if (isLb()) s = s.replace(/(\d)([\s ]?)кг(?![а-яё])/g, '$1$2lb').replace(/, кг(?![а-яё])/g, ', lb').replace(/(^|[\s(])кг(?![а-яё])/g, '$1lb').replace(/(^|[^А-ЯЁа-яё])КГ(?![А-ЯЁ])/g, '$1LB').replace(/(\d) т(?![а-яё])/g, '$1k lb');
+  if (isIn()) s = s.replace(/(\d)([\s ])см(?![а-яё])/g, '$1$2in').replace(/, см(?![а-яё])/g, ', in');
+  return s;
+}
+function impDomV26(root) {
+  if (!isImp() || !root) return;
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+  while ((n = w.nextNode())) { if (/кг|КГ|см|\d т/.test(n.nodeValue)) { var v = impText(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } }
+  if (isLb()) root.querySelectorAll('[data-u="кг"]').forEach(function (e) { e.setAttribute('data-u', 'lb'); });
+  if (isIn()) root.querySelectorAll('[data-u="см"]').forEach(function (e) { e.setAttribute('data-u', 'in'); });
+  root.querySelectorAll('[placeholder*="кг"],[placeholder*="см"]').forEach(function (e) { e.placeholder = impText(e.placeholder); });
+}
+
+function renderV24 () { renderV21(); impDom(app); }
+
+function toastV26 (msg, isErr) { return toastV21(isImp() ? impText(msg) : msg, isErr); }
+/* рост: футы и дюймы двумя полями */
+function htText(h) { if (!isIn()) return kg(h) + ' см'; var i = Math.round(+h), ft = Math.floor(i / 12); return ft + '′' + (i - ft * 12) + '″'; }
+function htImpInputs(val, chg) {
+  var i = Math.round(num(val)) || 0, ft = i ? Math.floor(i / 12) : '', inch = i ? i - ft * 12 : '';
+  return '<div class="f"><span>Рост, фут и дюйм</span><div class="row" style="gap:8px"><div class="unit grow" data-u="ft"><input class="in" inputmode="numeric" maxlength="1" value="' + ft + '" placeholder="5" data-c="htImp" data-p="ft" data-src="' + chg + '"></div>' +
+    '<div class="unit grow" data-u="in"><input class="in" inputmode="numeric" maxlength="2" value="' + inch + '" placeholder="10" data-c="htImp" data-p="in" data-src="' + chg + '"></div></div></div>';
+}
+CHG.htImp = function (el) {
+  var box = el.closest('.f'), ft = num(box.querySelector('[data-p="ft"]').value) || 0, i = num(box.querySelector('[data-p="in"]').value) || 0;
+  if (i > 11) { i = 11; box.querySelector('[data-p="in"]').value = '11'; }
+  var tot = ft * 12 + i, fn = CHG[el.dataset.src] || ACT[el.dataset.src];
+  if (fn && tot > 0) fn({ value: String(tot), dataset: { k: 'height' }, tagName: 'INPUT' });
+};
+function swapHeightInput(h, chg) {
+  if (!isIn()) return h;
+  var re = new RegExp('<label class="f"><span>Рост, см</span><input[^>]*data-c="' + chg + '" data-k="height"[^>]*></label>');
+  var m = h.match(re); if (!m) return h;
+  var v = (m[0].match(/value="([^"]*)"/) || [])[1] || '';
+  return h.replace(m[0], htImpInputs(v, chg));
+}
+
+function profileFields (p, act, chg) { return swapHeightInput(profileFieldsV21(p, act, chg), chg); }
+
+function welcomeViewV22 () { return swapHeightInput(welcomeViewV21(), 'onbProfField').replace('<span>Вес, кг</span>', isLb() ? '<span>Вес, lb</span>' : '<span>Вес, кг</span>').replace('placeholder="75" data-c="onbW"', isLb() ? 'placeholder="165" data-c="onbW"' : 'placeholder="75" data-c="onbW"'); }
+/* выбор в настройках */
+
+function settingsViewV26 () {
+  var h = settingsViewV21();
+  var sec = '<section class="sec"><div class="sec-head"><h3>Единицы</h3></div>' +
+    '<div class="f"><span>Вес</span>' + chipRow([['kg', 'Килограммы, кг'], ['lb', 'Фунты, lb']], uW(), 'setUnitW') + '</div>' +
+    '<div class="f" style="margin-top:12px"><span>Рост и обхваты</span>' + chipRow([['cm', 'Сантиметры'], ['in', 'Футы и дюймы']], uL(), 'setUnitL') + '</div>' +
+    '<p class="muted small" style="margin-top:8px">Все прошлые записи пересчитаются сами.</p>' +
+    '<div class="f" style="margin-top:12px"><span>Фигура на схеме мышц</span>' + chipRow([['auto', 'По полу'], ['m', 'Мужская'], ['f', 'Женская']], store.get('mt_fig') || 'auto', 'setFig') + '</div></section>';
+  var i = h.indexOf('<section class="sec"><div class="sec-head"><h3>Оформление</h3>');
+  return i < 0 ? h + sec : h.slice(0, i) + sec + h.slice(i);
+}
+function unitSet(kind, v) {
+  if (S.log) { toast('Сначала заверши тренировку', true); return false; }
+  store.set(kind === 'w' ? 'mt_uw' : 'mt_ul', v); store.set('mt_units', '');
+  saveSetting({ units: unitsNow() }, true);
+  if (S.data) setData(S.data);
+  return true;
+}
+ACT.setUnitW = function (el) { var v = el.dataset.v === 'lb' ? 'lb' : 'kg'; if (v === uW()) return; if (unitSet('w', v)) { S.still = true; render(); toast(v === 'lb' ? 'Вес теперь в фунтах' : 'Вес теперь в килограммах'); } };
+ACT.setUnitL = function (el) { var v = el.dataset.v === 'in' ? 'in' : 'cm'; if (v === uL()) return; if (unitSet('l', v)) { S.still = true; render(); toast(v === 'in' ? 'Рост и обхваты теперь в дюймах' : 'Рост и обхваты теперь в сантиметрах'); } };
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v22: регистрация в два шага, остальное по одному вопросу на главном ═══════════ */
+var LANGS = [['ru', 'Русский'], ['sr', 'Srpski'], ['en', 'English']];
+function langNow() { var l = store.get('mt_lang'); return l === 'en' || l === 'sr' ? l : 'ru'; }
+function chipRow(list, cur, act) { return '<div class="chips2">' + list.map(function (x) { return '<button type="button" class="' + (cur === x[0] ? 'on' : '') + '" data-a="' + act + '" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>'; }
+var UNITS = [['met', 'кг и см'], ['imp', 'lb, ft и in']];
+
+function welcomeView () {
+  var o = S.onb;
+  if (o.nick === undefined) o.nick = S.data.client.nick || '';
+  if (o.step === 1) return onbExtraView();
+  return '<div class="onb">' +
+    '<div><h1 class="h-hero">Привет!</h1><p class="hero-sub">Пара вопросов, и можно тренироваться.</p></div>' +
+    '<div class="f"><span>Язык</span>' + chipRow(LANGS, langNow(), 'onbLang') + '</div>' +
+    '<div class="f"><span>Вес</span>' + chipRow([['kg', 'кг'], ['lb', 'фунты, lb']], uW(), 'onbUnitW') + '</div>' +
+    '<div class="f"><span>Рост и обхваты</span>' + chipRow([['cm', 'см'], ['in', 'футы и дюймы']], uL(), 'onbUnitL') + '</div>' +
+    '<label class="f"><span>Как тебя зовут</span><input class="in" maxlength="40" data-c="onbNick" value="' + esc(o.nick) + '" placeholder="Имя" autocomplete="name"></label>' +
+    consentBlock(o.consent, 'onbConsent') +
+    '<div class="foot"><button class="btn primary grow" data-a="onbStep2">Дальше</button></div></div>';
+}
+function onbExtraView() {
+  var o = S.onb, p = o.p || (o.p = {});
+  var h = '<div class="onb"><div><h1 class="h-hero">Еще пара вопросов</h1><p class="hero-sub">По желанию, займет минуту. Так дневник и тренер лучше подстроятся под тебя.</p></div>';
+  if (!o.extra) return h + '<div class="stack"><button class="btn primary block" data-a="onbExtra">Ответить</button><button class="btn block" data-a="onbDone"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'Сохраняю…' : 'Позже') + '</button></div></div>';
+  var pw = [1, 2, 3, 4, 5, 6].map(function (n) { return '<button type="button" class="' + (o.pw === n ? 'on' : '') + '" data-a="onbPw" data-v="' + n + '">' + n + '</button>'; }).join('');
+  return h + '<label class="f"><span>Главная цель <span class="muted">· своими словами</span></span><textarea class="in" rows="2" maxlength="160" data-c="onbProfField" data-k="goal" placeholder="Например: минус 5 кг и сильнее в жиме">' + esc(p.goal || '') + '</textarea></label>' +
+    '<label class="f"><span>Травмы или что-то болит <span class="muted">· если есть</span></span><textarea class="in" rows="2" maxlength="300" data-c="onbInj" placeholder="Например: болит правое колено в приседе">' + esc(o.inj || '') + '</textarea></label>' +
+    '<div class="f"><span>Сколько раз в неделю тренируешься</span><div class="chips2 pwpick">' + pw + '</div></div>' +
+    '<div class="f"><span>В какие дни <span class="muted">· для напоминаний</span></span>' + daysPick((o.s.days || []), 'onbDay') + '</div>' +
+    '<div class="foot"><button class="btn primary grow" data-a="onbDone"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'Сохраняю…' : 'Готово') + '</button></div></div>';
+}
+ACT.onbLang = function (el) { store.set('mt_lang', el.dataset.v); S.onb.s.lang = el.dataset.v; S.still = true; render(); };
+ACT.onbUnitW = function (el) { store.set('mt_uw', el.dataset.v === 'lb' ? 'lb' : 'kg'); store.set('mt_units', ''); S.onb.s.units = unitsNow(); convData(S.data, unitsNow()); S.still = true; render(); };
+ACT.onbUnitL = function (el) { store.set('mt_ul', el.dataset.v === 'in' ? 'in' : 'cm'); store.set('mt_units', ''); S.onb.s.units = unitsNow(); convData(S.data, unitsNow()); S.still = true; render(); };
+ACT.onbExtra = function () { S.onb.extra = true; render(); window.scrollTo(0, 0); };
+CHG.onbInj = function (el) { S.onb.inj = el.value; };
+ACT.onbStep2 = function () {
+  var o = S.onb, inp = document.querySelector('[data-c="onbNick"]');
+  if (inp) o.nick = inp.value.replace(/\s+/g, ' ').trim().slice(0, 40);
+  if (!o.nick) { toast('Напиши, как тебя зовут', true); return; }
+  if (!o.consent) { toast('Отметь согласие на обработку данных', true); return; }
+  o.s.lang = langNow(); o.s.units = unitsNow(); o.step = 1; render(); window.scrollTo(0, 0);
+};
+ACT.onbDone = function () {
+  var o = S.onb, t = document.querySelector('[data-c="onbInj"]'); if (t) o.inj = t.value;
+  var g = document.querySelector('[data-k="goal"]'); if (g) o.p.goal = g.value.trim();
+  if (!o.nick || !o.consent) { o.step = 0; render(); return; }
+  store.set('mt_seen', today());
+  var inj = String(o.inj || '').replace(/\s+/g, ' ').trim();
+  if (!inj) return onbDoneV20();
+  S.busy = true; render();
+  api('clientSaveInjury', S.token, { area: '', what: inj, status: 'active', since: today().slice(0, 7) }).catch(function () {}).then(function () { S.busy = false; onbDoneV20(); });
+};
+
+/* главная: по одному вопросу, не чаще раза в три дня после «Позже» */
+function nudgeItem(d) {
+  var p = d.client.profile || {};
+  if (!p.height || !(d.measures || []).some(function (m) { return num(m.weight) > 0; })) return 'body';
+  if (!p.goal) return 'goal';
+  if (!(d.injuries || []).length && !store.get('mt_inj_none')) return 'inj';
+  if (!p.sex) return 'sex';
+  if (!p.birthDate) return 'birth';
+  return '';
+}
+function nudgeCardV34() {
+  var d = S.data; if (S.mode !== 'client' || !d || !settings().onboarded) return '';
+  var seen = store.get('mt_seen'); if (!seen) { store.set('mt_seen', today()); seen = today(); }
+  if (!(d.sessions || []).length && seen >= today()) return '';
+  var off = store.get('mt_nudge_off'); if (off && off > today()) return '';
+  var k = nudgeItem(d); if (!k) return '';
+  var p = d.client.profile || {}, n = S.nd || (S.nd = {}), body = '', title = '';
+  if (k === 'body') {
+    title = 'Рост и вес';
+    body = '<div class="grid2">' + swapHeightInput('<label class="f"><span>Рост, см</span><input class="in" inputmode="numeric" maxlength="3" value="' + esc(n.height || p.height || '') + '" placeholder="178" data-c="ndField" data-k="height"></label>', 'ndField') +
+      '<label class="f"><span>Вес, кг</span><input class="in" inputmode="decimal" maxlength="6" value="' + esc(n.w || '') + '" placeholder="' + (isLb() ? '165' : '75') + '" data-c="ndField" data-k="w"></label></div>';
+  } else if (k === 'goal') {
+    title = 'Какая у тебя цель?';
+    body = '<textarea class="in" rows="2" maxlength="160" data-c="ndField" data-k="goal" placeholder="Например: минус 5 кг и сильнее в жиме">' + esc(n.goal || '') + '</textarea>';
+  } else if (k === 'inj') {
+    title = 'Есть травмы или что-то болит?';
+    body = '<textarea class="in" rows="2" maxlength="300" data-c="ndField" data-k="inj" placeholder="Например: болит правое колено в приседе">' + esc(n.inj || '') + '</textarea>';
+  } else if (k === 'sex') {
+    return '<section class="card nudge"><div class="nd-t">Твой пол</div><p class="muted small">Чтобы точнее считать нормы и подсказки</p>' + chipRow(P_SEX, '', 'ndSex') + '<button class="linkbtn muted small" data-a="ndLater">Позже</button></section>';
+  } else {
+    title = 'Дата рождения';
+    body = '<input class="in" type="date" max="' + today() + '" min="1920-01-01" value="' + esc(n.birth || '') + '" data-c="ndField" data-k="birth">';
+  }
+  return '<section class="card nudge"><div class="nd-t">' + title + '</div><p class="muted small">Один вопрос, чтобы дневник лучше подстроился под тебя</p>' + body +
+    '<div class="row" style="gap:8px;margin-top:12px">' + (k === 'inj' ? '<button class="btn" data-a="ndNoInj">Нет, все ок</button>' : '') +
+    '<button class="btn primary grow" data-a="ndSave" data-k="' + k + '"' + (S.busy ? ' disabled' : '') + '>Сохранить</button></div><button class="linkbtn muted small" data-a="ndLater">Позже</button></section>';
+}
+CHG.ndField = function (el) { (S.nd || (S.nd = {}))[el.dataset.k] = el.value; };
+ACT.ndLater = function () { store.set('mt_nudge_off', addDays(today(), 3)); S.still = true; render(); };
+ACT.ndNoInj = function () { store.set('mt_inj_none', 1); S.still = true; render(); toast('Отлично'); };
+ACT.ndSex = function (el) { busyRun(api('clientSaveProfile', S.token, { sex: el.dataset.v }), function (d) { setData(d); toast('Сохранено'); }); };
+ACT.ndSave = function (el) {
+  document.querySelectorAll('.nudge [data-c="ndField"]').forEach(function (x) { S.nd[x.dataset.k] = x.value; });
+  var k = el.dataset.k, n = S.nd || {}, p;
+  if (k === 'body') {
+    var h = num(n.height), w = num(n.w), hk = isIn() ? h * IN_K : h, wk = isLb() ? w / LB_K : w;
+    if (!h && !w) { toast('Впиши рост или вес', true); return; }
+    if (h && (hk < 100 || hk > 230)) { toast('Проверь рост', true); return; }
+    if (w && (wk < 30 || wk > 300)) { toast('Проверь вес', true); return; }
+    p = Promise.resolve();
+    if (h) p = p.then(function () { return api('clientSaveProfile', S.token, { height: String(h) }); });
+    if (w) p = p.then(function () { return api('clientSaveMeasure', S.token, { date: today(), weight: w }); });
+  } else if (k === 'goal') { if (!String(n.goal || '').trim()) { toast('Напиши цель', true); return; } p = api('clientSaveProfile', S.token, { goal: n.goal.trim() }); }
+  else if (k === 'inj') { if (!String(n.inj || '').trim()) { toast('Опиши, что болит, или нажми «Нет, все ок»', true); return; } p = api('clientSaveInjury', S.token, { area: '', what: n.inj.trim(), status: 'active', since: today().slice(0, 7) }); }
+  else { if (!n.birth) { toast('Выбери дату', true); return; } p = api('clientSaveProfile', S.token, { birthDate: n.birth }); }
+  busyRun(p, function (d) { if (d && d.client) setData(d); S.nd = {}; toast('Сохранено, спасибо'); });
+};
+
+function homeView () {
+  var h = homeViewV22(), c = nudgeCard(); if (!c) return h;
+  var i = h.search(/<(section|div) class="card/);
+  return i < 0 ? h + c : h.slice(0, i) + c + h.slice(i);
+}
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v23: незавершенная тренировка сама сохраняется через 6 часов, старт любого дня из плана ═══════════ */
+var DRAFT_TTL = 6 * 3600 * 1000;
+function staleDraft() {
+  var dr = store.get(draftKey());
+  if (!dr || dr.id || !dr.blocks || !logHasData(dr)) return null;
+  return Date.now() - (dr.savedAt || 0) > DRAFT_TTL ? dr : null;
+}
+function autoSaveDraft() {
+  if (S._autoSaving || S.mode !== 'client' || !S.data || (S.log && !S.log.restored)) return;
+  var L = staleDraft(); if (!L) return;
+  var sets = collectSets(L);
+  if (!sets.length) { store.del(draftKey()); return; }
+  if (S.log && S.log.restored) { S.log = null; if (S.view === 'log') S.view = 'home'; }
+  S._autoSaving = true; store.del(draftKey());
+  var ad = autoDur(L), dur = String(L.duration || '').trim() || (ad ? String(ad.min) : '');
+  var pa = L.painOn && String(L.painWhere || '').trim() ? [String(L.painWhere).trim()] : (L.painOn ? (L.painAreas || []) : []);
+  var payload = { id: null, date: L.date, day: L.day, duration: dur, bodyWeight: String(L.bodyWeight || '').replace(',', '.'), rpe: L.rpe, sleep: L.sleep, energy: L.energy, feelAfter: L.feelAfter, painAreas: pa, pain: L.painOn ? (L.pain || (pa.length ? '' : 'да')) : '', comment: L.comment, sets: sets };
+  var n = {}; sets.forEach(function (s) { n[s.exercise] = 1; });
+  api('clientSaveSession', S.token, payload).then(function (d) {
+    S._autoSaving = false; setData(d); render();
+    toast('Сохранил незаконченную тренировку за ' + dLong(L.date) + ': ' + Object.keys(n).length + ' упр. Можно изменить в истории');
+  }).catch(function () { S._autoSaving = false; store.set(draftKey(), L); });
+}
+
+function setDataV26 (d) { setDataV23(d); setTimeout(autoSaveDraft, 0); }
+var startLogV23 = ACT.startLog;
+ACT.startLog = function (el) { if (staleDraft()) autoSaveDraft(); startLogV23(el); };
+/* старт любого дня из плана */
+ACT.startDay = function (el) {
+  var dr = store.get(draftKey());
+  if (dr && !dr.id && dr.blocks && logHasData(dr) && !staleDraft()) { toast('Сначала закончи начатую тренировку'); return ACT.startLog(); }
+  if (staleDraft()) autoSaveDraft();
+  var L = newLog(), day = dayOf(S.data, el.dataset.v);
+  L.day = el.dataset.v; L.blocks = blocksForDay(day, null);
+  S.log = L; S.view = 'log'; render(); window.scrollTo(0, 0);
+};
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v24: плавность. Экраны проявляются, карточки плавно растут и сжимаются, выбранное мягко «пружинит» ═══════════ */
+var MO_EASE = 'cubic-bezier(.4,0,.2,1)', MO_SPRING = 'cubic-bezier(.34,1.45,.64,1)', MO_DUR = 320;
+var moReduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var moTap = 0;
+document.addEventListener('click', function () { moTap = Date.now(); }, true);
+document.addEventListener('change', function () { moTap = Date.now(); }, true);
+
+function moOnKeys(root) {
+  var s = {};
+  root.querySelectorAll('.on, [aria-pressed="true"]').forEach(function (el) { s[(el.dataset.a || '') + ':' + (el.dataset.v || el.dataset.i || el.textContent.slice(0, 12))] = 1; });
+  return s;
+}
+
+function render () {
+  var active = !moReduce && Date.now() - moTap < 700 && app && app.firstChild;
+  var view = S.view, prevView = S._moView, before = null, onB = null;
+  if (active && view === prevView) {
+    before = {}; var m = moKeys(app); Object.keys(m).forEach(function (k) { before[k] = m[k].getBoundingClientRect().height; });
+    onB = moOnKeys(app);
+  }
+  renderV24();
+  S._moView = S.view;
+  if (!active) return;
+  if (S.view !== prevView) {
+    app.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: MO_DUR, easing: MO_EASE });
+    return;
+  }
+  var after = moKeys(app);
+  Object.keys(after).forEach(function (k) {
+    if (!(k in before)) return;
+    var el = after[k], h0 = before[k], h1 = el.getBoundingClientRect().height;
+    if (Math.abs(h1 - h0) < 3) return;
+    el.animate([{ height: h0 + 'px', overflow: 'hidden' }, { height: h1 + 'px', overflow: 'hidden' }], { duration: MO_DUR, easing: MO_EASE });
+    if (h1 > h0) {
+      var kids = el.children, last = kids[kids.length - 1];
+      if (last && last.getBoundingClientRect().top - el.getBoundingClientRect().top >= h0 - 4) last.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: MO_DUR, easing: MO_EASE });
+    }
+  });
+  app.querySelectorAll('.on, [aria-pressed="true"]').forEach(function (el) {
+    var k = (el.dataset.a || '') + ':' + (el.dataset.v || el.dataset.i || el.textContent.slice(0, 12));
+    if (onB && !onB[k]) el.animate([{ transform: 'scale(.9)', opacity: .6 }, { transform: 'scale(1)', opacity: 1 }], { duration: 360, easing: MO_SPRING });
+  });
+}
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v25: схема мышц на реалистичном силуэте (react-muscle-highlighter, MIT) ═══════════ */
+var BODY_SKIN = { head: 1, hands: 1, feet: 1, ankles: 1, knees: 1, neck: 1 };
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v26: языки (русский, English, Srpski). Перевод по словарю поверх готового экрана ═══════════ */
+var I18N = {"+ Добавить запись": ["+ Add entry", "+ Dodaj unos"], "+ Добавить травму или операцию": ["+ Add injury or surgery", "+ Dodaj povredu ili operaciju"], "+ Свой замер": ["+ Custom measurement", "+ Svoja mera"], "+ Упражнение": ["+ Exercise", "+ Vežba"], "+ подход": ["+ set", "+ serija"], "+ разминочный подход": ["+ warm-up set", "+ serija za zagrevanje"], "+{n} кг": ["+{n} kg", "+{n} kg"], ", дроп-сет, удалить.": [", drop set, delete.", ", drop set, obriši."], ", и он запишется как в прошлый раз.": [", and it will be logged like last time.", ", i upisaće se kao prošli put."], ", можно насовсем.": [", even permanently.", ", može i zauvek."], ": сколько повторов еще мог сделать, {n} значит до отказа.": [": how many more reps you could do, {n} means to failure.", ": koliko si još ponavljanja mogao, {n} znači do otkaza."], "by Адам Первый": ["by Adam First", "by Adam First"], "{n} × {n}–{n} · без отдыха": ["{n} × {n}–{n} · no rest", "{n} × {n}–{n} · bez odmora"], "{n} × {n}–{n} · отдых {n} мин": ["{n} × {n}–{n} · rest {n} min", "{n} × {n}–{n} · odmor {n} min"], "{n} × {n}–{n} · отдых {n} с": ["{n} × {n}–{n} · rest {n} s", "{n} × {n}–{n} · odmor {n} s"], "{n} × {n}–{n} · отдых {n}–{n} мин": ["{n} × {n}–{n} · rest {n}–{n} min", "{n} × {n}–{n} · odmor {n}–{n} min"], "{n} × {n}–{n} · отдых {n}–{n} с": ["{n} × {n}–{n} · rest {n}–{n} s", "{n} × {n}–{n} · odmor {n}–{n} s"], "{n} год": ["{n} year", "{n} godina"], "{n} года": ["{n} years", "{n} godine"], "{n} лет": ["{n} years", "{n} godina"], "{n} из {n}": ["{n} of {n}", "{n} od {n}"], "{n} из {n} на неделе": ["{n} of {n} this week", "{n} od {n} ove nedelje"], "{n} из {n} упр.": ["{n} of {n} ex.", "{n} od {n} vežbi"], "{n} кг × {n}": ["{n} kg × {n}", "{n} kg × {n}"], "{n} месяц": ["{n} month", "{n} mesec"], "{n} месяца": ["{n} months", "{n} meseca"], "{n} месяцев": ["{n} months", "{n} meseci"], "{n} мин": ["{n} min", "{n} min"], "{n} мин · {n} из {n} ✎": ["{n} min · {n} of {n} ✎", "{n} min · {n} od {n} ✎"], "{n} недели подряд в норме": ["{n} weeks in a row on target", "{n} nedelje zaredom u normi"], "{n} недель": ["{n} weeks", "{n} nedelja"], "{n} недель с отчетом": ["{n} weeks with a report", "{n} nedelja sa izveštajem"], "{n} получено": ["{n} earned", "{n} osvojeno"], "{n} разминка, {n} предел, больше никак": ["{n} warm-up, {n} max effort, nothing left", "{n} zagrevanje, {n} maksimum, više ne ide"], "{n} рекордов": ["{n} records", "{n} rekorda"], "{n} совсем без сил, {n} рвусь в бой": ["{n} totally drained, {n} ready to go", "{n} bez snage, {n} spreman za borbu"], "{n} т": ["{n} t", "{n} t"], "{n} тренировки по кругу · {n} упр.": ["{n} workouts in rotation · {n} ex.", "{n} treninga u krug · {n} vežbi"], "{n} тренировок": ["{n} workouts", "{n} treninga"], "{n} упр. · силовая": ["{n} ex. · strength", "{n} vežbi · snaga"], "{n} упр. · силовая ·": ["{n} ex. · strength ·", "{n} vežbi · snaga ·"], "{n} упражнений": ["{n} exercises", "{n} vežbi"], "{n} упражнений · {n} подходов": ["{n} exercises · {n} sets", "{n} vežbi · {n} serija"], "{n}ПМ": ["{n}RM", "{n}RM"], "{n}ПМ ≈ {n} кг": ["{n}RM ≈ {n} kg", "{n}RM ≈ {n} kg"], "{n}ПМ: расчетный максимум на {n} повтор по лучшему подходу. Изменение сравнивается с лучшим результатом до этого месяца.": ["{n}RM: estimated one-rep max from your best set. The change is compared with your best result before this month.", "{n}RM: procenjeni maksimum za {n} ponavljanje po najboljoj seriji. Promena se poredi sa najboljim rezultatom pre ovog meseca."], "«как в прошлом подходе»": ["“same as last set”", "„kao u prošloj seriji”"], "· если не нужна авто": ["· if you don't want auto", "· ako ne želiš auto"], "· записи не потеряются, даже если закрыть приложение": ["· nothing is lost, even if you close the app", "· ništa se ne gubi, čak i ako zatvoriš aplikaciju"], "· отдых после пары": ["· rest after the pair", "· odmor posle para"], "· по желанию": ["· optional", "· po želji"], "· по желанию, для связи": ["· optional, for contact", "· po želji, za kontakt"], "· своими словами": ["· in your own words", "· svojim rečima"], "· талия, грудь, руки": ["· waist, chest, arms", "· struk, grudi, ruke"], "· тяжесть, боль, сообщение тренеру": ["· effort, pain, message to coach", "· težina, bol, poruka treneru"], "· тяжесть, боль": ["· effort, pain", "· težina, bol"], "· для напоминаний": ["· for reminders", "· za podsetnike"], "· если есть": ["· if any", "· ako ima"], "АДАМ ПЕРВЫЙ": ["ADAM FIRST", "ADAM FIRST"], "Авто": ["Auto", "Auto"], "Адам": ["Adam", "Adam"], "Адам получит заявку и напишет тебе про оплату.": ["Adam will get your request and message you about payment.", "Adam će dobiti zahtev i pisaće ti o plaćanju."], "Анкета": ["Questionnaire", "Upitnik"], "Анкета для тренера": ["Questionnaire for the coach", "Upitnik za trenera"], "Бедро": ["Thigh", "Butina"], "Без боли": ["No pain", "Bez bola"], "Беспокоит": ["Bothering me", "Smeta"], "Бицепс": ["Biceps", "Biceps"], "Бицепс бедра": ["Hamstrings", "Zadnja loža"], "Боль": ["Pain", "Bol"], "Большая круглая": ["Teres major", "Veliki obli mišić"], "Была боль": ["Had pain", "Bilo je bola"], "Было раньше": ["Had before", "Bilo je ranije"], "В дневнике {n} дня · {n} тренировок": ["In the diary {n} days · {n} workouts", "U dnevniku {n} dana · {n} treninga"], "В дни тренировок": ["On training days", "Na dane treninga"], "Ведение оплачено до": ["Coaching paid until", "Vođenje plaćeno do"], "Вес в упражнении": ["Exercise weight", "Težina u vežbi"], "Вес тела": ["Body weight", "Telesna težina"], "Вес тела и обхваты": ["Body weight and measurements", "Težina i obimi"], "Вес тела на тренировке": ["Body weight at the workout", "Telesna težina na treningu"], "Вес тела, кг": ["Body weight, kg", "Telesna težina, kg"], "Вес, кг": ["Weight, kg", "Težina, kg"], "Вес, подход {n}": ["Weight, set {n}", "Težina, serija {n}"], "Вибрация": ["Vibration", "Vibracija"], "Внести": ["Log", "Unesi"], "Внести замеры": ["Log measurements", "Unesi mere"], "Внести тренировку задним числом": ["Log a past workout", "Unesi raniji trening"], "Во сколько присылать": ["When to send", "Kada slati"], "Возраст, рост, цель. {n} секунд.": ["Age, height, goal. {n} seconds.", "Godine, visina, cilj. {n} sekundi."], "Вопрос": ["Question", "Pitanje"], "Вопросы недели": ["Weekly questions", "Nedeljna pitanja"], "Впиши повторы, и подход засчитан: таймер отдыха стартует сам.": ["Enter reps and the set counts: the rest timer starts by itself.", "Upiši ponavljanja i serija se računa: tajmer odmora kreće sam."], "Время": ["Time", "Vreme"], "Время напоминаний": ["Reminder time", "Vreme podsetnika"], "Время считается от первого подхода. Начал раньше, поправь начало. Длительность при сохранении посчитается сама, ее можно поменять.": ["Time counts from the first set. Started earlier? Fix the start. Duration is calculated on save and can be changed.", "Vreme se računa od prve serije. Počeo si ranije? Ispravi početak. Trajanje se računa samo pri čuvanju i može se promeniti."], "Время тренировки": ["Workout time", "Vreme treninga"], "Все прошлые записи пересчитаются сами.": ["All past entries will be converted automatically.", "Svi raniji unosi preračunaće se sami."], "Вчера": ["Yesterday", "Juče"], "Где": ["Where", "Gde"], "Где будешь тренироваться": ["Where you will train", "Gde ćeš trenirati"], "Главная цель": ["Main goal", "Glavni cilj"], "Голень": ["Shin", "Potkolenica"], "Голосовое": ["Voice", "Glasovna"], "Голосовое тренеру": ["Voice message to coach", "Glasovna poruka treneru"], "🎙 Голосовое тренеру": ["🎙 Voice message to coach", "🎙 Glasovna poruka treneru"], "Готово": ["Done", "Gotovo"], "График прогресса": ["Progress chart", "Grafikon napretka"], "График упражнения": ["Exercise chart", "Grafikon vežbe"], "Графики": ["Charts", "Grafikoni"], "Грудь": ["Chest", "Grudi"], "Да, завершить ({n} из {n})": ["Yes, finish ({n} of {n})", "Da, završi ({n} od {n})"], "Давление, сердце, операции, хронические болезни, что запретил врач": ["Blood pressure, heart, surgeries, chronic conditions, what the doctor forbade", "Pritisak, srce, operacije, hronične bolesti, šta je lekar zabranio"], "Дата": ["Date", "Datum"], "Дата рождения": ["Date of birth", "Datum rođenja"], "День {n}, {n} мин, RPE {n}": ["Day {n}, {n} min, RPE {n}", "Dan {n}, {n} min, RPE {n}"], "Длинная, когда отдых закончился": ["Long, when rest is over", "Duga, kada se odmor završi"], "Длительность вручную, мин": ["Duration manually, min", "Trajanje ručno, min"], "Дневник": ["Diary", "Dnevnik"], "Дневник тренировок": ["Training diary", "Dnevnik treninga"], "ДНЕВНИК ТРЕНИРОВОК": ["TRAINING DIARY", "DNEVNIK TRENINGA"], "До Нового года {n} дней": ["{n} days until New Year", "Do Nove godine {n} dana"], "Доля упражнений, где за последние {n} недели вырос вес или повторы. Это главный показатель, что тренировки работают.": ["Share of exercises where weight or reps went up over the last {n} weeks. The main sign your training works.", "Udeo vežbi gde su u poslednje {n} nedelje porasli težina ili ponavljanja. Glavni znak da treninzi rade."], "Друг напишет Адаму в бота, и он ответит лично. Подойдет тому, кто хочет тренироваться с ним.": ["Your friend messages Adam in the bot and he answers personally. For someone who wants to train with him.", "Prijatelj piše Adamu u botu i on odgovara lično. Za one koji žele da treniraju s njim."], "Друг сразу получит свой бесплатный дневник: план, учет подходов, прогресс.": ["Your friend instantly gets a free diary: plan, set tracking, progress.", "Prijatelj odmah dobija besplatan dnevnik: plan, praćenje serija, napredak."], "Единицы": ["Units", "Jedinice"], "Если давно не было тренировки": ["If you haven't trained for a while", "Ako dugo nije bilo treninga"], "Если тренировался, но не записал, внеси за минуту по прошлому разу. Так прогресс и серия будут честными.": ["If you trained but didn't log it, add it in a minute based on last time. That keeps progress and streak honest.", "Ako si trenirao a nisi upisao, unesi za minut po prošlom putu. Tako su napredak i niz pošteni."], "Еще": ["More", "Još"], "Еще {n} раз боль без указания места.": ["{n} more times pain without location.", "Još {n} puta bol bez mesta."], "Еще вопросы": ["More questions", "Još pitanja"], "Еще не заполнена": ["Not filled in yet", "Još nije popunjen"], "Еще нет фото. Раз в месяц, чтобы видеть изменения": ["No photos yet. Once a month to see changes", "Još nema fotografija. Jednom mesečno da vidiš promene"], "Еще → Заменить упражнение": ["More → Swap exercise", "Još → Zameni vežbu"], "Женский": ["Female", "Ženski"], "Живот": ["Belly", "Stomak"], "Завершить": ["Finish", "Završi"], "Задняя дельта": ["Rear delts", "Zadnji deltoid"], "Закрыть": ["Close", "Zatvori"], "Зал (какой), дом (что есть из инвентаря), улица": ["Gym (which), home (what equipment), outdoors", "Teretana (koja), kuća (koja oprema), napolju"], "Заменить упражнение": ["Swap exercise", "Zameni vežbu"], "Замеры": ["Measurements", "Mere"], "Замеры раз в месяц": ["Monthly measurements", "Mere jednom mesečno"], "Замеры раз в месяц покажут, как меняется тело, а не только веса на штанге.": ["Monthly measurements show how your body changes, not just the weights on the bar.", "Mere jednom mesečno pokazuju kako se telo menja, ne samo tegovi na šipki."], "Запас": ["RIR", "Rezerva"], "Запас повторов, подход {n}": ["Reps in reserve, set {n}", "Rezerva ponavljanja, serija {n}"], "Записей пока нет.": ["No entries yet.", "Još nema unosa."], "Заполнено как в прошлый раз. Поправь веса и повторы, если было иначе, и нажми «Завершить».": ["Filled in like last time. Fix weights and reps if it was different, then tap “Finish”.", "Popunjeno kao prošli put. Ispravi težine i ponavljanja ako je bilo drugačije i pritisni „Završi”."], "Заполни анкету": ["Fill in the questionnaire", "Popuni upitnik"], "Заполни профиль": ["Fill in your profile", "Popuni profil"], "Заполнить по прошлому разу": ["Fill in from last time", "Popuni po prošlom putu"], "Заполню по прошлому разу. Останется поправить, если что-то было иначе, и сохранить.": ["I'll fill it in from last time. Just fix anything that was different and save.", "Popuniću po prošlom putu. Ostaje da ispraviš ako je nešto bilo drugačije i sačuvaš."], "Звук в конце отдыха": ["Sound at the end of rest", "Zvuk na kraju odmora"], "Здоровье": ["Health", "Zdravlje"], "Икры": ["Calves", "Listovi"], "Или просто сделай скриншот карточки": ["Or just take a screenshot of the card", "Ili samo napravi snimak kartice"], "История": ["History", "Istorija"], "Итоги месяца": ["Month summary", "Rezime meseca"], "Как записывать": ["How to log", "Kako upisivati"], "Как к тебе обращаться": ["What should I call you", "Kako da ti se obraćam"], "Как прошло": ["How it went", "Kako je prošlo"], "Как тебя зовут": ["What's your name", "Kako se zoveš"], "Какая тренировка": ["Which workout", "Koji trening"], "Карта болей": ["Pain map", "Mapa bola"], "Карточка, которой можно поделиться": ["A card you can share", "Kartica koju možeš da podeliš"], "Квадрицепс": ["Quads", "Kvadriceps"], "Килограммы и сантиметры": ["Kilograms and centimeters", "Kilogrami i centimetri"], "Когда Адам прокомментирует тренировку": ["When Adam comments on a workout", "Kada Adam prokomentariše trening"], "Когда была": ["When it was", "Kada je bio"], "Когда вводишь вес или повторы, снизу появятся кнопки": ["When you enter weight or reps, buttons appear below", "Kada unosiš težinu ili ponavljanja, ispod se pojave dugmad"], "Когда началось": ["When it started", "Kada je počelo"], "Лекарства и добавки": ["Medications and supplements", "Lekovi i suplementi"], "Личные рекорды": ["Personal records", "Lični rekordi"], "Лучший прогресс": ["Best progress", "Najbolji napredak"], "Любые пожелания, страхи, что не нравится": ["Any wishes, fears, what you don't like", "Bilo kakve želje, strahovi, šta ti se ne sviđa"], "Макс.": ["Max", "Maks."], "Максимум на {n} раз": ["One-rep max", "Maksimum za {n} put"], "Медали": ["Medals", "Medalje"], "Меньше года": ["Less than a year", "Manje od godinu"], "Месяц": ["Month", "Mesec"], "Мужской": ["Male", "Muški"], "Мышцы сзади": ["Muscles, back", "Mišići pozadi"], "Мышцы спереди": ["Muscles, front", "Mišići spreda"], "На сколько продлить?": ["Extend for how long?", "Za koliko produžiti?"], "Нажми на": ["Tap", "Pritisni"], "Назад": ["Back", "Nazad"], "Название": ["Name", "Naziv"], "Накануне": ["The day before", "Dan ranije"], "Написать": ["Write", "Piši"], "Напиши сообщение в конце тренировки, Адам ответит здесь.": ["Write a message at the end of the workout, Adam will reply here.", "Napiši poruku na kraju treninga, Adam će odgovoriti ovde."], "Напоминания приходят в Telegram от бота": ["Reminders come from the bot in Telegram", "Podsetnici stižu od bota u Telegramu"], "Напомнит, когда пропускаешь больше обычного": ["Reminds you when you skip more than usual", "Podseća kad preskačeš više nego obično"], "Напомню в выбранные дни, если тренировки еще не было": ["I'll remind you on chosen days if you haven't trained yet", "Podsetiću te izabranim danima ako još nije bilo treninga"], "Например: {n} недели назад, весной {n}": ["For example: {n} weeks ago, spring {n}", "Na primer: pre {n} nedelje, proleće {n}"], "Например: {n} раза, пн-ср-пт вечером, по {n}–{n} минут": ["For example: {n} times, Mon-Wed-Fri evenings, {n}–{n} minutes", "Na primer: {n} puta, pon-sre-pet uveče, po {n}–{n} minuta"], "Например: заболело на выпадах, тянет при приседе": ["For example: hurt on lunges, pulls in squats", "Na primer: zabolelo na iskoracima, vuče u čučnju"], "Например: минус {n} кг к лету, подтянуться {n} раз, убрать боль в спине": ["For example: minus {n} kg by summer, {n} pull-ups, get rid of back pain", "Na primer: minus {n} kg do leta, {n} zgibova, bez bola u leđima"], "Например: можно заменить присед на жим ногами?": ["For example: can I swap squats for leg press?", "Na primer: mogu li da zamenim čučanj presom za noge?"], "Например: правое колено, поясница": ["For example: right knee, lower back", "Na primer: desno koleno, krsta"], "Например: рекомпозиция, минус {n} кг жира и плюс сила в жиме": ["For example: recomposition, minus {n} kg fat and a stronger press", "Na primer: rekompozicija, minus {n} kg masti i jači potisak"], "Например: минус {n} кг и сильнее в жиме": ["For example: minus {n} kg and a stronger press", "Na primer: minus {n} kg i jači potisak"], "Например: болит правое колено в приседе": ["For example: right knee hurts in squats", "Na primer: boli desno koleno u čučnju"], "Насколько тяжело было, {n}–{n}": ["How hard it was, {n}–{n}", "Koliko je bilo teško, {n}–{n}"], "Настрой до тренировки и как себя чувствуешь после": ["Mood before the workout and how you feel after", "Raspoloženje pre treninga i kako se osećaš posle"], "Настрой на тренировку": ["Pre-workout mood", "Raspoloženje za trening"], "Начало": ["Start", "Početak"], "Начать": ["Start", "Počni"], "Начать эту тренировку": ["Start this workout", "Počni ovaj trening"], "Не было": ["Didn't happen", "Nije bilo"], "Не задана": ["Not set", "Nije postavljen"], "Новая запись": ["New entry", "Novi unos"], "Новое упражнение": ["New exercise", "Nova vežba"], "Обо мне": ["About me", "O meni"], "Обхваты": ["Measurements", "Obimi"], "Один вопрос, чтобы дневник лучше подстроился под тебя": ["One question so the diary fits you better", "Jedno pitanje da ti se dnevnik bolje prilagodi"], "Окончание ведения": ["Coaching ends", "Kraj vođenja"], "Опыт": ["Experience", "Iskustvo"], "Ответ тренера": ["Coach's reply", "Odgovor trenera"], "Ответить": ["Answer", "Odgovori"], "Ответы видит только Адам. Пиши как удобно, можно коротко. Пустые поля можно пропустить.": ["Only Adam sees the answers. Write however you like, short is fine. Empty fields can be skipped.", "Odgovore vidi samo Adam. Piši kako ti odgovara, može kratko. Prazna polja možeš preskočiti."], "Отдых": ["Rest", "Odmor"], "Открыть в истории ›": ["Open in history ›", "Otvori u istoriji ›"], "Отмена": ["Cancel", "Otkaži"], "Отправить": ["Send", "Pošalji"], "Отправить другу": ["Send to a friend", "Pošalji prijatelju"], "Отправить тренеру": ["Send to coach", "Pošalji treneru"], "Оформление": ["Appearance", "Izgled"], "Первая тренировка": ["First workout", "Prvi trening"], "Первый рекорд": ["First record", "Prvi rekord"], "Передняя дельта": ["Front delts", "Prednji deltoid"], "Питание": ["Nutrition", "Ishrana"], "План": ["Plan", "Plan"], "План считается от нормы {n} тренировки в неделю по сегодняшний день.": ["Plan is based on {n} workouts a week up to today.", "Plan se računa od norme {n} treninga nedeljno do danas."], "План считается от нормы {n} тренировки в неделю.": ["Plan is based on {n} workouts a week.", "Plan se računa od norme {n} treninga nedeljno."], "Плечевая мышца": ["Brachialis", "Brahijalis"], "Плечи": ["Shoulders", "Ramena"], "По воскресеньям {n} коротких вопросов": ["{n} short questions on Sundays", "Nedeljom {n} kratkih pitanja"], "По неделям": ["By week", "Po nedeljama"], "Повторы, подход {n}, цель {n}–{n}": ["Reps, set {n}, target {n}–{n}", "Ponavljanja, serija {n}, cilj {n}–{n}"], "Поделиться картинкой": ["Share as image", "Podeli kao sliku"], "Подсветка экрана": ["Screen flash", "Osvetljenje ekrana"], "Подход {n}: нажми, чтобы повторить прошлый, удержи для меню": ["Set {n}: tap to repeat the previous one, hold for menu", "Serija {n}: pritisni da ponoviš prethodnu, zadrži za meni"], "Подходы": ["Sets", "Serije"], "Подходы на мышцу": ["Sets per muscle", "Serije po mišiću"], "Позавчера": ["The day before yesterday", "Prekjuče"], "Позавчера был день тренировки": ["The day before yesterday was a training day", "Prekjuče je bio dan treninga"], "Позже": ["Later", "Kasnije"], "Пока без новых рекордов. Они отмечаются сами, когда ты поднимаешь больше, чем раньше.": ["No new records yet. They are marked automatically when you lift more than before.", "Još nema novih rekorda. Beleže se sami kad podigneš više nego ranije."], "Пока ничего не отмечено": ["Nothing marked yet", "Još ništa nije označeno"], "Показать все ({n})": ["Show all ({n})", "Prikaži sve ({n})"], "Показать таблицей": ["Show as table", "Prikaži kao tabelu"], "Пол": ["Sex", "Pol"], "Твой пол": ["Your sex", "Tvoj pol"], "Чтобы точнее считать нормы и подсказки": ["To calculate norms and tips more precisely", "Da preciznije računamo norme i savete"], "Поле для веса, если в зале есть весы": ["Weight field, if the gym has scales", "Polje za težinu, ako teretana ima vagu"], "Понятно": ["Got it", "Jasno"], "Пора сделать замеры": ["Time to take measurements", "Vreme je za mere"], "Посоветовать другу": ["Recommend to a friend", "Preporuči prijatelju"], "Предплечье": ["Forearm", "Podlaktica"], "Предплечья": ["Forearms", "Podlaktice"], "Предыдущий месяц": ["Previous month", "Prethodni mesec"], "Пресс": ["Abs", "Trbušnjaci"], "Приводящие": ["Adductors", "Aduktori"], "Приходит всегда, чтобы не было перерыва": ["Always sent so there's no gap", "Stiže uvek da ne bude prekida"], "Программа": ["Program", "Program"], "Прогресс": ["Progress", "Napredak"], "Продление": ["Renewal", "Produženje"], "Продлить": ["Extend", "Produži"], "Профиль": ["Profile", "Profil"], "Профиль и настройки": ["Profile and settings", "Profil i podešavanja"], "Прошло": ["Healed", "Prošlo"], "Прошлые тренировки": ["Past workouts", "Prošli treninzi"], "Прошлый месяц": ["Last month", "Prošli mesec"], "Работа, сон, активность": ["Work, sleep, activity", "Posao, san, aktivnost"], "Рабочие подходы без разминки и дропов. Отметки: {n} и {n} подходов, обычный ориентир для роста мышц.": ["Working sets without warm-ups and drops. Marks: {n} and {n} sets, the usual guide for muscle growth.", "Radne serije bez zagrevanja i dropova. Oznake: {n} i {n} serija, uobičajena smernica za rast mišića."], "Рабочие подходы за неделю без разминки. Цифра под кольцом: сколько выходит по твоему плану.": ["Working sets this week without warm-ups. Number under the ring: what your plan gives.", "Radne serije ove nedelje bez zagrevanja. Broj ispod prstena: koliko daje tvoj plan."], "Раз в месяц, при одном свете, в одной позе. Видишь только ты и Адам.": ["Once a month, same light, same pose. Only you and Adam see them.", "Jednom mesečno, isto svetlo, ista poza. Vidite samo ti i Adam."], "Раз в месяц, утром натощак. Лента прилегает плотно, но не врезается. Можно заполнить не все.": ["Once a month, in the morning on an empty stomach. Tape snug but not cutting in. You don't have to fill in everything.", "Jednom mesečno, ujutru na prazan stomak. Traka priljubljena, ali ne seče. Ne moraš sve da popuniš."], "Раз в месяц: вес и обхваты. Покажут то, чего не видно в зеркале.": ["Once a month: weight and measurements. They show what the mirror doesn't.", "Jednom mesečno: težina i obimi. Pokazuju ono što se u ogledalu ne vidi."], "Разбор тренировок": ["Workout reviews", "Analiza treninga"], "Развернуть все": ["Expand all", "Proširi sve"], "Разгибатели спины": ["Lower back", "Opružači leđa"], "Разминка по формуле": ["Warm-up by formula", "Zagrevanje po formuli"], "Рекорды месяца": ["Records this month", "Rekordi meseca"], "Рост и вес": ["Height and weight", "Visina i težina"], "Рост, см": ["Height, cm", "Visina, cm"], "Рост, фут и дюйм": ["Height, ft and in", "Visina, ft i in"], "Самочувствие": ["Wellbeing", "Osećaj"], "Самочувствие после, {n}–{n}": ["Feeling after, {n}–{n}", "Osećaj posle, {n}–{n}"], "Самый тяжелый подход в каждом упражнении за все время.": ["Your heaviest set in each exercise of all time.", "Najteža serija u svakoj vežbi ikad."], "Сбоку": ["Side", "Sa strane"], "Свернуть все": ["Collapse all", "Skupi sve"], "Светлая": ["Light", "Svetla"], "Свои замеры": ["Custom measurements", "Svoje mere"], "Сгибатели бедра": ["Hip flexors", "Pregibači kuka"], "Сегодня": ["Today", "Danas"], "Сегодня отдых": ["Rest day today", "Danas odmor"], "Сейчас": ["Now", "Sada"], "Середина спины": ["Mid back", "Sredina leđa"], "Серия: {n} недель подряд": ["Streak: {n} weeks in a row", "Niz: {n} nedelja zaredom"], "Серия: сколько недель подряд ты закрываешь норму тренировок. Пропустишь неделю, серия начнется заново.": ["Streak: how many weeks in a row you hit your workout target. Miss a week and it starts over.", "Niz: koliko nedelja zaredom ispunjavaš normu treninga. Propustiš nedelju, niz kreće iznova."], "Сзади": ["Back", "Pozadi"], "Сидячая или на ногах, сколько шагов, сколько спишь": ["Desk or on your feet, how many steps, how much you sleep", "Sedeći ili na nogama, koliko koraka, koliko spavaš"], "Сила за месяц": ["Strength this month", "Snaga za mesec"], "Сколько раз в неделю и когда": ["How many times a week and when", "Koliko puta nedeljno i kada"], "Сколько раз в неделю тренируешься": ["How many times a week you train", "Koliko puta nedeljno treniraš"], "Сколько раз ешь, что обычно, есть ли ограничения": ["How often you eat, what usually, any restrictions", "Koliko puta jedeš, šta obično, ima li ograničenja"], "Сколько тренировок сделано на этой неделе из нормы. Кольцо замкнулось, неделя засчитана в серию.": ["Workouts done this week out of your target. Ring closed means the week counts toward your streak.", "Koliko je treninga urađeno ove nedelje od norme. Zatvoren prsten znači da nedelja ulazi u niz."], "Сколько тренируешься": ["How long you've been training", "Koliko dugo treniraš"], "Скопировать ссылку": ["Copy link", "Kopiraj link"], "Следующая · силовая": ["Next · strength", "Sledeći · snaga"], "Следующая тренировка во вторник. Мышцы растут как раз сейчас, на отдыхе.": ["Next workout on Tuesday. Muscles grow right now, while you rest.", "Sledeći trening u utorak. Mišići rastu upravo sada, dok se odmaraš."], "Следующий месяц": ["Next month", "Sledeći mesec"], "Сообщение тренеру": ["Message to coach", "Poruka treneru"], "Сохранить": ["Save", "Sačuvaj"], "Сохранить замеры": ["Save measurements", "Sačuvaj mere"], "Спереди": ["Front", "Spreda"], "Спина": ["Back", "Leđa"], "Средняя дельта": ["Side delts", "Srednji deltoid"], "Старые травмы, операции, противопоказания и то, что болит сейчас. Все, что важно знать тренеру.": ["Old injuries, surgeries, contraindications and what hurts now. Everything the coach should know.", "Stare povrede, operacije, kontraindikacije i ono što sada boli. Sve što trener treba da zna."], "Суперсет": ["Superset", "Superserija"], "Таймер отдыха": ["Rest timer", "Tajmer odmora"], "Таймер отдыха включается и выключается прямо на тренировке. Сигнал работает, пока дневник открыт.": ["The rest timer is turned on and off right during the workout. The signal works while the diary is open.", "Tajmer odmora se uključuje i isključuje tokom treninga. Signal radi dok je dnevnik otvoren."], "Талия": ["Waist", "Struk"], "Талия: самое узкое место. Живот: по пупку. Бедро: самая широкая часть ноги. Ягодицы: по выступающим точкам. Бицепс: середина плеча, рука расслаблена. Шея: под кадыком.": ["Waist: narrowest point. Belly: at the navel. Thigh: widest part of the leg. Glutes: at the widest points. Biceps: mid upper arm, relaxed. Neck: below the Adam's apple.", "Struk: najuže mesto. Stomak: preko pupka. Butina: najširi deo noge. Gluteus: preko najisturenijih tačaka. Biceps: sredina nadlaktice, ruka opuštena. Vrat: ispod jabučice."], "Телефон": ["Phone", "Telefon"], "Тело": ["Body", "Telo"], "Тема": ["Theme", "Tema"], "Темная": ["Dark", "Tamna"], "Техника ›": ["Technique ›", "Tehnika ›"], "Тихий сигнал за {n} секунд и громкий, когда пора": ["A quiet beep {n} seconds before and a loud one when it's time", "Tihi signal {n} sekundi ranije i glasan kada je vreme"], "Травмы и ограничения": ["Injuries and limitations", "Povrede i ograničenja"], "Травмы и операции": ["Injuries and surgeries", "Povrede i operacije"], "Травмы или что-то болит": ["Injuries or anything that hurts", "Povrede ili nešto boli"], "Трапеция": ["Traps", "Trapez"], "Тренер": ["Coach", "Trener"], "Тренера": ["Coach", "Trenera"], "Тренировка": ["Workout", "Trening"], "Тренировка была, но не записал?": ["Trained but didn't log it?", "Trenirao si ali nisi upisao?"], "Тренировки": ["Workouts", "Treninzi"], "Тренировки не было": ["No workout", "Nije bilo treninga"], "Тренируюсь с": ["Training since", "Treniram od"], "Трицепс": ["Triceps", "Triceps"], "Убрать": ["Remove", "Ukloni"], "Убрать последний подход": ["Remove the last set", "Ukloni poslednju seriju"], "Уведомления в Telegram": ["Telegram notifications", "Obaveštenja u Telegramu"], "Удержи номер:": ["Hold the number:", "Zadrži broj:"], "Упражнение": ["Exercise", "Vežba"], "Упражнение не подходит:": ["Exercise doesn't fit:", "Vežba ne odgovara:"], "Утром в день": ["Morning of the day", "Ujutru tog dana"], "Фото прогресса": ["Progress photos", "Fotografije napretka"], "Фунты, футы и дюймы": ["Pounds, feet and inches", "Funte, stope i inči"], "Хочешь другой год? Стань другим человеком уже сейчас.": ["Want a different year? Become a different person right now.", "Želiš drugačiju godinu? Postani drugačiji čovek već sada."], "Цель с дедлайном": ["Goal with a deadline", "Cilj sa rokom"], "Цель, опыт, ограничения. {n} минуты, и программа станет точнее.": ["Goal, experience, limitations. {n} minutes, and the program gets more precise.", "Cilj, iskustvo, ograničenja. {n} minuta i program postaje precizniji."], "Чего хочешь добиться": ["What you want to achieve", "Šta želiš da postigneš"], "Чем занимался раньше, сколько уже тренируешься, с тренером или сам": ["What you did before, how long you've trained, with a coach or alone", "Čime si se bavio ranije, koliko već treniraš, sa trenerom ili sam"], "Что было тяжело, что получилось, вопросы": ["What was hard, what worked, questions", "Šta je bilo teško, šta je uspelo, pitanja"], "Что еще важно знать": ["What else is important to know", "Šta je još važno znati"], "Что принимаешь сейчас": ["What you take now", "Šta trenutno uzimaš"], "Что случилось": ["What happened", "Šta se desilo"], "Что хочешь достичь": ["What you want to achieve", "Šta želiš da postigneš"], "Шея": ["Neck", "Vrat"], "Широчайшие": ["Lats", "Latisimus"], "Экран мягко засветится, когда отдых закончился": ["The screen softly lights up when rest is over", "Ekran će blago zasvetleti kada se odmor završi"], "Эта неделя": ["This week", "Ova nedelja"], "Ягодицы": ["Glutes", "Gluteus"], "без отдыха": ["no rest", "bez odmora"], "вкл": ["on", "uklj"], "выкл": ["off", "isklj"], "выполнение": ["completion", "izvršenje"], "если взвешивался": ["if you weighed yourself", "ako si se merio"], "еще {n}": ["{n} more", "još {n}"], "за {n} дней": ["in {n} days", "za {n} dana"], "за неделю": ["this week", "za nedelju"], "запас": ["RIR", "rezerva"], "из {n}": ["of {n}", "od {n}"], "как в прошлый раз": ["same as last time", "kao prošli put"], "как в телефоне": ["like the phone", "kao na telefonu"], "кг": ["kg", "kg"], "кг: вес одной гантели": ["kg: weight of one dumbbell", "kg: težina jednog bučice"], "кг: как на стеке или по блинам тренажера": ["kg: as on the stack or machine plates", "kg: kao na steku ili pločama mašine"], "лучше, чем раньше": ["better than before", "bolje nego ranije"], "макс. рабочий вес": ["max working weight", "maks. radna težina"], "медь": ["bronze", "bronza"], "не начата · {n} из {n} ✎": ["not started · {n} of {n} ✎", "nije počet · {n} od {n} ✎"], "недель подряд в норме": ["weeks in a row on target", "nedelja zaredom u normi"], "немного": ["a little", "malo"], "номер подхода": ["set number", "broj serije"], "основная": ["main", "glavni"], "песок": ["sand", "pesak"], "по плану": ["per plan", "po planu"], "по расчетному максимуму на {n} повтор": ["by estimated one-rep max", "po procenjenom maksimumu za {n} ponavljanje"], "повт.": ["reps", "pon."], "поднято за месяц": ["lifted this month", "podignuto za mesec"], "пометка": ["note", "beleška"], "помогает": ["assists", "pomaže"], "пропуск": ["missed", "propušteno"], "пропуска": ["missed", "propuštena"], "расчетный {n}ПМ": ["estimated {n}RM", "procenjeni {n}RM"], "рекордов": ["records", "rekorda"], "сделано": ["done", "urađeno"], "сзади": ["back", "pozadi"], "следующая": ["next", "sledeći"], "спереди": ["front", "spreda"], "средний RPE": ["average RPE", "prosečni RPE"], "средняя длительность": ["average duration", "prosečno trajanje"], "схема": ["diagram", "šema"], "так же": ["same", "isto"], "твой тренер": ["your coach", "tvoj trener"], "тренировки": ["workouts", "treninzi"], "цель": ["target", "cilj"], "↻ повторить подход": ["↻ repeat set", "↻ ponovi seriju"], "✓ сохранено": ["✓ saved", "✓ sačuvano"], "🏆 рекорд": ["🏆 record", "🏆 rekord"], "Привет!": ["Hi!", "Zdravo!"], "Пара вопросов, и можно тренироваться.": ["A couple of questions and you can start training.", "Par pitanja i možeš da treniraš."], "Язык": ["Language", "Jezik"], "Имя": ["Name", "Ime"], "Дальше": ["Next", "Dalje"], "Еще пара вопросов": ["A few more questions", "Još par pitanja"], "По желанию, займет минуту. Так дневник и тренер лучше подстроятся под тебя.": ["Optional, takes a minute. This helps the diary and coach adapt to you.", "Po želji, traje minut. Tako će se dnevnik i trener bolje prilagoditi tebi."], "В какие дни": ["Which days", "Kojim danima"], "кг и см": ["kg and cm", "kg i cm"], "lb, ft и in": ["lb, ft and in", "lb, ft i in"], "Согласен на обработку данных, чтобы пользоваться дневником.": ["I agree to data processing to use the diary.", "Saglasan sam sa obradom podataka da bih koristio dnevnik."], "Тренер видит твои тренировки и показатели (рост, вес, замеры), чтобы вести тебя.": ["The coach sees your workouts and stats (height, weight, measurements) to guide you.", "Trener vidi tvoje treninge i pokazatelje (visina, težina, mere) da bi te vodio."], "🔒 Дневник привязан к твоему Telegram. Не пересылай никому ссылку на него.": ["🔒 The diary is linked to your Telegram. Don't forward its link to anyone.", "🔒 Dnevnik je vezan za tvoj Telegram. Ne prosleđuj nikome link."], "Сохраняю…": ["Saving…", "Čuvam…"], "Какая у тебя цель?": ["What's your goal?", "Koji je tvoj cilj?"], "Есть травмы или что-то болит?": ["Any injuries or anything that hurts?", "Imaš li povrede ili nešto boli?"], "Нет, все ок": ["No, all good", "Ne, sve je ok"], "Тему, напоминания и звуки можно настроить потом: кружок справа вверху.": ["Theme, reminders and sounds can be set later: the circle at top right.", "Temu, podsetnike i zvukove možeš podesiti kasnije: krug gore desno."], "Пн": ["Mon", "Pon"], "Вт": ["Tue", "Uto"], "Ср": ["Wed", "Sre"], "Чт": ["Thu", "Čet"], "Пт": ["Fri", "Pet"], "Сб": ["Sat", "Sub"], "Вс": ["Sun", "Ned"], "вт": ["Tue", "uto"], "чт": ["Thu", "čet"], "Понедельник, {n} декабря": ["Monday, December {n}", "Ponedeljak, {n}. decembar"], "Вторник, {n} декабря": ["Tuesday, December {n}", "Utorak, {n}. decembar"], "Среда, {n} декабря": ["Wednesday, December {n}", "Sreda, {n}. decembar"], "Четверг, {n} декабря": ["Thursday, December {n}", "Četvrtak, {n}. decembar"], "Пятница, {n} декабря": ["Friday, December {n}", "Petak, {n}. decembar"], "Суббота, {n} декабря": ["Saturday, December {n}", "Subota, {n}. decembar"], "Воскресенье, {n} декабря": ["Sunday, December {n}", "Nedelja, {n}. decembar"], "Анкета отправлена тренеру": ["Questionnaire sent to the coach", "Upitnik poslat treneru"], "Вернул тебя в тренировку": ["Brought you back to your workout", "Vratio sam te u trening"], "Вернул упражнение из плана": ["Restored the exercise from the plan", "Vratio sam vežbu iz plana"], "Впиши название": ["Enter a name", "Upiši naziv"], "Впиши повторы": ["Enter reps", "Upiši ponavljanja"], "Впиши повторы для разминки": ["Enter reps for the warm-up", "Upiši ponavljanja za zagrevanje"], "Впиши повторы для этого подхода": ["Enter reps for this set", "Upiši ponavljanja za ovu seriju"], "Впиши повторы хотя бы в одном подходе": ["Enter reps in at least one set", "Upiši ponavljanja bar u jednoj seriji"], "Впиши рост или вес": ["Enter height or weight", "Upiši visinu ili težinu"], "Впиши хотя бы один замер": ["Enter at least one measurement", "Upiši bar jednu meru"], "Выбери дату": ["Pick a date", "Izaberi datum"], "Выбери место или опиши, что случилось": ["Pick a location or describe what happened", "Izaberi mesto ili opiši šta se desilo"], "Выбери, сколько раз в неделю тренируешься": ["Pick how many times a week you train", "Izaberi koliko puta nedeljno treniraš"], "Выдели ссылку и скопируй вручную": ["Select the link and copy it manually", "Označi link i kopiraj ručno"], "Выдели текст и скопируй вручную": ["Select the text and copy it manually", "Označi tekst i kopiraj ručno"], "Голосовые работают, когда дневник открыт из Telegram": ["Voice messages work when the diary is opened from Telegram", "Glasovne poruke rade kad je dnevnik otvoren iz Telegrama"], "Готово. Адам напишет тебе лично": ["Done. Adam will message you personally", "Gotovo. Adam će ti pisati lično"], "Готово. Профиль и настройки: кружок справа вверху": ["Done. Profile and settings: the circle at top right", "Gotovo. Profil i podešavanja: krug gore desno"], "Замеры сохранены": ["Measurements saved", "Mere sačuvane"], "Изменения сохранены": ["Changes saved", "Izmene sačuvane"], "Картинка сохранена. Если не скачалась, сделай скриншот": ["Image saved. If it didn't download, take a screenshot", "Slika sačuvana. Ako se nije preuzela, napravi snimak ekrana"], "Напиши вопрос": ["Write a question", "Napiši pitanje"], "Напиши имя": ["Enter a name", "Upiši ime"], "Напиши цель": ["Write your goal", "Napiši cilj"], "Напиши, где болит или что случилось": ["Write where it hurts or what happened", "Napiši gde boli ili šta se desilo"], "Напиши, как тебя зовут": ["Tell me your name", "Napiši kako se zoveš"], "Нет интернета. Тренировка сохранена в телефоне и отправится сама": ["No internet. The workout is saved on your phone and will be sent automatically", "Nema interneta. Trening je sačuvan na telefonu i poslaće se sam"], "Нет связи. Показаны сохраненные данные": ["No connection. Showing saved data", "Nema veze. Prikazani su sačuvani podaci"], "Ок, пропускаем эту неделю": ["OK, skipping this week", "Ok, preskačemo ovu nedelju"], "Опиши, что болит, или нажми «Нет, все ок»": ["Describe what hurts or tap “No, all good”", "Opiši šta boli ili pritisni „Ne, sve je ok”"], "Осталась короткая анкета для тренера": ["One short questionnaire for the coach left", "Ostao je kratak upitnik za trenera"], "Ответь хотя бы на один вопрос": ["Answer at least one question", "Odgovori bar na jedno pitanje"], "Отлично": ["Great", "Odlično"], "Отлично! Отметил, что прошло": ["Great! Marked as healed", "Odlično! Označio sam da je prošlo"], "Отметь согласие на обработку данных": ["Tick the data processing consent", "Označi saglasnost za obradu podataka"], "Отметь согласие, чтобы продолжить": ["Tick the consent to continue", "Označi saglasnost da nastaviš"], "Отправил. Ответ придет в Telegram": ["Sent. The reply will come in Telegram", "Poslato. Odgovor stiže u Telegram"], "Понял. Тренер увидит": ["Got it. The coach will see it", "Razumem. Trener će videti"], "Проверь вес": ["Check the weight", "Proveri težinu"], "Проверь подход с пометкой: похоже на опечатку": ["Check the marked set: looks like a typo", "Proveri označenu seriju: liči na grešku u kucanju"], "Проверь рост": ["Check the height", "Proveri visinu"], "Профиль сохранен": ["Profile saved", "Profil sačuvan"], "Скопировано": ["Copied", "Kopirano"], "Сначала впиши рабочий вес в первый подход": ["First enter the working weight in the first set", "Prvo upiši radnu težinu u prvu seriju"], "Сначала заверши тренировку": ["Finish the workout first", "Prvo završi trening"], "Сначала закончи начатую тренировку": ["Finish the started workout first", "Prvo završi započeti trening"], "Сначала запиши первый подход": ["Log the first set first", "Prvo upiši prvu seriju"], "Сохранено": ["Saved", "Sačuvano"], "Сохранено, спасибо": ["Saved, thanks", "Sačuvano, hvala"], "Ссылка скопирована": ["Link copied", "Link kopiran"], "Таймер выключен": ["Timer off", "Tajmer isključen"], "Таймер отдыха включен": ["Rest timer on", "Tajmer odmora uključen"], "Таймер отдыха выключен": ["Rest timer off", "Tajmer odmora isključen"], "Текст скопирован": ["Text copied", "Tekst kopiran"], "Телефон сохранен": ["Phone saved", "Telefon sačuvan"], "Телефон удален": ["Phone removed", "Telefon uklonjen"], "Теперь в килограммах и сантиметрах": ["Now in kilograms and centimeters", "Sada u kilogramima i centimetrima"], "Теперь в фунтах и дюймах": ["Now in pounds and inches", "Sada u funtama i inčima"], "Тренировка удалена": ["Workout deleted", "Trening obrisan"], "Фото сохранено": ["Photo saved", "Fotografija sačuvana"], "Цель сохранена, следи за ней на главной": ["Goal saved, track it on the home screen", "Cilj sačuvan, prati ga na početnoj"], "Цель убрана": ["Goal removed", "Cilj uklonjen"], "Загружаю фото…": ["Uploading photo…", "Otpremam fotografiju…"], "Пробую отправить": ["Trying to send", "Pokušavam da pošaljem"], "Не получилось открыть фото": ["Couldn't open the photo", "Nije uspelo otvaranje fotografije"], "Как тебя зовут?": ["What's your name?", "Kako se zoveš?"], "Имя и фамилия. Так тебя будет видеть тренер.": ["First and last name. This is how the coach will see you.", "Ime i prezime. Tako će te trener videti."], "за {n} недели": ["in {n} weeks", "za {n} nedelje"], "за {n} недель": ["in {n} weeks", "za {n} nedelja"], "{n} упражнений · {n} подхода": ["{n} exercises · {n} sets", "{n} vežbi · {n} serije"], "{n} упражнения · {n} подходов": ["{n} exercises · {n} sets", "{n} vežbe · {n} serija"], "{n} упражнения · {n} подхода": ["{n} exercises · {n} sets", "{n} vežbe · {n} serije"], "{n} упражнения": ["{n} exercises", "{n} vežbe"], "{n} упражнение": ["{n} exercise", "{n} vežba"], "{n} подход": ["{n} set", "{n} serija"], "{n} подхода": ["{n} sets", "{n} serije"], "{n} подходов": ["{n} sets", "{n} serija"], "{n} тренировка": ["{n} workout", "{n} trening"], "{n} тренировки": ["{n} workouts", "{n} treninga"], "{n} неделя": ["{n} week", "{n} nedelja"], "{n} недели": ["{n} weeks", "{n} nedelje"], "{n} день": ["{n} day", "{n} dan"], "{n} дня": ["{n} days", "{n} dana"], "{n} дней": ["{n} days", "{n} dana"], "Появится после первой тренировки на этой неделе.": ["Appears after your first workout this week.", "Pojaviće se posle prvog treninga ove nedelje."], "первый раз": ["first time", "prvi put"], "За {n} недель жалоб на боль не было.": ["No pain complaints in {n} weeks.", "Za {n} nedelja nije bilo žalbi na bol."], "За {n} недели жалоб на боль не было.": ["No pain complaints in {n} weeks.", "Za {n} nedelje nije bilo žalbi na bol."], "В дневнике {n} дней · {n} тренировок": ["In the diary {n} days · {n} workouts", "U dnevniku {n} dana · {n} treninga"], "В дневнике {n} дня · {n} тренировки": ["In the diary {n} days · {n} workouts", "U dnevniku {n} dana · {n} treninga"], "В дневнике {n} дней · {n} тренировки": ["In the diary {n} days · {n} workouts", "U dnevniku {n} dana · {n} treninga"], "Прошлый раз {n}/{n}/{n}. Вес тот же, цель: {n} во всех подходах. Потом добавим вес.": ["Last time {n}/{n}/{n}. Same weight, target: {n} in all sets. Then we add weight.", "Prošli put {n}/{n}/{n}. Ista težina, cilj: {n} u svim serijama. Onda dodajemo težinu."], "Прошлый раз {n}/{n}/{n} при цели {n}–{n}: все подходы на верхней границе. Добавь {n}–{n} кг, повторы начни снова с {n}.": ["Last time {n}/{n}/{n} with a target of {n}–{n}: all sets at the top of the range. Add {n}–{n} kg and start reps again from {n}.", "Prošli put {n}/{n}/{n} uz cilj {n}–{n}: sve serije na gornjoj granici. Dodaj {n}–{n} kg, ponavljanja kreni ponovo od {n}."], "Сохранил незаконченную тренировку за": ["Saved an unfinished workout for", "Sačuvao sam nezavršeni trening za"], "упр. Можно изменить в истории": ["ex. You can edit it in history", "vežbi. Možeš izmeniti u istoriji"], "Имя Фамилия": ["First Last", "Ime Prezime"], "Привет": ["Hi", "Zdravo"], "Русский": ["Русский", "Русский"], "{n} дней<br>до Нового года": ["{n} days<br>until New Year", "{n} dana<br>do Nove godine"], "дней": ["days", "dana"], "дня": ["days", "dana"], "день": ["day", "dan"], "до Нового года": ["until New Year", "do Nove godine"], "С Новым": ["Happy New", "Srećna Nova"], "годом": ["Year", "godina"], "Еще одна тренировка в этом году. Январь скажет спасибо.": ["One more workout this year. January will thank you.", "Još jedan trening ove godine. Januar će ti zahvaliti."], "Год закрывается не тостом, а подходом. Ты закрыл.": ["The year closes not with a toast but with a set. You closed it.", "Godina se ne zatvara zdravicom, već serijom. Ti si je zatvorio."], "Пока другие планируют начать, ты заканчиваешь.": ["While others plan to start, you're finishing.", "Dok drugi planiraju da počnu, ti završavaš."], "Этот год будет помнить, что ты не сдался в декабре.": ["This year will remember you didn't give up in December.", "Ova godina će pamtiti da nisi odustao u decembru."], "Подарок себе на Новый год уже в мышцах.": ["Your New Year's gift to yourself is already in your muscles.", "Poklon sebi za Novu godinu je već u mišićima."], "Первые тренировки года задают темп всему году. Темп есть.": ["The first workouts set the pace for the whole year. You've got the pace.", "Prvi treninzi daju ritam celoj godini. Ritam postoji."], "Новый год, а ты уже в работе. Так и продолжай.": ["New year, and you're already at work. Keep it up.", "Nova godina, a ti već radiš. Samo nastavi."], "Пока все отходят от праздников, ты набираешь ход.": ["While everyone recovers from the holidays, you're picking up speed.", "Dok se svi oporavljaju od praznika, ti hvataš zalet."], "Пока все режут салаты, ты режешь лишнее.": ["While everyone's chopping salads, you're cutting the excess.", "Dok svi seckaju salate, ti skidaš višak."], "Новый год начинается не 1 января. Он начинается с этой тренировки.": ["The new year doesn't start on January 1. It starts with this workout.", "Nova godina ne počinje 1. januara. Počinje ovim treningom."], "Встреть Новый год Гоггинс-версией себя: без договоров с ленью.": ["Meet the New Year as the Goggins version of yourself: no deals with laziness.", "Dočekaj Novu godinu kao Goggins verzija sebe: bez dogovora sa lenjošću."], "Мандарины подождут. Подход нет.": ["Tangerines can wait. The set can't.", "Mandarine mogu da čekaju. Serija ne može."], "Через пару недель все начнут с понедельника. Ты уже начал.": ["In a couple of weeks everyone will start on Monday. You already have.", "Za par nedelja svi će početi od ponedeljka. Ti si već počeo."], "Слабость любит праздники. Не давай ей повода.": ["Weakness loves holidays. Don't give it a reason.", "Slabost voli praznike. Ne daj joj povod."], "Никто не придет и не сделает это за тебя. Зал ждет.": ["Nobody will come and do it for you. The gym is waiting.", "Niko neće doći i uraditi to umesto tebe. Teretana čeka."], "Закрой этот год так, чтобы было не стыдно смотреть в зеркало.": ["Close this year so you're not ashamed to look in the mirror.", "Zatvori ovu godinu tako da te ne bude sramota da se pogledaš u ogledalo."], "Декабрь решает, с какой формой ты войдешь в январь.": ["December decides what shape you'll be in for January.", "Decembar odlučuje u kakvoj ćeš formi ući u januar."], "Новый год, новый вес на штанге. Возьмись за себя.": ["New year, new weight on the bar. Take charge of yourself.", "Nova godina, nova težina na šipki. Uzmi se u ruke."], "Все обещали себе. Ты делаешь. Разница будет видна к марту.": ["Everyone made promises. You're doing it. The difference will show by March.", "Svi su obećavali sebi. Ti radiš. Razlika će se videti do marta."], "Праздники кончились у тех, кто сдался. У тебя все только начинается.": ["The holidays are over for those who gave up. For you it's just beginning.", "Praznici su gotovi za one koji su odustali. Za tebe tek počinje."], "Пока остальные доедают салаты, ты уже в зале.": ["While others finish their salads, you're already in the gym.", "Dok ostali dojedaju salate, ti si već u teretani."], "Этот год можно прожить, а можно проработать. Выбирай второе.": ["You can live through this year or work through it. Choose the second.", "Ovu godinu možeš da proživiš ili da odradiš. Izaberi drugo."], "Начни год активнее, чем закончил прошлый. Темп задаешь ты.": ["Start the year stronger than you ended the last. You set the pace.", "Počni godinu jače nego što si završio prošlu. Ti određuješ tempo."], "Обещания на Новый год живут неделю. Привычки живут всегда.": ["New Year's resolutions last a week. Habits last forever.", "Novogodišnja obećanja traju nedelju dana. Navike traju zauvek."], "Для теста": ["For testing", "Za test"], "Пройти регистрацию как новый пользователь": ["Go through sign-up as a new user", "Prođi registraciju kao novi korisnik"], "Покажет все экраны регистрации с нуля. Ничего не сохранится.": ["Shows all sign-up screens from scratch. Nothing is saved.", "Prikazuje sve ekrane registracije od nule. Ništa se ne čuva."], "Тест закончен. Ничего не сохранилось, твой дневник как был": ["Test finished. Nothing was saved, your diary is unchanged", "Test je završen. Ništa nije sačuvano, dnevnik je isti"], "Фигура на схеме мышц": ["Figure on the muscle map", "Figura na mapi mišića"], "По полу": ["By sex", "Po polu"], "Мужская": ["Male", "Muška"], "Женская": ["Female", "Ženska"], "Вес": ["Weight", "Težina"], "Рост и обхваты": ["Height and measurements", "Visina i obimi"], "Килограммы, кг": ["Kilograms, kg", "Kilogrami, kg"], "Фунты, lb": ["Pounds, lb", "Funte, lb"], "Сантиметры": ["Centimeters", "Centimetri"], "Футы и дюймы": ["Feet and inches", "Stope i inči"], "фунты, lb": ["pounds, lb", "funte, lb"], "футы и дюймы": ["feet and inches", "stope i inči"], "см": ["cm", "cm"], "Тренировка идет": ["Workout in progress", "Trening je u toku"], "Еще одна тренировка?": ["One more workout?", "Još jedan trening?"], "Начать тренировку": ["Start workout", "Počni trening"], "Продолжить тренировку": ["Continue workout", "Nastavi trening"], "Внутри выберешь, какую тренировку делаешь": ["Inside you'll pick which workout you're doing", "Unutra biraš koji trening radiš"], "Вес теперь в фунтах": ["Weight is now in pounds", "Težina je sada u funtama"], "Вес теперь в килограммах": ["Weight is now in kilograms", "Težina je sada u kilogramima"], "Рост и обхваты теперь в дюймах": ["Height and measurements are now in inches", "Visina i obimi su sada u inčima"], "Рост и обхваты теперь в сантиметрах": ["Height and measurements are now in centimeters", "Visina i obimi su sada u centimetrima"], "Скопировать": ["Copy", "Kopiraj"], "Не получилось скопировать": ["Couldn't copy", "Kopiranje nije uspelo"], "Вес тела · {n} дек": ["Body weight · {n} Dec", "Telesna težina · {n} dec"], "Пока не записан": ["Not logged yet", "Još nije upisana"], "Рекорды": ["Records", "Rekordi"], "Свернуть": ["Collapse", "Skupi"], "Все рекорды ({n})": ["All records ({n})", "Svi rekordi ({n})"], "Понедельник": ["Monday", "Ponedeljak"], "Вторник": ["Tuesday", "Utorak"], "Среда": ["Wednesday", "Sreda"], "Четверг": ["Thursday", "Četvrtak"], "Пятница": ["Friday", "Petak"], "Суббота": ["Saturday", "Subota"], "Воскресенье": ["Sunday", "Nedelja"], "В понедельник был день тренировки": ["Monday was a training day", "U ponedeljak je bio dan treninga"], "Во вторник был день тренировки": ["Tuesday was a training day", "U utorak je bio dan treninga"], "В среду был день тренировки": ["Wednesday was a training day", "U sredu je bio dan treninga"], "В четверг был день тренировки": ["Thursday was a training day", "U četvrtak je bio dan treninga"], "В пятницу был день тренировки": ["Friday was a training day", "U petak je bio dan treninga"], "В субботу был день тренировки": ["Saturday was a training day", "U subotu je bio dan treninga"], "В воскресенье был день тренировки": ["Sunday was a training day", "U nedelju je bio dan treninga"], "Вчера был день тренировки": ["Yesterday was a training day", "Juče je bio dan treninga"]};
+var I18N_WORDS = {
+  en: { 'января': 'January', 'февраля': 'February', 'марта': 'March', 'апреля': 'April', 'мая': 'May', 'июня': 'June', 'июля': 'July', 'августа': 'August', 'сентября': 'September', 'октября': 'October', 'ноября': 'November', 'декабря': 'December',
+    'Январь': 'January', 'Февраль': 'February', 'Март': 'March', 'Апрель': 'April', 'Май': 'May', 'Июнь': 'June', 'Июль': 'July', 'Август': 'August', 'Сентябрь': 'September', 'Октябрь': 'October', 'Ноябрь': 'November', 'Декабрь': 'December',
+    'янв': 'Jan', 'фев': 'Feb', 'мар': 'Mar', 'апр': 'Apr', 'июн': 'Jun', 'июл': 'Jul', 'авг': 'Aug', 'сен': 'Sep', 'окт': 'Oct', 'ноя': 'Nov', 'дек': 'Dec',
+    'Пн': 'Mon', 'Вт': 'Tue', 'Ср': 'Wed', 'Чт': 'Thu', 'Пт': 'Fri', 'Сб': 'Sat', 'Вс': 'Sun', 'пн': 'Mon', 'вт': 'Tue', 'ср': 'Wed', 'чт': 'Thu', 'пт': 'Fri', 'сб': 'Sat', 'вс': 'Sun',
+    'Понедельник': 'Monday', 'Вторник': 'Tuesday', 'Среда': 'Wednesday', 'Четверг': 'Thursday', 'Пятница': 'Friday', 'Суббота': 'Saturday', 'Воскресенье': 'Sunday',
+    'мин': 'min', 'кг': 'kg', 'см': 'cm', 'упр.': 'ex.', 'Сегодня': 'Today', 'Вчера': 'Yesterday', 'задним числом': 'logged later' },
+  sr: { 'января': 'januara', 'февраля': 'februara', 'марта': 'marta', 'апреля': 'aprila', 'мая': 'maja', 'июня': 'juna', 'июля': 'jula', 'августа': 'avgusta', 'сентября': 'septembra', 'октября': 'oktobra', 'ноября': 'novembra', 'декабря': 'decembra',
+    'Январь': 'Januar', 'Февраль': 'Februar', 'Март': 'Mart', 'Апрель': 'April', 'Май': 'Maj', 'Июнь': 'Jun', 'Июль': 'Jul', 'Август': 'Avgust', 'Сентябрь': 'Septembar', 'Октябрь': 'Oktobar', 'Ноябрь': 'Novembar', 'Декабрь': 'Decembar',
+    'янв': 'jan', 'фев': 'feb', 'мар': 'mar', 'апр': 'apr', 'июн': 'jun', 'июл': 'jul', 'авг': 'avg', 'сен': 'sep', 'окт': 'okt', 'ноя': 'nov', 'дек': 'dec',
+    'Пн': 'Pon', 'Вт': 'Uto', 'Ср': 'Sre', 'Чт': 'Čet', 'Пт': 'Pet', 'Сб': 'Sub', 'Вс': 'Ned', 'пн': 'pon', 'вт': 'uto', 'ср': 'sre', 'чт': 'čet', 'пт': 'pet', 'сб': 'sub', 'вс': 'ned',
+    'Понедельник': 'Ponedeljak', 'Вторник': 'Utorak', 'Среда': 'Sreda', 'Четверг': 'Četvrtak', 'Пятница': 'Petak', 'Суббота': 'Subota', 'Воскресенье': 'Nedelja',
+    'мин': 'min', 'кг': 'kg', 'см': 'cm', 'упр.': 'vežbi', 'Сегодня': 'Danas', 'Вчера': 'Juče', 'задним числом': 'naknadno' }
+};
+var I18N_WRE = null;
+function i18nOn() { return S.mode === 'client' && langNow() !== 'ru'; }
+function trStr(s, frag) {
+  var lang = langNow(), li = lang === 'en' ? 0 : 1;
+  var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), core = m[2];
+  if (!core || !/[А-Яа-яЁё]/.test(core)) return s;
+  var nums = core.match(/\d+(?:[.,]\d+)?/g) || [], k = core.replace(/\d+(?:[.,]\d+)?/g, '{n}'), e = I18N[k];
+  if (e) { var i = 0; return m[1] + e[li].replace(/\{n\}/g, function () { return nums[i++] || ''; }) + m[3]; }
+  var w = I18N_WORDS[lang];
+  if (!I18N_WRE) I18N_WRE = new RegExp('(^|[^А-Яа-яЁё])(' + Object.keys(I18N_WORDS.en).sort(function (a, b) { return b.length - a.length; }).map(function (x) { return x.replace(/[.]/g, '\\.'); }).join('|') + ')(?![А-Яа-яЁё])', 'g');
+  var out = core;
+  if (frag) {
+    if (!trStr._keys) trStr._keys = Object.keys(I18N).filter(function (x) { return x.length > 3 && x.indexOf('{n}') < 0; }).sort(function (a, b) { return b.length - a.length; });
+    trStr._keys.forEach(function (x) { if (out.indexOf(x) >= 0) out = out.split(x).join(I18N[x][li]); });
+  }
+  out = out.replace(I18N_WRE, function (all, pre, word) { return pre + (w[word] || word); });
+  return m[1] + out + m[3];
+}
+function i18nDom(root) {
+  if (!i18nOn() || !root) return;
+  var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+  while ((n = tw.nextNode())) { if (/[А-Яа-яЁё]/.test(n.nodeValue)) { var v = trStr(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } }
+  root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(function (e) {
+    ['placeholder', 'aria-label', 'title'].forEach(function (a) { var v = e.getAttribute(a); if (v && /[А-Яа-яЁё]/.test(v)) { var t = trStr(v); if (t !== v) e.setAttribute(a, t); } });
+  });
+}
+
+function impDomV26b (root) { i18nDom(root); impDomV26(root); }
+
+function impText (s) {
+  s = impTextV26(s);
+  if (isLb()) s = s.replace(/(\d)([\s ]?)kg\b/g, '$1$2lb').replace(/, kg\b/g, ', lb').replace(/(^|[\s(])kg\b/g, '$1lb');
+  if (isIn()) s = s.replace(/(\d)([\s ])cm\b/g, '$1$2in').replace(/, cm\b/g, ', in');
+  return s;
+}
+function impDomLatin(root) {
+  if (!isImp() || !root) return;
+  var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+  while ((n = tw.nextNode())) { if (/kg|cm/.test(n.nodeValue)) { var v = impText(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } }
+}
+
+function impDomV30 (root) { impDomV26b(root); impDomLatin(root); }
+
+function toast (msg, isErr) { return toastV26(i18nOn() ? trStr(String(msg), true) : msg, isErr); }
+/* выбор языка в настройках, рядом с единицами */
+
+function settingsViewV27 () {
+  var h = settingsViewV26(), l = langNow();
+  var sec = '<section class="sec"><div class="sec-head"><h3>Язык</h3></div>' + chipRow(LANGS, l, 'setLang') + '</section>';
+  var i = h.indexOf('<section class="sec"><div class="sec-head"><h3>Единицы</h3>');
+  return i < 0 ? sec + h : h.slice(0, i) + sec + h.slice(i);
+}
+ACT.setLang = function (el) {
+  var v = el.dataset.v; if (v === langNow()) return;
+  store.set('mt_lang', v); saveSetting({ lang: v }, true);
+  document.documentElement.lang = v; S.still = true; render();
+};
+
+function setData (d) {
+  if (S.mode === 'client' && d && d.client && d.client.settings && d.client.settings.lang && !store.get('mt_lang')) store.set('mt_lang', d.client.settings.lang);
+  setDataV26(d);
+  if (S.mode === 'client') document.documentElement.lang = langNow();
+}
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v27: бета, «как новый пользователь»: регистрация с нуля, ничего не сохраняется ═══════════ */
+var IS_BETA = /\/beta\//.test(location.pathname) || location.protocol === 'file:';
+var FRESH = IS_BETA && /[?&]fresh\b/.test(location.search);
+var FRESH_WRITES = { clientSaveSettings: 1, clientSaveProfile: 1, clientSaveMeasure: 1, clientSaveInjury: 1, clientSaveIntake: 1 };
+
+function settings () { var s = settingsV27(); if (FRESH && S.mode === 'client') s.onboarded = false; return s; }
+
+function api (fn) { if (FRESH && FRESH_WRITES[fn]) return Promise.resolve(S.data); return apiV27.apply(null, arguments); }
+function freshStart() {
+  FRESH = true; S.log = null;
+  S.onb = { step: 0, s: clone(settings()), p: {}, nick: '', consent: false };
+  S.view = 'welcome'; render(); window.scrollTo(0, 0);
+}
+
+function afterFirstData (d) { afterFirstDataV27(d); if (FRESH && S.mode === 'client') { S.onb = { step: 0, s: clone(settings()), p: {}, nick: '', consent: false }; S.view = 'welcome'; } }
+var onbDoneV27 = ACT.onbDone;
+ACT.onbDone = function () {
+  if (!FRESH) return onbDoneV27.apply(this, arguments);
+  var o = S.onb;
+  if (!o.nick || !o.consent) { o.step = 0; render(); return; }
+  FRESH = false; S.onb = null; S.view = 'home'; render(); window.scrollTo(0, 0);
+  toast('Тест закончен. Ничего не сохранилось, твой дневник как был');
+};
+ACT.freshTest = function () { freshStart(); };
+
+function settingsView () {
+  var h = settingsViewV27();
+  if (!IS_BETA) return h;
+  return h + '<section class="sec"><div class="sec-head"><h3>Для теста</h3></div><button class="btn block" data-a="freshTest">Пройти регистрацию как новый пользователь</button><p class="muted small" style="margin-top:8px">Покажет все экраны регистрации с нуля. Ничего не сохранится.</p></section>';
+}
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v28: схема мышц на детальной иллюстрации. Картинки и контуры: js-rich-body-highlighter, MIT License, см. body/LICENSE-js-rich-body-highlighter.txt ═══════════ */
+var BODY_B = {"male-front":[["pectoralis","m160.3 69.6-2.0-3.4-2.6-1.9-5.7-1.7-7.5-1.2-7.6-0.1-3.1 0.2-2.7 1.3-3.9 2.4-3.8 3.0-5.1 4.1-4.5 5.4-3.0 4.5-1.5 2.6-0.4 1.6 0.2 1.6 0.6 1.5 0.8 2.2 2.1 3.1 2.9 4.1 3.7 4.5 3.1 3.1 3.6 2.2 3.9 1.2 4.3 0.5 5.3-0.3 5.7-1.1 5.5-1.6 5.1-1.9 4.2-2.3 2.4-3.1 0.8-3.0 0.4-3.2v-4.4l-0.1-5.5 0.1-5.3-0.3-3.9-0.4-3.1z M166.8 87.1l-0.1-4.6v-4.3l0.2-4.4 1.1-3.8 1.8-3.4 2.8-2.1 4.2-1.2 5.7-0.9 5.7-0.6 5.1-0.3 3.4 0.3 3.6 1.7 3.8 2.4 3.8 2.9 3.1 2.5 2.7 2.9 2.1 2.8 2.4 3.5 2.0 2.7 0.8 1.9v2.0l-0.8 2.6-1.3 2.6-2.5 4.0-2.7 3.4-3.2 3.5-3.7 3.6-4.8 2.3-4.0 1.1-4.0 0.2-5.4-0.8-6.1-1.5-5.5-1.8-4.0-1.7-3.2-2.0-1.6-2.4-1.1-2.8-0.3-3.5-0.1-3.5z",16.67,44.98],["rectus_abdominis","M103.1 108.3l0.1-3.5v-6.1l-0.1-1.6-0.6-1.4-0.9-1.0-0.9-0.7-1.3-0.2-1.9 0.4-3.5 1.3-3.5 1.3-4.0 1.4-2.8 1.0-1.8 1.2-1.1 1.2-0.8 1.3-0.5 1.7-0.3 1.8v1.7l0.1 2.6 0.2 2.7 0.4 2.2 0.8 1.6 0.9 1.0 1.3 0.3 1.0-0.2 2.1-1.0 2.5-1.0 2.4-1.0 2.6-0.8 2.9-0.9 2.3-0.3 1.6-0.2 1.4-0.7 1.1-1.0 0.4-1.0 0.0-1.4z M106.3 106.1l0.0-3.3 0.0-2.5 0.1-2.3 0.3-1.9 0.7-1.1 1.1-0.6 1.5-0.2 1.4 0.1 2.8 0.8 2.8 1.0 2.9 1.0 2.7 1.0 2.3 0.8 1.9 1.2 1.6 1.6 1.2 1.7 0.5 1.7 0.2 2.4 0.1 2.5-0.2 2.7-0.6 2.6-0.7 1.8-1.2 1.2-0.8 0.3-1.0-0.1-2.3-1.0-2.4-1.0-2.3-1.0-2.0-0.5-2.8-0.5-2.9-0.6-2.3-0.4-1.3-0.5-0.8-0.9-0.5-1.1z M85.8 138.2l2.5-0.9 2.2-0.5 2.5-0.4 3.1-0.3 2.4-0.1 1.7-0.1 1.4-0.6 0.9-1.2 0.5-1.8 0.0-3.6v-4.4l0.0-3.9v-1.8l-0.4-1.2-0.8-1.1-1.2-0.4-1.80.0-2.7 0.7-2.7 0.9-3.4 1.0-3.8 1.5-3.1 1.4-1.7 1.4-0.8 1.7-0.2 1.70.0 2.5 0.3 2.2 0.3 2.3 0.4 1.8 0.5 1.6 0.8 1.1 1.1 0.6z M106.3 132.6l0.0-3.6v-9.3l0.2-1.7 0.5-1.2 0.9-0.7 0.8-0.4 1.2-0.1 1.9 0.5 4.0 1.1 2.9 0.8 3.1 1.1 2.3 0.7 1.9 1.0 1.4 1.0 0.6 1.9 0.5 2.10.0 2.3-0.1 2.3-0.3 2.4-0.6 2.3-0.8 1.6-1.0 1.2-0.9 0.5-0.80.0-1.3-0.6-2.6-0.8-3.6-0.6-3.0-0.3-2.8-0.1-1.6-0.1-1.5-0.7-0.7-0.7-0.5-0.9z M88.5 157.9h2.5l2.8 0.0 2.50.0 2.3-0.2 1.9-0.4 1.5-1.2 1.0-1.3 0.2-1.0 0.0-4.40.0-4.8 0.0-3.0-0.1-1.2-0.4-1.1-0.7-1.1-0.9-0.5-0.9-0.1-1.9 0.1-3.4 0.5-3.5 0.5-3.9 0.7-2.3 0.3-1.4 0.9-1.1 1.9-0.2 2.4 0.1 2.4 0.1 2.3 0.5 2.6 0.5 2.4 0.9 1.6 1.0 1.1 1.3 0.4z M106.0 154.4l-0.2-3.8v-7.5l0.4-2.4 0.8-1.6 0.8-1.0 0.6-0.2 1.7 0.0 2.8 0.3 2.6 0.3 2.5 0.3 2.6 0.5 2.2 0.4 1.6 0.6 0.7 0.6 0.7 1.1 0.3 1.10.0 2.40.0 2.3-0.1 2.3-0.3 2.4-0.4 1.7-0.9 1.8-1.0 1.1-1.7 0.5-2.50.0-2.60.0-2.70.0-2.9-0.1-2.1-0.4-1.8-0.9-0.7-0.8z M103.0 162.1l-1.3-1.5-0.9-0.8-2.1-0.2-4.5 0.1h-6.1l-1.9 0.0-1.1 0.5-0.6 0.9-0.2 1.2-0.1 1.5 0.0 1.6 0.3 2.2 0.4 2.0 0.3 2.2 0.8 3.2 0.9 3.7 0.8 3.4 1.0 3.8 1.2 3.7 1.3 3.3 1.6 3.9 1.5 2.5 1.3 1.4 1.3 1.2 1.9 1.0 1.9 0.4 1.5-0.2 0.9-0.7 0.5-1.20.0-36.0-0.3-2.0z M106.0 161.8l1.1-1.3 0.9-0.8 1.9-0.3 2.0 0.0 3.50.0 2.8 0.0 2.6 0.1h2.0l1.3 0.7 0.6 1.2 0.1 1.8 0.0 1.9-0.1 2.1-0.6 2.5-0.8 3.6-0.8 3.4-1.0 3.9-1.1 4.1-1.3 3.9-1.4 3.8-1.3 2.9-1.3 2.8-1.0 1.7-1.3 1.4-1.0 0.7-1.3 0.8-1.3 0.4-1.5 0.1-1.2-0.2-0.8-0.6-0.5-0.80.0-1.9 0.2-7.5 0.1-8.5v-9.3l-0.1-8.10.0-2.20.0-1.4z",75.67,59],["obliques","M59.8 109.7l1.3 0.7 1.2 0.6 1.0 0.4 1.3 0.3 0.9-0.2-0.2-1.0-1.2-1.6-0.9-1.9-0.5-1.4-1.3-1.0-1.9-0.5-1.20.0-0.6 1.1 0.1 1.5 0.4 1.2z M67.0 111.2l1.4 0.6 1.1 0.3 1.6-0.2 2.0-0.4 1.5-0.7 0.9-0.5 0.6-1.0 0.0-2.0-0.3-2.2-0.5-1.2-0.8-0.7-0.9-0.5h-1.6l-2.0 0.5-1.9 0.3-1.5 0.0-1.3 0.3-0.7 0.4-0.6 0.7-0.2 0.7 0.1 0.8 0.4 1.1 0.6 0.9 0.7 0.9z M75.1 125.5l0.8 0.2 0.8-0.3 0.4-0.7 0.2-1.20.0-1.2-0.1-1.7-0.2-1.4-0.3-1.6-0.2-1.4-0.2-1.5-0.3-1.1-0.7-0.6-0.8-0.4h-1.2l-1.3 0.1-1.3 0.3-1.2 0.5-0.7 1.0-0.6 0.9-0.1 1.3 0.3 1.2 0.3 1.5 0.3 1.2 0.6 0.8 1.2 0.8 1.3 1.0 1.0 0.7 0.9 0.9z M61.4 118.8l0.9 0.8 1.0 0.9 0.8 0.5 1.0 0.2 1.2-0.1 0.7-0.6 0.2-1.3-0.2-1.9-0.2-1.3-0.6-1.3-0.9-1.0-0.9-0.9-1.3-0.6-1.3-0.2-0.9-0.3-0.9-0.1-0.5 0.4-0.4 0.8-0.1 1.5 0.3 1.3 0.5 1.2 0.7 1.2z M77.6 140.4l1.1-0.6 0.2-1.0-0.1-1.8-0.3-2.5-0.2-2.2-0.2-1.8-0.3-1.5-0.8-1.2-2.1-1.5-1.6-1.0-2.0-1.5-1.4-1.0-1.1-0.7-1.3 0.1-0.6 0.3-0.5 0.80.0 1.6 0.3 2.4 0.5 1.9 0.6 1.7 0.8 1.5 1.2 1.2 2.2 1.9 2.3 2.1 1.6 1.4z M63.0 128.5l-1.1-1.6-0.9-1.6-0.7-1.3-0.5-1.7-0.2-1.2-0.1-1.3 0.3-0.6 0.4-0.2 0.5 0.2 1.3 1.2 1.1 0.8 1.4 1.0 0.7 0.9 0.2 1.4 0.2 1.7 0.1 1.4 0.5 1.2 0.4 0.90.0 0.5-0.2 0.4-0.4 0.1-0.9-0.5-1.0-0.8z M79.4 157l0.7-0.5 0.1-1.2 0.1-2.1v-2.0l-0.1-1.8-0.2-1.7-0.3-1.9-0.6-1.4-0.9-1.8-1.0-1.4-2.6-2.5-3.3-2.7-1.9-1.8-1.4-1.5-0.8-0.7-0.9-0.1-0.9 0.5-0.6 0.8-0.1 1.4 0.1 1.4 0.4 1.5 0.3 1.5 0.1 1.2 0.1 1.6 0.3 1.3 1.4 1.6 1.8 1.7 2.0 2.1 2.3 2.3 1.8 2.0 1.4 1.7 1.1 1.1 1.0 0.9z M84.9 194.5l1.0-0.5 0.4-0.9-0.1-1.6-0.4-2.8-0.6-3.3-0.7-3.1-0.6-2.5-0.4-1.7-0.7-1.5-1.0-1.6-0.6-0.7-0.8 0.4-0.5 0.9-0.5 0.6-1.0 0.5-1.2 0.3-1.5 0.1-1.4 0.0-1.2-0.2-0.6 0.3v0.6l0.9 1.4 1.4 2.2 1.0 2.1 0.9 1.7 1.3 1.5 1.8 2.0 1.6 1.9 1.7 1.7 1.1 1.0z M81.0 173.9l0.8-1.3 0.5-1.6 0.2-2.0-0.4-3.0-0.8-3.2-1.0-2.0-1.6-2.5-3.6-4.4-2.1-2.3-2.0-2.1-2.0-2.0-1.8-1.8-1.4-1.2-0.6 2.8-0.5 2.9-0.4 2.2-0.5 2.3-0.4 2.3-0.3 3.1-0.2 3.0 0.0 2.7 0.4 2.4 0.9 1.3 0.9 1.3 1.5 1.5 2.4 2.0 2.0 1.7 1.2 0.7 1.5 0.1 1.9-0.1 1.8-0.3 1.2-0.6 0.7-0.8 0.4-0.6z M123.8 194.6l1.3-0.8 1.7-1.7 1.9-1.8 2.0-2.3 1.5-1.5 1.1-1.8 1.5-2.7 1.4-2.8 0.7-1.3-0.4-0.4-0.8 0.0-0.9 0.3-1.30.0-1.5-0.2-1.1-0.6-1.2-0.8-0.6-0.8-0.4-0.7-0.6-0.2-0.5 0.7-0.6 1.7-0.3 1.5-0.7 2.0-0.5 1.9-0.6 2.5-0.6 2.1-1.0 3.8-0.2 1.4-0.1 0.8 0.1 0.7 0.1 0.5 0.2 0.5z M133.5 177.3l1.20.0 1.5-0.2 1.2-0.1 1.4-0.7 2.2-1.8 1.3-0.8 1.9-1.2 1.9-2.1 0.9-2.4 0.8-3.30.0-2.6-0.2-3.0-0.6-4.2-0.6-3.1-0.5-2.9-0.2-2.9v-1.9l-0.1-1.3-0.8 1.0-1.1 1.7-1.9 2.2-1.9 2.0-2.5 2.3-2.1 2.2-1.7 1.9-1.4 1.6-1.2 1.6-1.4 2.1-0.8 2.0-0.5 1.9-0.3 1.8-0.1 1.6-0.2 1.9 0.2 1.6 0.3 1.1 0.5 0.5 0.6 0.3 0.3 0.6 0.4 0.6 0.6 0.6 0.8 0.5 1.1 0.5z M130.7 157.5l1.6-1.5 1.9-2.0 2.0-2.1 2.1-1.9 1.6-1.6 1.8-1.9 1.5-2.1 1.2-2.0 0.6-1.1 0.2-1.10.0-1.8 0.3-1.7-0.1-2.2-0.2-1.7-0.5-0.7-0.7-0.3-0.7-0.1-0.6 0.3-0.9 1.2-0.9 1.3-1.6 1.5-1.7 1.3-1.8 1.5-1.7 1.6-1.2 1.2-0.8 1.1-1.0 1.5-0.5 1.5-0.4 1.7-0.2 1.9-0.3 2.0-0.2 1.6-0.1 1.3 0.0 1.1 0.3 1.2 0.1 0.7z M132.0 141.1l1.8-1.7 1.6-1.4 2.1-1.7 1.5-1.2 1.6-1.6 1.3-1.8 1.0-1.5 0.5-2.3 0.6-2.6 0.1-2.0-0.7-0.8-1.0-0.6-1.1 0.0-1.5 0.9-1.3 1.2-1.5 1.0-2.0 1.5-1.3 1.3-1.1 1.4-0.6 1.5-0.4 1.7-0.4 1.8-0.3 1.9-0.1 1.1-0.1 1.1 0.1 1.1 0.3 0.6 0.5 0.5z M133.3 127.1l1.6-1.4 2.1-1.5 1.8-1.3 1.6-1.2 0.9-1.3 0.4-2.4 0.1-1.9-0.3-1.2-1.5-0.9-1.4-0.9-1.7 0.0-1.4 0.3-1.0 1.0-0.9 1.7-0.9 2.6-0.6 2.3-0.1 2.30.0 2.1 0.5 1.0z M135.9 110.9l-1.0-0.4-0.7-0.8-0.4-1.1 0.0-1.5 0.3-1.7 0.3-1.4 0.6-0.9 1.2-0.4 2.0-0.1 1.9 0.3 1.7 0.4 2.4 0.7 1.6 0.8 0.1 1.0-1.1 1.9-1.0 1.9-0.4 0.7-0.9 0.4-1.3 0.4-0.4 0.5-0.8 1.0-1.7-0.5-1.9-0.6z M148.0 110.9l1.6-0.8 1.4-1.3 0.6-1.4 0.3-1.50.0-1.0-1.2-0.2-1.4 0.2-1.7 0.9-1.1 1.4-0.7 1.3-0.6 1.2-0.3 0.9 0.2 0.6 1.0 0.2 1.3-0.2z M145.0 120.8l2.1-1.1 1.3-0.8 1.3-0.9 0.8-1.1 0.4-1.1 0.1-1.8-0.1-1.5-0.2-0.8-0.7-0.3-1.2 0.2-1.9 0.5-1.2 0.3-1.2 0.6-0.7 0.5-0.4 1.5-0.3 1.3-0.1 1.5-0.2 0.9 0.1 1.0 0.4 0.8 0.9 0.2z M144.1 130.6l0.8 0.2 1.0-0.4 1.0-1.4 1.3-1.8 1.0-1.8 0.6-1.8 0.3-1.2 0.1-1.3 0.2-1.5-0.5-0.3-0.9 0.2-1.2 0.7-1.0 0.7-0.9 0.4-0.6 0.5-0.3 0.9v1.0l-0.2 1.2-0.1 1.2-0.2 1.1-0.2 0.9-0.2 1.1-0.1 0.7z",75.14,54.77],["deltoids","M143.9 94.5l1.9-1.9 3.3-1.0 5.3-0.3 5.3 0.2 5.9 1.0 4.8 1.9 3.4 2.6 3.4 3.5 3.3 4.8 2.3 5.2 1.3 5.5 0.4 4.0v5.4l-0.2 4.4-0.9 4.2-0.6 2.3-3.2-3.8-3.0-2.7-3.3-2.9-3.7-3.9-3.4-4.2-3.4-4.7-4.0-5.4-2.9-3.8-3.7-3.6-4.4-3.4-3.1-2.1z M27.5 135.7l2.1-2.5 3.2-3.1 2.3-2.0 2.3-2.1 3.3-3.2 1.8-1.9 2.5-3.4 2.7-4.3 2.5-3.5 3.7-4.4 3.8-3.7 3.9-3.0 2.4-1.9 2.5-2.7-0.5-1.6-2.1-1.3-4.3-0.3-5.7 0.1-4.7 0.5-4.9 0.9-4.8 2.2-3.9 2.9-3.2 3.7-2.7 3.9-1.9 4.4-1.7 5.1-0.7 6.2v4.3l0.4 4.8 0.3 3.2z",75.67,13.49],["biceps","M18.9 160.9l1.1-6.3 1.3-5.6 2.2-7.2 1.8-5.0 1.3-4.0-0.5-1.9-0.8-1.5-0.4-0.8-0.8 0.4-1.3 2.3-1.3 2.6-1.5 3.5-0.8 2.9-0.8 2.7-0.4 3.1-0.3 3.0-0.2 3.9-0.1 2.9-0.2 3.6-0.1 2.2 0.3 1.4 0.6 0.1 0.8-0.9z M27.1 179.3l2.3-1.5 4.0-2.5 2.9-2.9 2.4-3.3 2.3-3.8 2.0-3.9 2.0-4.6 1.5-4.7 1.1-3.9 1.0-4.0 0.7-3.4 0.5-3.7 0.4-3.3 0.1-3.4v-6.7l-0.1-2.0-0.2-1.1-0.4-1.4-0.6-1.1-1.2-0.6-1.9 0.3-3.2 1.4-3.7 2.0-2.3 1.3-2.0 1.6-2.3 2.8-1.6 2.9-1.8 3.5-1.5 3.7-1.1 3.2-1.3 3.6-0.9 3.3-0.6 3.2-1.0 3.7-0.4 3.5-0.5 3.7 0.1 3.2 0.2 3.1 0.7 3.2 0.6 3.0 0.7 1.9 0.9 0.2 0.6 1.3 0.3 1.3z M192.5 155.5l0.3-3.3v-4.5l-0.1-3.7-0.2-2.5-0.7-3.0-0.8-2.2-1.2-2.4-1.0-2.0-1.0-1.7-0.6-0.6h-0.6l-0.7 1.5-0.4 1.3-0.1 1.9 1.1 3.8 1.1 3.5 1.0 3.4 0.7 2.1 0.7 2.5 0.6 1.4 0.9 1.3 0.5 1.8 0.3 1.1z M181.0 130.0l-2.4-3.2-2.5-2.4-2.9-1.8-3.0-1.7-2.1-1.2-2.1-0.8-1.3-0.4-1.0 0.7-0.8 1.8-0.5 1.7-0.4 2.8-0.1 3.3 0.1 3.8 0.2 3.4 0.4 3.6 0.3 3.0 0.6 3.3 0.7 3.5 0.8 3.5 1.2 3.8 1.5 3.9 1.5 3.5 1.4 2.7 1.3 2.2 2.1 2.9 1.8 2.1 2.8 2.6 2.2 1.4 2.1 1.2 1.6 0.6 0.5-0.2 0.5-1.2 1.0-2.1 1.0-1.7 0.9-2.7 0.6-4.0 0.1-3.9v-4.5l-0.3-4.2-0.7-4.2-1.6-6.1-1.5-5.1-1.6-4.7-1.6-3.5z",74.88,20.64],["forearms","M-2.2 181.7l1.6 0.4 2.1 0.5 2.3 1.0 2.6 0.9 1.9 0.5 2.3 0.7 1.7 1.0 0.7-0.2 1.1-4.5 1.9-4.3 2.1-5.7 2.7-5.1 2.9-5.1 2.7-4.6 2.3-3.6 2.7-5.3 1.8-4.4 1.5-4.4 1.0-5.0 0.5-2.8 0.1-3.4-0.3-1.3 0.1-0.8 0.4-0.8 1.0-0.6 0.5-2.9 0.1-3.0 0.3-1.8-0.6-0.4-1.4 1.8-2.0 2.3-2.9 1.9-3.8 2.7-2.6 2.5-1.6-0.4-1.6-1.5-1.3-2.9-1.0-3.1-0.9-3.4-0.5-3.0-0.1-1.8-0.6-0.9-1.7-0.8-2.0 1.2-1.8 2.8-1.8 2.9-2.0 4.1-2.3 5.3-1.3 4.4-1.0 5.5-0.8 6.8-0.4 6.5-0.2 5.5-0.7 5.6-0.8 5.4-0.8 4.5-1.6 6.6s-1.7 4.4-0.5 4.5z M197.4 187.1l1.8-0.8 2.1-0.9 1.8-0.6 2.8-0.8 2.6-0.5 1.8-0.5 1.5-0.4 0.7-0.8-0.8-4.1-2.2-8.3-1.2-7.0-0.6-7.6-0.3-8.2-0.4-6.1-0.9-6.7-1.6-5.9-2.2-5.2-2.4-4.4-1.9-3.4-2.7-4.5-1.7-0.7-1.9 0.1-1.0 2.2-0.8 5.7-0.7 2.7-0.8 2.6-1.2 2.1-1.2 1.0-1.1 1.2-2.4-0.9-2.6-2.4-2.2-1.8-2.4-1.5-1.7-1.4-1.0-1.4-0.9-0.4-0.4 0.3-0.2 1.2 0.8 4.8 0.6 1.6 0.8 0.8v1.5l0.1 2.7 0.7 5.2 1.1 4.9 1.6 5.1 2.8 6.1 3.5 5.9 3.1 4.9 2.5 3.7 1.4 2.8 1.2 3.5 1.5 3.4 1.4 3.4s1.6 7.9 3.2 7.8z",75.94,77.79],["trapezius","M68.6 156.9c7.5 0.7 6.2 1.7 11.4-2.9 2.3-2.1 4.1-4.6 5.1-6.6 0.4-0.8 0.5-1.5 0.6-2.4 0.1-1.1 0.1-1.9 0.1-2.6 0.2-4.2-0.8-2.0-3.70.0l-5.8 3.4-5.5 3.0-4.7 2.7s-3.8 2.2-4.0 2.2c-2.3 1.8-2.0 2.2 0.0 2.5 2.3 0.4 6.4 0.7 6.4 0.7z M137.8 157.5l4.0-0.4 3.9-0.4 2.7-0.6s2.7-0.6-0.7-2.0l-3.3-2.1-3.6-2.1-3.2-2.0-3.1-1.7-2.7-1.6-2.1-1.3-1.9-1.5c-0.9-0.7-4.2-4.8-3.3-0.2l0.1 2.2 0.2 2.4c0.3 1.4 1.0 2.2 1.9 3.3l1.7 1.7 1.4 1.4 2.0 1.9 1.9 1.8c1.6 1.5 1.9 1.3 4.1 1.2z",75.94,-54.24],["quadriceps","M56.5 207.8l1.4-1.3 1.3-2.1 1.0-3.1 0.6-3.0 0.2-3.1 0.1-5.4 1.3 2.1 0.9 1.8 0.6 0.5 0.8-0.3 1.1-1.9 1.0-2.2 0.4-0.4-0.1 3.7 0.0 4.3 0.4 3.8 1.1 4.3 1.5 3.1 2.0 2.6 1.4 1.1 2.20.0 2.6-1.4 2.5-2.4 2.1-3.5 1.1-2.8 1.3-3.6 3.8-13.3 4.0-11.1 4.6-14.1 2.2-12.1 0.8-9.2-0.2-7.6-3.2-5.0-2.8-8.4-3.8-7.4-6.4-8.0-4.2-5.4-7.8-7.2-7.6-6.0c-2.2 6.1-0.3 0.7-2.8 8.6l-6.8 14.7-2.0 7.0-2.4 9.5-1.8 8.8-2.0 10.3-1.4 10.5-0.6 9.5 0.8 11.3 1.8 10.7 2.8 9.7 2.2 7.4 1.8 4.2z M134.8 212.9l3.1-3.5 2.4-4.2 1.3-3.8 0.6-4.9 0.3-3.7 0.3-3.4 1.1 2.3 0.8 2.3 0.8 0.7 1.0-1.7 0.8-2.1 0.8-1.5 0.8 1.5-0.4 5.1 0.4 5.1 0.4 2.8 1.7 2.5 1.4 1.7 0.8-0.3 1.5-3.5 2.1-8.0 1.7-4.9 1.8-7.3 1.5-4.9 1.0-6.9 0.8-8.0-0.1-8.3-1.0-10.5-2.0-11.1-2.3-10.7-3.0-11.1-6.2-16.9c-3.1-6.6-2.8-6.7-5.6-10.7l-6.2 5.4-5.2 4.4-2.5 3.5-3.2 3.2-3.9 5.3-3.0 5.2-3.1 5.2-1.5 4.8-1.1 3.8-1.5 2.3-3.5 3.4 0.1 5.9 0.8 9.3 1.4 11.0 2.8 11.7 3.2 8.9 2.1 5.6 1.7 7.3 1.5 6.9 1.7 5.6 2.3 4.2 3.4 3.4 2.5 1.7z",75.14,151.34],["calves","M72.1 168.2l-1.7-5.3-1.4-6.7-1.0-4.7v-4.8l1.1-5.8 1.8-5.3 2.3-5.1 2.4-4.0 1.3-2.0s1.6-3.7 1.9 0.2l0.7 4.8 0.8 6.2 0.8 5.7 0.6 5.5-0.1 7.9-0.8 5.9-1.6 5.1-2.0 4.4s-1.2 2.4-2.1 3.0c-1.0 0.3-2.9-5.0-2.9-5.0z M133.2 125.0s-1.9-3.9-2.5-0.8l-0.6 5.1-0.8 7.5-0.5 4.9-0.3 3.3-0.1 5.0 0.2 4.8 0.6 4.1 0.8 4.2 1.2 3.9 1.8 4.3s1.8 5.6 3.0 0.4l2.3-5.9 1.5-5.1 1.2-4.9 0.7-4.8 0.1-2.8-0.4-4.7-1.2-4.1-1.3-3.9-1.4-3.5-2.3-3.9z",74.61,266.96],["adductors","M157.4 263.3 L172.0 272.5 L177.3 283.1 L175.9 299.0 L169.3 317.5 L164.0 325.4 L160.1 309.6 L156.1 285.8 Z M203.7 263.3 L189.2 272.5 L183.9 283.1 L185.2 299.0 L191.8 317.5 L197.1 325.4 L201.1 309.6 L205.1 285.8 Z",0,0]],"female-front":[["calves","M79.6 172.3l-2.3-8.9-1.3-7.3-0.6-6.0-0.1-5.2 0.6-4.8 1.0-4.2 1.4-4.6 2.0-3.9 2.4-3.0 0.3 1.7 0.3 5.2 0.7 8.0 0.3 11.7-0.3 7.9-1.1 6.2-1.5 4.6z M129.4 172.6l1.5-4.2 1.3-4.1 1.1-6.2 0.7-5.3 0.4-4.9 0.1-3.1-0.4-4.2-1.8-6.0-1.7-4.1-2.1-3.1-1.7-2.4-0.6 0.1v4.9l-0.6 7.6-0.4 8.4v12.8l0.6 4.6 0.8 3.2 1.5 4.1z",76.2,268.82],["quadriceps","M72.0 85.3l-1.7 4.4-2.8 6.2-3.1 6.0-2.8 3.8-2.1 2.7-1.8 2.6-1.0 5.8-1.6 8.1-1.8 11.4-0.4 8.9-0.4 6.5 0.4 7.6 1.6 11.7 2.0 10.8 1.1 5.3 0.8 3.0 1.3 4.2 1.5 4.6 0.9 3.2 1.2 3.7 0.7 1.5h0.6l0.9-1.0 1.6-2.7 1.2-3.2 0.8-3.7 0.2-4.3v-3.4l0.7-1.9 0.6-0.3 1.1 4.5 0.7 0.6 0.8-0.5 0.4-2.3 1.3-1.3 0.6-0.3 0.2 2.6v4.4l0.5 3.9 0.5 3.9 0.9 3.9 1.2 3.0 1.0 2.0 1.2 0.9 1.2-0.6 1.9-2.6 1.7-3.4 1.8-4.8 1.1-5.5 1.3-4.9 1.1-4.7 0.9-4.5 1.2-5.8 1.2-5.9 1.3-4.7 1.8-6.9 1.1-5.0 1.0-6.3 0.9-6.9 0.3-6.1-0.2-5.9v-3.2l-2.4-4.0-1.7-4.3-2.8-5.7-2.4-4.5-4.7-5.8-3.6-4.7-4.0-4.4z M137.4 85.2l1.3 2.7 1.8 4.6 3.0 6.4 3.5 7.2 3.2 6.1 2.3 4.1 1.0 1.6 0.9 5.8 1.2 6.8 0.8 5.0 0.4 9.2 0.4 2.9-0.2 6.9-0.6 7.2-1.1 7.7-1.3 7.7-1.2 6.0-1.3 3.8-1.6 5.0-1.8 4.8-1.4 6.0-0.7 2.4-0.6 1.4-1.1 0.4-1.2-1.3-1.4-3.3-1.3-4.1-0.1-3.1-0.4-2.9-0.4-2.5-0.6-0.6h-0.6l-0.7 0.8 0.1 2.0-0.6 1.2-0.6 0.7-1.0-1.1v-1.5l-0.4-0.8-1.1-0.1-0.2 2.0 0.3 3.6-0.2 3.6-0.3 3.1-0.8 2.7-1.2 3.2-1.2 2.1-1.3 1.5-1.1 0.3-1.9-1.4-1.6-2.0-1.4-3.2-1.1-3.3-1.3-5.0-1.2-6.6-0.9-3.6-0.4-4.1-1.7-6.9-2.3-9.3-1.4-6.7-1.3-6.8-0.9-5.4-0.7-5.8-0.7-7.6v-6.2l0.2-3.9 1.7-2.8 2.2-4.5 1.4-3.0 2.4-4.7 3.0-4.3 2.6-3.7 3.2-4.2 3.7-4.4 3.4-3.5z",76.46,156.37],["rectus_abdominis","M106.6 150.7s0.2-1.4 1.1-2.0c0.7-0.4 3.5-0.6 3.5-0.6l4.30.0s2.8-0.1 2.8 0.1c0.9 0.0 1.5 0.9 1.5 0.9l0.6 4.4-0.1 6.2-1.3 8.4-2.4 11.4-2.8 10.1-1.7 4.2-2.0 2.5-2.0 1.0-1.5 0.3s-0.6 0.1-1.2-0.9l0.3-18.3 0.6-12.0v-9.4z M101.4 197.6c1.6-0.1 2.0-0.9 2.0-0.9l0.2-7.0-0.2-12.1 0.1-10.8-0.2-8.1-0.1-4.80.0-2.7s-0.1-1.2-0.4-1.8c-0.3-0.6-1.7-0.7-1.7-0.7l-2.80.0-3.8 0.2-2.3 0.1h-1.5c-0.9 0.1-1.4 1.0-1.4 1.0l-0.1 2.8-0.2 4.5 0.7 5.2 0.8 6.7 1.5 8.1 1.8 7.1 2.1 6.5 2.0 4.1 2.1 2.3z M91.0 147.7l2.6-0.2 M91.4 147.5l2.1-0.1 3.8-0.3 2.7-0.2 1.9-0.4 1.2-1.2 0.4-2.60.0-3.4 0.0-3.0-0.1-2.30.0-2.2-0.7-0.8h-1.5l-4.6 1.1-5.1 1.8-1.8 0.9-1.1 1.1-0.4 1.2 0.1 2.2s0.4 2.3 0.4 2.4c0.0 0.2 0.3 1.6 0.3 1.6l0.3 1.9 0.2 1.4 0.5 0.7 0.7 0.2z M107.8 146.1l2.2 0.2 2.7 0.1 2.5 0.1 1.80.0 1.8-0.2 1.3-0.9 0.5-1.5 0.2-2.6 0.1-3.1-0.1-3.0-0.6-1.9-1.6-1.1-3.6-0.8-4.0-0.6-2.0-0.2-1.7 0.3-0.9 0.7-0.3 2.2v3.9l0.0 2.6 0.1 2.20.0 1.6 0.4 1.1 0.6 0.7z M89.4 132.0l1.8-0.7 2.1-0.7 3.0-1.0 2.3-0.6 2.2-0.8 1.8-0.6 0.6-1.1 0.1-3.90.0-3.10.0-2.1-0.3-1.8-0.8-0.8-1.8 0.1-2.7 0.9-3.3 1.6-2.7 1.2-2.8 1.8-1.4 1.5-0.2 1.1-0.1 1.6 0.0 1.7 0.2 1.3 0.3 1.5 0.4 1.8 0.4 0.9z M107.5 127.6l2.5 0.5 3.0 0.6 2.0 0.5s2.5 0.4 2.5 0.5 1.4 0.3 1.4 0.3l0.9-0.2 1.2-0.8 0.8-1.7 0.5-1.90.0-1.5-0.5-2.3-1.2-2.0-2.3-1.3-2.8-1.4-2.5-1.1-2.1-0.9-1.4-0.3-1.4-0.2-1.1 0.6-0.5 1.40.0 1.6 0.1 2.70.0 2.1-0.1 1.9 0.1 1.3 0.2 0.8z M87.9 118.4c1.3-0.2 2.4-1.2 2.4-1.2l2.4-1.3 3.1-1.6 2.6-1.2 2.3-0.9 1.3-0.5 1.0-0.9 0.1-1.8-0.1-4.0 0.0-2.1v-1.4l-0.5-0.7-0.7-0.8-1.3-0.1-2.1 0.8-3.2 1.2-2.8 1.3-2.1 0.7-1.7 0.8-1.4 1.1-0.9 1.1-0.5 1.70.0 2.8v2.0l0.1 1.9 0.2 1.2 0.5 1.4s0.5 0.7 1.2 0.7z M107.4 111.7l2.0 0.6 2.4 0.9 2.4 0.9 2.7 1.3 2.1 0.9 1.5 0.9 1.1 0.3 1.0-0.7 1.0-1.7 0.3-2.80.0-2.6-0.2-2.5-0.7-1.6-1.8-1.3-3.6-1.2-2.1-1.0-2.9-1.5-1.6-1.0-1.2-0.5-1.10.0-1.3 0.8-0.8 1.4-0.2 2.0 0.2 2.4 0.0 2.0 0.1 1.9 0.1 0.9z",76.73,66.15],["obliques","M90.4 193.0l1.0-0.2 0.8-0.8 0.1-0.8-0.4-2.2-0.8-3.9-1.0-3.9-1.1-4.2-0.5-2.5-0.6-1.1-0.7-0.4-0.9 0.4-0.8 0.9-1.1 0.6-1.1 0.4-1.5 0.1-1.9 0.2-1.3-0.3-1.0 0.2-0.4 0.9 0.7 2.1 1.2 2.2 1.8 2.0 2.8 3.2 2.8 3.3 1.8 1.9z M118.4 190.6l1.0 1.0 0.8 0.5 0.8 0.3 1.3-1.0 3.3-4.4 2.7-3.3 1.5-1.9 0.8-1.3 1.0-2.4 0.3-1.4-0.1-1.3-0.8-0.4-1.1 0.4h-1.7l-1.7-0.7-1.5-1.1-1.1-1.2-0.6-0.8-0.8 0.2-0.6 2.2-1.4 5.8-1.0 4.6-0.8 3.3-0.3 1.3z M124.7 171.2l1.3 1.2 1.4 0.9 1.6 0.3 2.3-0.1 2.3-1.0 2.3-1.5 2.4-2.3 1.3-2.3 0.3-3.5-0.5-3.0-1.1-3.7-1.4-3.3-1.1-2.7-0.9-2.0-0.6-1.7-1.1 1.5-1.5 2.1-1.8 2.3-1.5 1.8-2.1 2.7-1.3 1.5-0.9 2.3-0.5 2.4-0.4 2.5 0.1 2.2 0.4 1.5z M80.5 173.8l2.1-0.4 2.0-1.1 1.8-1.6 1.2-2.4v-3.1l-0.5-3.2-1.0-2.5-2.1-2.5-2.0-3.0-2.2-2.5-1.6-2.1-1.1-1.8-1.2-1.1-0.9 2.0-1.1 3.1-1.2 3.2-1.1 3.0-0.8 2.5-0.5 2.3-0.1 2.7 0.5 2.0 1.2 2.2 1.5 1.4 2.4 1.5 2.1 1.0z M123.9 157.4l2.0-2.3 2.0-2.4 1.9-2.5 2.1-2.7 1.2-1.4 0.6-1.5 0.4-2.7 0.5-3.5 0.2-2.6-0.1-1.8-0.4-2.0-1.4 0.8-2.0 2.3-2.5 2.9-1.6 2.1-1.5 2.4-0.9 2.5-0.4 3.2-0.2 2.7-0.1 2.7v1.9z M86.3 157.0l0.6-1.8 0.1-3.8-0.1-3.2-0.1-2.3-0.1-2.5-0.8-1.7-2.0-2.0-2.2-2.5-2.3-3.0-1.3-2.3-0.8-1.8-0.8-1.1-0.7 0.2-0.1 2.5 0.1 3.4 0.2 3.2-0.1 2.9 0.3 2.5 0.7 1.8 1.1 1.5 2.3 2.0 1.7 1.9 1.5 1.9 1.3 2.0 0.8 1.3z M124.7 138.6l0.9 0.5 1.3-0.7 2.0-2.5 2.2-2.3 1.8-2.2 1.4-1.4 0.7-2.6 0.7-2.3-1.0-1.1-1.7-0.1-1.8 0.4-2.0 1.6-1.9 1.7-1.1 1.2-1.1 2.5-0.6 2.5-0.2 1.8-0.1 1.2 0.3 1.1z M85.5 139.4l1.0-0.5 0.1-1.7-0.4-2.8-0.5-2.7-0.3-1.8-1.5-1.5-2.6-2.4-1.5-1.4-1.0-0.7-1.1-0.3-0.5 0.9-0.2 1.8 0.3 1.8 0.9 2.2 1.7 2.5 1.4 1.8 1.6 2.2 1.3 1.6z M126.2 126.8l2.0-1.5 2.2-1.8 0.9-1.1 1.0-2.4 0.6-2.3-0.3-1.3-0.8-1.0-2.2 0.2-2.0 1.1-1.3 2.0-0.7 1.8-0.4 2.0-0.1 1.8 0.1 1.3z M134.0 122.8l1.9-1.2 1.2-1.3 1.0-1.9 0.4-1.5-0.3-1.3-1.3 0.1-1.8 1.1-1.3 1.4s-0.4 0.8-0.5 1.3c-0.1 0.4-0.3 1.5-0.3 1.5v1.0z M134.0 114.5l1.3-1.8 1.5-1.6 0.9-1.1 0.9-0.3 0.7 0.6-0.1 1.5s-0.4 0.8-0.6 1.1c-0.1 0.3-1.1 1.1-1.1 1.1l-1.5 1.0-1.1 0.6-1.1-0.2z M128.5 114.7l-0.9-0.8v-1.9l0.2-1.6 0.3-1.3 1.6-1.1 2.7-1.0 2.3-0.6 2.3-1.0 1.3-0.8 1.1-0.6 0.6 0.2-0.1 1.5-0.5 1.4-0.5 1.1-0.6 0.7-1.2 0.7-1.5 1.5-1.2 1.5-1.4 1.3-1.3 0.6-2.0 0.3z M84.0 126.6l-1.7-1.4-1.4-1.3-1.5-1.3-1.1-0.6-0.6-1.2-0.1-2.8 0.1-2.1 0.5-1.2 1.7 0.1 1.8 1.1 1.5 1.0 1.0 1.8 0.5 2.6 0.5 1.9 0.4 1.7-0.1 1.3-0.4 0.7z M83.9 113.8l0.7-1.1 0.1-1.3-0.3-1.1-0.6-1.0-0.8-0.7-1.4-0.7-1.6-0.6-1.5-0.4-1.3 0.3-0.9 0.7-0.6 1.4 0.4 1.5 1.5 2.0 1.6 1.1 1.9 0.6 1.9-0.1z M75.6 122.7l0.8-0.1 0.3-1.0-0.6-1.5-1.1-2.3-0.8-1.8-1.1-0.8-0.8-0.6-0.5 0.3v0.8l0.2 1.5s0.6 1.2 0.6 1.5 0.9 1.8 0.9 1.8l0.9 1.3z M74.5 109.9l-1.5-0.5-0.8-0.1-0.4 0.2-0.2 1.1 0.5 1.2 1.4 1.9 1.4 1.0 1.2 0.5 1.1-0.5 0.4-0.7-0.8-1.4-1.1-1.4z M71.7 106.8l0.8 0.9 1.0 0.3 1.1-0.3 1.1-0.7-0.3-0.8-1.1-0.7-1.3-0.6-0.7-0.6-0.7-0.4-0.5 0.1-0.2 0.7 0.1 0.8z",76.2,63.24],["pectoralis","M84.3 172.1l2.8-0.6 4.6-1.7 3.5-1.3 3.3-1.8 2.3-1.9 0.9-2.5 1.0-3.5 0.5-3.7 0.1-4.2-0.1-1.3 0.1-3.3 0.1-2.9-0.4-5.9-0.9-4.3-0.6-3.1-1.1-2.3-2.9-1.4-3.7-0.8-3.8-0.5-3.9-0.5-3.2-0.4-2.6-0.1-1.6 0.5-1.6 1.7-3.4 3.3-3.0 2.6-2.9 3.6-2.7 3.9-1.7 2.9-0.5 2.1v2.1l0.6 3.3 1.4 3.9 1.1 4.3 1.4 3.9 1.7 3.3 1.8 2.2 2.3 1.8 2.1 1.3 2.8 0.7 3.0 0.3z M110.3 166.1l3.0 2.0 3.1 1.5 2.7 1.1 2.4 0.7 2.7 0.8 2.7 0.4 2.9-0.2 4.3-1.0 3.3-1.7 2.1-1.7 2.1-3.0 1.4-3.0 1.2-3.1 0.7-3.6 0.4-2.3 0.6-1.6 0.7-2.2 0.5-1.7 0.1-1.8-0.3-1.4-1.8-3.1-1.9-2.8-1.9-2.9-1.4-2.2-1.6-2.5-2.1-1.3-2.1-1.8-1.5-1.5-0.8-1.1-0.4-0.6-1.4-0.4-3.7 0.4-3.3 0.2-3.3 0.4-3.6 0.4-2.7 0.4-2.3 0.9-1.8 1.3-0.9 2.5-0.4 2.5-0.6 3.7-0.5 4.0-0.1 3.9v5.4l-0.2 2.8 0.1 3.1 0.4 3.2 0.5 2.6 1.1 2.6z",76.73,-3.17],["trapezius","M71.3 155.0l2.4 0.6 2.4 0.2 2.0 0.3 1.4 0.1 1.2-0.4 1.7-1.4 1.8-1.6 1.6-1.6 1.5-1.8 0.9-1.3 0.3-2.1v-3.8l-0.2-0.9-0.6-0.3-1.3 1.2-2.1 1.9-2.0 1.3-2.6 1.8-3.2 1.8-2.7 2.0-2.1 1.2-1.3 0.7-0.6 0.8 0.3 0.7z M129.5 155.5l2.7-0.2 2.1-0.2 2.5-0.7 1.8-0.3 1.1-0.5-0.4-0.7-2.7-1.3-3.0-1.9-3.1-1.8-2.5-1.5-2.1-1.3-2.1-1.2-1.3-1.0-0.8-0.6-0.6-0.7-0.5-0.2-0.5 0.9 0.1 1.9 0.5 2.3 0.8 2.1 1.7 1.8 2.1 1.9 2.2 1.8z",77.26,-38.1],["deltoids","M48.3 167.0l2.3-2.4 1.9-1.8 2.4-2.2 2.4-3.1 1.8-3.6 2.3-3.2 3.1-4.5 3.2-4.4 2.2-3.0 1.7-1.7 1.4-2.6 1.5-1.9 0.2-1.1-0.7-1.0-1.7-0.8-2.9-0.8h-4.9l-3.2 0.1-2.8 0.4-3.7 1.4-2.3 1.6-2.6 2.6-2.2 3.5-1.1 3.3-0.6 3.2-0.5 3.7-0.1 4.9v3.9l0.3 4.3 0.2 3.3 0.2 1.6c0.6 2.7 2.2 0.3 2.2 0.3z M161.5 165.6l-2.1-2.0-2.3-2.1-2.3-2.1-2.2-3.2-2.4-3.0-2.2-3.5-2.5-4.0-2.5-3.4-2.1-3.0-2.3-3.1-2.1-3.0-1.0-1.9v-0.7l1.0-0.7 2.0-0.6 4.9-0.4h3.8l3.4 0.2 2.7 0.7 3.3 1.7 2.9 2.7 2.1 4.1 1.4 3.8 0.9 3.5 0.7 3.6 0.1 4.6-0.1 4.6 0.1 3.6-0.2 3.1v1.2s0.2 3.3-3.0-0.7z",76.46,-10.05],["biceps","M41.7 177.5l1.9-0.9 2.2-1.6 2.5-2.1 2.6-3.0 1.5-2.2 2.5-4.8 1.5-4.3 1.6-4.2 1.4-4.4 1.5-7.2 1.0-5.6 0.6-3.7 0.2-4.7-0.1-3.5-0.1-3.5-0.3-1.0-0.6-0.7-0.9-0.2-2.5 0.9-2.6 1.6-2.4 1.8-2.4 2.1-3.3 3.2-2.6 4.4-1.4 3.0-1.2 4.5-1.1 4.3-0.9 3.5-0.5 4.3-0.4 4.2-0.3 3.8v3.7l0.4 3.1 0.6 4.0 0.4 2.4 0.3 1.6z M167.5 177.1l1.7-2.2 0.7-2.4 0.5-3.2 0.2-6.0v-4.3l-0.4-7.1-0.5-4.5-0.5-3.7-0.8-4.0-1.0-3.5-1.2-2.7-2.0-3.0-3.2-3.2-3.0-2.9-2.1-2.1-3.4-2.1-2.1-1.0-1.1-0.2-1.2 0.7-1.0 3.4v4.6l0.6 5.9 1.2 6.7 1.6 7.7 1.4 5.9 1.6 5.6 1.6 4.4 1.6 3.2 2.2 3.2 3.1 3.2 2.7 2.4 1.6 1.1z",76.46,29.1],["forearms","M43.0 128.5l2.8-2.4 3.0-2.0 2.0-1.8 1.5-2.0 0.7-0.7h0.4l-0.3 2.8-1.5 6.6-2.0 7.0-1.7 6.3-2.5 5.6-3.0 5.1-3.0 4.6-3.0 5.2-2.8 6.3-2.4 5.1-2.5 6.2-1.1 3.4-4.2-1.8-3.8-1.4-2.7-1.1-2.0-0.4-0.7-0.1 2.0-5.2 1.7-4.8 1.5-4.9 1.4-5.5 1.3-7.3 1.1-7.7 1.3-5.9 1.5-5.8 2.0-5.6 2.3-4.6 2.7-4.2 2.1-2.4 1.5-1.3 0.7 0.7 0.3 2.1 0.1 2.7 0.3 3.9 0.3 3.1 1.0 1.3 0.7 0.8 1.0 0.3z M181.5 182.3l0.7 1.1 1.4-0.4 3.4-1.3 5.1-1.7 2.0-0.4 1.4-0.7-1.4-3.1-2.3-7.2-1.8-6.2-1.4-7.3-1.1-7.6-1.1-6.8-1.1-5.9-2.0-6.2-2.8-6.6-4.5-7.6-2.3-1.5-1.0 0.7-0.3 2.3-0.3 3.4-0.3 3.5-0.1 2.0-0.4 2.1-0.4 1.5-1.0 0.7-1.5 0.3-1.7-1.1-2.5-1.4-2.4-2.1-1.5-1.8-1.1-1.3-1.1-1.3-0.8-1.0-0.7 0.1-0.3 1.1 1.0 3.7 1.1 3.9 1.4 6.0 1.7 5.6 2.1 5.1 2.5 5.5 3.9 6.3 3.1 5.8 2.5 4.9 2.3 4.4 1.5 4.4 1.4 3.5z",76.46,81.23]],"male-back":[["calves_back","M49.1 179.1l1.8 0.7 2.0-0.6 2.9-2.9 2.0-3.1 1.4-3.9 0.6-3.3 0.7-7.8 0.1-6.0 0.2-7.3 0.5-6.2 0.1-4.1-0.8-8.8-0.7-5.4-0.6-3.5-0.7-1.6-1.6-0.8-1.0 0.1-1.7 3.5-3.0 6.3-2.0 4.9-2.1 6.1-1.8 5.0-1.7 6.4-1.1 6.0v6.4l0.6 6.5 1.6 6.3 1.3 3.8z M74.8 125.5l1.1 5.6 1.2 5.8 1.0 5.1 0.8 4.8 0.9 5.0 0.5 6.5-0.2 6.7-1.3 6.8-2.3 6.1-2.2 2.5c-3.9 2.5-5.4 4.0-9.5-2.9l-1.8-4.9-1.1-4.8-0.3-8.6 0.2-7.7 0.2-5.7 0.3-4.0 0.5-4.7 1.0-5.0 1.6-5.8 1.3-4.3 1.2-2.2c3.0-7.5 6.2 2.4 7.0 5.7z M149.1 165.9l0.9 3.4 0.8 3.2 1.3 2.6 1.7 2.2 2.0 1.5 2.2 0.4 1.9-0.1 1.5-0.7 2.0-3.4 2.0-5.2 1.1-4.6 0.8-3.8 0.2-5.8-0.5-5.8-1.0-5.4-1.1-4.4-2.3-7.0-2.0-6.0-2.4-5.5-2.2-4.1-1.2-2.1-0.8-0.7-1.1-0.4-1.0 0.3-1.1 1.1-0.6 2.4-0.9 3.9-0.9 4.9-0.4 3.7-0.3 3.8 0.3 4.0 0.3 4.6 0.2 6.9 0.1 7.0 0.2 6.2z M137.4 182.5l2.0-0.9 2.4-2.0 1.9-2.3 1.5-2.7 1.2-3.5 0.7-2.7 0.6-3.7v-4.2l-0.1-5.6-0.1-6.9-0.1-5.5-0.3-5.0-0.5-4.3-0.7-5.6-1.1-4.1-1.9-4.3-1.5-2.0-1.4-0.7-1.3 0.1-1.4 0.8-1.3 2.0-0.8 4.4-1.1 5.0-1.1 4.2-1.3 4.9-1.1 5.1-1.1 6.1-0.7 5.7-0.3 5.7 0.4 5.1 0.8 4.5 1.5 4.7 1.9 4.3 2.2 2.5z",75.67,259.82],["hamstrings","M60.6 176.9l3.0-6.4s1.2-2.1 2.2-3.4c1.0-0.9 1.6 0.2 1.6 0.2s1.8 1.0 1.9 7.8l1.7 11.7c4.1 17.0 6.5 1.9 10.8-6.4l4.9-13.5 2.2-9.0 1.2-3.8 3.4-7.8 2.4-8.6 2.4-9.5 1.2-8.8 0.6-8.8 0.2-6.2-3.4 2.6-5.8 2.8-8.4 2.8-7.8 0.8-8.2 1.0-4.6 1.0-4.6 4.2-3.6 6.2-1.8 5.2-0.4 9.7 0.4 12.1 0.4 8.4 1.4 7.8s0.0 2.3 0.2 12.7c0.1 3.3 1.2 8.2 6.4-5.0z M137.7 185.0l1.6-9.7 1.2-7.6c0.7-10.9 3.6 1.0 3.6 1.0l3.4 7.6c6.2 9.5 9.1 17.4 8.3 2.3-0.2-3.4 1.1-8.2 0.8-14.2l1.2-15.3 0.2-11.9-1.4-10.7-3.0-6.4-6.6-5.6-9.9-1.6-10.3-1.0-8.0-2.6-6.8-3.2-3.6-3.4 0.4 9.7 1.4 13.5 2.0 10.7 2.8 10.1 3.2 7.6 1.8 6.2 1.6 9.2 3.4 8.6c8.0 14.8 10.0 24.5 12.7 6.7z",75.67,177.01],["glutes","M146.0 179.3l-3.8 0.2-6.3-0.1-6.7-0.9-8.2-1.9-6.0-2.8-4.7-4.2-2.6-5.6-1.4-5.6 0.2-4.5 1.8-6.1 1.9-5.3 2.5-5.1 3.0-4.3 3.7-4.1 4.1-3.6 2.4-1.9 1.5-0.9 1.4-0.3 2.0 0.2 2.9 1.4 3.3 2.5 3.6 3.7 3.6 5.2 2.7 6.6 1.7 6.0 0.6 5.9 0.5 6.8 0.1 5.9-0.6 4.1-0.9 3.7-1.0 3.0z M133.5 120.2l2.6-1.3 3.6-1.0 4.2-0.3 2.7 0.7 1.5 1.1 1.6 4.0 1.5 5.1 1.3 5.2 0.3 4.6 0.4 4.3-0.8 3.6-0.7 0.3-1.0-1.5-0.9-3.5-1.5-3.8-2.1-4.4-2.9-4.1-2.3-3.0-2.7-2.2-2.2-1.4-1.7-0.9-1.4-0.7z M58.8 147.0l1.3-3.4 1.9-5.1 1.7-3.4 2.3-4.2 2.8-3.6 3.3-2.7 3.1-2.3 1.7-1.1 0.7-0.5-0.2-1.0-2.3-1.2-3.5-0.9-5.1-0.3-2.9 0.4-1.1 0.8-1.5 3.2-1.2 3.5-1.3 3.7-1.0 4.5-0.9 3.9 0.1 4.1 0.3 3.2 0.8 1.8z M63.5 179.4l2.9 0.2 5.6-0.3 6.7-0.9 8.2-1.7 6.9-2.9 4.3-3.2 2.9-3.2 1.4-4.2 0.8-3.7 0.4-4.5-0.5-4.3-2.0-6.3-2.6-5.5-3.0-4.8-3.9-4.6-3.2-3.0-3.1-2.2-2.9-1.3-2.8-0.2-3.2 1.0-3.8 2.6-3.1 3.0-2.8 4.2-2.2 4.4-2.3 6.1-1.5 4.9-0.8 5.9-0.4 6.7v4.4l0.7 4.7 0.9 3.8 0.9 2.7z",75.67,109.27],["lower_back","M78.1 162.3l0.6-1.5-0.4-4.0-0.9-3.3-2.3-4.5-2.5-4.6-3.1-5.1-2.4-3.4-1.9-3.2-1.2-2.1h-0.7l-0.3 1.0 0.4 3.6v4.2l-0.7 3.8-0.6 2.2-0.8 3.2-0.3 3.4-0.2 3.0 0.3 2.5 0.3 2.0 0.9 0.9 1.2 0.2 2.1-0.7 2.9 0.2 2.8 0.4 2.8 0.6 2.0 0.8 1.2 0.6z M98.7 115.1l1.8 2.2 1.0 2.5 0.5 3.60.0 3.8-0.1 1.5-0.8 1.1 0.3 0.9 0.3 1.1 0.2 2.7-0.1 2.6-0.1 1.6-0.8 0.8-0.8 0.5 0.1 0.7 0.5 1.0 0.4 0.6 0.3 2.3v2.1l-0.3 2.2-0.8 1.2-0.9 0.2-0.5 0.2 0.2 0.9 0.9 0.4 1.0 1.1v1.6l-0.1 2.0-0.1 2.1-0.6 0.8-1.0 0.8-0.2 0.7 1.0 1.1 0.5 1.3 0.4 2.5 0.3 2.2-0.1 0.9-0.5 0.5-0.6 0.5 0.1 0.8 0.6 0.7 0.6 0.8 0.3 1.8 0.0 2.1 0.0 2.5v1.0l-0.5 1.0-0.7 0.5-1.6-2.1-2.9-4.0-3.7-3.9-3.2-3.3-2.4-3.6-2.1-4.5-0.3-3.8 0.1-3.4 0.9-3.3 0.9-1.0 0.8-2.8 1.7-3.5 0.4-0.8 1.3-2.6 0.2-1.4 0.7-1.7 0.5-1.8 1.0-1.9 0.9-3.1 1.2-2.7 0.7-2.0 0.9-2.6 0.7-3.1 0.6-2.1z M111.8 116.4l-1.1 1.5-1.1 2.3-0.6 1.6-0.1 2.9v2.3l0.1 1.3 0.3 1.0 0.6 0.6 0.4 0.6-1.1 0.9-0.6 0.7 0.1 2.5 0.1 2.6 0.1 1.8 0.4 0.7 0.8 0.8v0.4l-0.6 1.0-0.6 0.8 0.1 1.3 0.1 2.9 0.2 2.6 0.8 0.9 0.9 0.4-0.8 0.9-0.7 0.7-0.1 2.1 0.4 3.3 0.2 1.9 0.8 0.7 0.6 0.8-1.3 1.0-0.7 1.3-0.4 2.0-0.2 2.9 0.1 1.7 0.6 0.3 1.1 0.6-0.7 0.8-0.9 1.2-0.2 2.1 0.1 2.7 0.4 2.0 0.6 1.5 0.5 0.1 1.2-1.6 2.7-4.0 2.4-2.8 3.5-3.0 1.9-2.1 1.3-2.3 1.5-3.5 1.1-4.1 0.4-2.5-0.2-2.8-0.8-2.5-1.8-3.7-3.0-7.5-2.1-6.0-2.7-7.7-1.8-5.0-0.9-2.3-0.5-1.4z M131.9 162.4l3.7-1.2 4.5-1.3 2.9-0.3 3.0 0.1 1.5 0.7 0.8 0.1 0.5-0.3 0.5-1.4-0.1-3.5v-4.5l-1.0-3.1-1.2-4.7-0.6-2.5-0.4-3.0 0.4-3.0 0.2-2.6-0.1-1.4-0.8 0.4-0.9 2.0-2.3 4.1-1.8 3.4-3.1 4.9-1.9 3.4-1.6 3.2-1.4 3.2-1.0 2.9-0.2 1.8 0.1 1.2z",75.67,64.82],["lats","M79.7 201.1l2.3-1.3 2.3-3.4 2.8-5.8 2.4-6.5 2.3-5.2 1.5-4.8 1.4-4.4 1.7-4.6 1.1-2.5 1.0-3.9-1.4-2.1-3.8-5.5-4.2-7.0-3.2-6.0-1.5-2.6-1.3-1.3-2.3 0.4-6.3 0.3-5.5-0.2-4.4-0.6-4.4-1.1-3.8-1.7-3.2-1.9-2.0-1.3-1.0-0.8-0.6 0.1-0.3 0.9 0.8 4.7 1.3 8.3 1.1 6.3 0.9 4.4 1.8 5.9 2.3 5.6 3.5 7.1 4.1 8.4 3.0 5.1 2.9 4.3 2.9 4.0 2.9 4.7 1.7 3.0 0.6 0.8z M72.8 133.4l3.4-0.1 3.2-0.1s4.3-0.1 2.7-3.9l-1.1-4.7-1.6-5.0-1.5-6.5-1.8-5.2-1.9-4.3-2.0-2.7-1.8-2.0-1.8-1.4-1.3-1.1-0.8-0.4-0.8-0.3-1.6 0.7-2.7 2.3-3.3 3.0-2.4 2.3-2.8 2.4-3.3 2.8-2.7 2.5-1.5 1.3-0.3 0.6 0.2 1.6 0.8 3.2 0.7 2.2 1.5 2.8 2.0 2.5 3.4 2.4 3.7 1.8 4.4 1.5 4.4 0.9 3.8 0.6z M128.9 125.8l-0.4 2.9-0.2 1.8s0.0 2.9 2.4 2.7l1.2 0.2 3.0 0.0 3.80.0 4.0-0.5 4.2-0.7 3.9-1.3c3.2-0.9 2.5-1.1 4.0-1.8l3.1-2.0 2.2-2.0 2.1-2.1 1.3-3.3 1.1-3.4 0.3-2.3-0.4-1.7-2.7-2.5-5.2-4.2-3.4-3.0-2.7-3.0-2.4-2.4-2.5-1.0-1.8 0.1-2.3 1.5-2.5 2.8-2.1 3.2-1.8 4.1-1.5 3.9-1.8 4.8-1.2 3.7-0.8 3.2z M130.7 201.1l2.1-3.4 2.6-5.1 2.9-4.7 3.1-5.4 3.4-5.8 2.5-5.1 3.4-6.6 2.5-6.3 2.4-6.4 1.5-4.6 1.3-3.8 0.7-3.3 0.6-4.4 0.8-4.4 0.4-1.8 0.1-0.6-0.7-0.4-0.8 0.1-1.1 1.0-3.2 1.7-4.9 2.0-5.0 0.9-4.2 0.4h-5.8l-5.0-0.4-1.7-0.1-1.8 0.6-1.3 2.3-1.7 3.5-1.4 2.4-1.5 2.7-1.7 3.0-1.8 3.1-1.8 2.3-1.2 1.8-0.8 1.5-0.1 1.4 0.4 2.5 0.5 2.5 1.2 3.2 0.8 2.9 0.7 1.5 1.1 1.6 0.9 2.4v1.6l0.4 1.7 1.3 2.3 0.3 2.2 0.8 1.6 0.4 1.7 0.8 1.4 0.8 1.5-0.1 1.8 1.5 2.8 1.8 3.2 1.5 2.3 0.8 0.5z",75.67,15.08],["upper_back","M98.8 203.7l1.1-0.5 0.4-1.3 0.3-3.4 0.2-5.3 0.1-5.5 0.2-3.5-0.5-1.5 0.9-1.1v-1.3l-0.8-2.0 0.7-2.0v-3.4l-0.7-3.4 0.4-1.9 0.4-2.0v-2.7l-0.2-2.1-0.9-1.6 0.1-1.1 0.8-0.6 0.4-1.1-0.1-3.2-0.5-1.8-0.7-1.4 0.8-1.3 0.2-1.3-0.1-2.3-0.1-1.9-0.1-1.1-0.7-1.2-0.4-0.4 0.8-1.6 0.3-2.1-0.6-2.7-1.4-1.4-0.8-0.6 0.1-0.8 0.9-0.4 1.1-1.6 0.6-1.8v-3.4l-0.2-1.5 0.4-1.3 0.5-1.9-0.6-1.5-0.2-1.5 0.6-1.1 0.4-1.1-0.1-3.2 0.2-5.3 0.1-5.2v-3.1l-0.4-2.5-0.7-0.9-0.6-0.8-1.6-0.2-1.9 0.6-2.8 1.2-1.8 1.8-0.4 2.0 0.1 2.6-0.1 2.5-0.6 3.2-1.5 4.0-1.9 3.2-2.5 3.0-5.1 3.4-5.8 3.0-7.5 4.0-4.9 2.7-3.2 2.2-2.5 1.7-0.7 0.8-0.2 0.9 0.7 0.9 3.4 0.8 5.0 1.3 4.9 1.1 3.2 0.6 1.5 0.8 0.6 0.6-0.1 0.8-0.8 1.0-0.6 0.8 0.1 1.4 0.6 1.8 1.6 2.3 1.1 2.3 1.2 2.7 1.3 3.5 0.8 3.7 1.3 4.9 1.2 4.7 1.0 3.6 0.8 3.4 1.3 4.2 2.0 4.0 2.1 4.3 2.3 3.9 2.0 3.1 1.9 2.6 1.5 1.8 0.8 0.6z M109.7 204.0h0.8l1.4-1.1 2.7-3.7 3.0-4.5 2.1-3.7 1.7-3.4 2.1-5.0 1.4-4.0 1.2-3.5 1.7-6.5 1.5-5.4 1.9-4.7 1.6-4.8 1.9-3.6 1.3-2.8 0.5-2.1-0.9-1.9-1.3-1.2 0.3-0.4 3.5-0.9 4.7-1.1 4.1-1.1 3.1-0.9 3.0-0.7c1.1-0.2 1.8-1.2 0.1-2.1l-1.9-1.8-5.9-3.4-4.8-2.6-6.0-3.2-3.8-2.1-4.2-2.7-4.3-3.7-2.3-3.2-1.4-3.2-1.2-3.2-0.2-2.8 0.4-3.9 0.6-2.0-1.4-1.3-2.0-1.5-2.2-0.9-1.6-0.1-1.6 0.1-1.5 1.3-0.8 1.3v3.9l0.1 3.8 0.1 5.0-0.1 4.1 0.1 1.9 1.3 2.0-0.1 0.6-0.8 1.0-0.4 0.9-0.1 2.5 0.8 1.7 0.1 0.6-0.6 0.8-0.1 1.6 0.6 2.5 1.1 2.0 1.6 1.3-1.4 1.0-1.2 1.4s-0.5 1.3-0.5 1.5c0 0.3-0.1 2.5-0.1 2.5l0.6 1.4 1.1 0.8-0.6 0.6-0.8 0.6-0.5 1.9-0.1 3.2 0.4 1.5 1.5 0.8-0.8 1.1-0.9 2.2-0.3 2.7-0.1 2.4 1.2 1.3v1.0l-1.0 1.6-0.1 2.8-0.1 3.1 0.6 1.0 0.6 0.8-0.4 1.0-1.1 1.7v2.0l0.8 1.6 0.6 0.6-1.0 1.2-0.1 2.0-0.2 2.0 0.6 1.0 0.6 0.7-0.8 1.2-0.4 3.0-0.2 2.5 0.6 1.7-0.2 1.3-0.2 2.5 0.4 2.3 0.4 3.1 0.4 2.0 0.5 1.1z",76.73,-33.34],["deltoids_back","M27.2 166l1.7-1.9 2.1-2.2 2.0-1.8 3.6-3.3 3.3-2.4 3.5-3.0 4.3-3.6 4.0-3.5 2.7-2.5 2.8-2.6 1.9-1.8 1.1-1.5 0.5-1.1-0.1-1.2-0.4-0.9-0.8-1.0-1.5-0.9-2.3-0.8-1.9-0.6-1.8-0.4-2.1-0.1-2.7-0.1-2.7 0.1-2.6 0.3-1.8 0.5-2.2 0.9-1.9 1.1-1.6 1.1-1.5 1.3-1.9 1.9-1.2 1.5-1.2 1.8-1.8 2.8-1.2 2.5-0.9 2.2-0.6 2.1-0.6 2.6-0.5 2.3-0.3 2.4-0.1 2.0-0.1 2.3v2.2l0.0 1.7 0.3 1.4c1.0 1.9 0.9 3.0 2.2 3.0 1.4-1.1 2.1-1.8 2.6-2.8z M187.1 165.5l0.6-3.8v-4.1l-0.5-5.0-0.8-4.3-2.0-5.0-2.0-3.4-2.6-3.3-2.5-2.8-2.8-2.0-2.9-1.6-3.1-1.3-4.6-0.8-3.5-0.2-2.4 0.1-2.6 0.6-1.9 0.5-2.7 1.2-1.8 1.3-1.0 1.2-0.2 0.8v1.0l0.9 1.6 3.2 2.5 3.2 3.1 3.8 3.4 4.0 3.1 3.9 3.0 4.0 3.1 3.4 2.4 2.8 2.2 2.4 2.2 2.4 2.5 1.8 2.4 1.4 1.6c2.0 3.2 2.1-2.2 2.1-2.2z",76.2,-24.61],["triceps","M28.7 177.5c0.8-0.6 3.8-2.7 3.8-2.7l2.3-1.8 2.8-2.7 2.7-3.2 2.7-4.9 1.8-3.4 0.8-2.3 2.0-6.8 0.6-4.6 0.3-4.3v-3.2l-0.6-3.7-0.8-4.4-0.6-3.9-0.6-2.5-1.0-2.0-2.0-1.4-1.8-1.1-1.3-0.4-1.1-0.1-2.2 1.3-3.1 1.9-3.5 2.7-2.8 2.7-2.9 2.9-2.3 2.6-1.8 3.0-1.5 2.7-1.5 3.7-1.0 3.2-0.8 3.7-0.4 3.8c1.3 7.4 4.4 5.8 4.8 2.5l1.8-2.5 1.6-1.6 1.2-1.3 0.8-1.2 0.6-0.6 0.3-0.2 0.5-0.1 0.3 0.4 0.4 1.7 0.8 1.4 0.8 1.1 0.6 0.8 0.1 1.3-0.1 2.5-0.2 3.6-0.4 3.4-0.4 2.7-0.6 3.5-0.8 3.0-0.7 3.0-0.1 1.6v1.0s0.4 1.8 2.9-0.8z M192.0 159.4l1.1-0.4 0.9-1.5 0.6-2.2 0.2-3.8-0.4-2.8-0.6-3.2-0.9-2.8-1.3-3.2-1.2-2.8-1.5-2.6-2.8-3.5-2.3-2.8-2.5-2.6-1.9-1.6-2.0-1.3-1.8-1.2-1.9-1.8-1.2-0.8-1.7-0.5-1.4 0.1-1.5 0.3-1.3 0.7-1.4 1.3-1.4 2.8-1.0 2.7-0.7 3.3-0.7 4.1-0.5 3.5-0.1 3.3-0.1 3.4 0.1 3.1 0.5 2.5 0.8 2.3 1.5 3.4 1.8 3.7 1.8 3.4 1.9 3.6 2.8 3.9 2.2 2.3 2.1 2.0 3.1 2.8 1.5 1.2 0.8 0.7 0.6 0.4 0.8-0.1 0.4-1.0-0.3-1.9-0.8-3.7-1.3-5.3-0.4-1.2-0.1-1.1 0.1-2.3-0.1-2.4-0.1-2.7-0.1-2.6-0.1-1.4 0.1-0.9 0.5-0.6 0.9-0.6 0.6-0.8 0.3-0.8 0.2-0.8 0.3-0.8 0.8 0.2 0.6 0.7 0.8 1.4 1.2 1.3 1.1 1.1 1.3 1.6 1.3 1.5 0.6 1.4 0.4 1.4z",76.2,15.88],["forearms_back","M2.1 184.3c1.2 0.4 3.2-9.4 3.2-9.4l2.5-12.1 3.7-19.7 2.3-14.6 0.6-5.9v-9.8l-0.3-2.5s-0.6-1.1-1.3-0.4l-3.4 4.6-3.1 6.2-2.5 6.8-1.4 7.9-1.4 12.1 0.3 11.0-1.4 11.3-1.7 8.2c-0.8 6.1-0.8 5.0 4.1 6.6z M5.9 185.7s5.6 1.9 5.2 1.4c0.9 0.4 2.5-4.9 2.5-4.9l1.4-4.8 2.3-5.3 3.8-8.9 2.8-5.0 3.0-4.6 2.6-5.1 1.8-4.6 1.4-5.1 0.9-5.4 0.6-4.4v-4.1l0.1-1.0 0.9-1.3 0.4-1.8 0.4-3.9 0.1-2.0-0.8-0.3-1.5 1.1-2.5 2.3-2.3 1.4-1.5 1.3-0.8 1.6-0.8 1.5-0.6 0.9-1.1 1.1-2.3 1.5-1.7 1.7-1.6 2.7-0.9 2.7-1.5 4.2-1.2 4.9-1.3 5.0-1.3 5.4-0.8 3.3-2.2 9.9-1.4 6.6-1.1 3.7-0.6 2.9-0.7 2.7-0.3 1.7z M204.2 185.8l-6.2 1.9c-0.6 0.1-1.9-4.4-1.9-4.4l-0.9-3.3-1.5-4.5-2.9-6.3-2.7-5.6-3.1-6.0-2.7-4.6-2.3-4.7-1.8-4.3-1.5-4.9-0.8-5.1-0.7-4.9v-3.3l-0.2-1.6-0.8-2.2-0.3-2.8-0.1-2.2-0.2-2.0-0.3-1.0c-0.5-0.8 0.4-1.2 0.4-1.2l1.7 2.1 2.6 2.3 2.1 1.7 1.1 1.6 1.0 2.2 0.6 1.5 0.9 1.0 2.1 1.5 2.5 2.8 1.5 2.5 1.3 3.0 1.0 3.2 1.3 4.1 1.8 5.9 1.9 7.2 1.8 6.8 2.9 11.8 1.6 5.8s1.6 5.9 0.8 5.9z M212.0 183.3l-4.3 1.6c-1.0-0.1-2.2-4.0-2.2-4.0l-1.7-6.8-1.5-7.3-1.4-8.4-1.3-6.6-1.3-7.3-1.3-6.5-0.7-5.0-0.4-4.4-0.2-3.9 0.1-2.4-0.2-6.6-0.1-4.0 0.4-0.8 1.2-0.5 0.9 0.6 2.5 4.2 2.4 4.8 1.9 4.8 1.3 4.9 1.2 6.3 0.4 5.9 0.4 6.9v5.4l0.2 5.5 0.4 4.7 0.7 5.0 1.0 5.0 1.1 4.2s1.2 5.0 0.5 4.7z",76.46,76.73]],"female-back":[["calves_back","M69.5 177.3l1.7 2.7 2.0 1.7 2.0 0.8 1.7-0.6 2.1-3.0 1.8-4.1 1.4-4.9 0.8-5.6 0.4-5.9-0.7-7.7-1.3-7.6-0.8-5.5-1.0-6.6-2.0-7.6-1.0-3.4-0.7-1.0-1.1-0.3-1.5 1.1-1.7 2.8-1.1 3.4-1.1 4.5-1.1 5.9-0.8 5.3-0.3 5.8-0.3 4.5-0.1 6.5v4.9l1.1 5.8 0.4 3.7 1.0 2.7z M57.5 181.0l2.8-1.7 2.1-3.7 1.5-3.1 1.0-5.1 0.3-5.5 0.3-5.8v-5.3l0.6-5.6 0.1-5.8v-4.5l-0.4-5.6-0.7-5.3-0.4-4.1-0.4-2.5-0.6-2.3-0.8-0.6h-0.8l-0.8 1.8-1.1 3.2-1.8 4.5-1.8 4.1-1.7 4.8-2.1 5.9-1.3 5.2-1.1 5.3-0.7 5.3-0.3 4.5 0.3 4.6 0.8 5.3 1.3 4.5 1.0 3.8 1.3 2.5 1.5 1.0z M137.3 121.0l-1.4-1.7-1.0-0.7-1.4 0.4-1.1 2.1-0.8 6.6-1.4 6.0-1.4 6.9-1.0 5.9-0.7 5.1-0.7 5.2v5.9l0.6 6.2 1.5 6.2 1.8 4.2 1.8 2.1 1.8 0.7 2.8-1.5 2.5-3.9 1.7-4.2 1.0-5.5 0.6-4.1v-7.7l-0.1-7.5-0.4-6.8-0.3-5.8-1.3-6.2-1.5-4.8z M152.0 181.2l2.7-0.7 2.5-2.7 1.5-4.6 1.1-5.9 0.8-5.9-0.1-6.0-0.7-6.5-1.3-5.9-2.0-6.8-2.4-7.2-2.5-4.6-2.1-5.6-1.1-2.1-0.8-0.7-1.1 0.6-1.1 2.3-0.4 3.9-1.0 6.2-0.6 5.6-0.1 5.1 0.1 5.1v5.5l0.3 4.9 0.1 6.0 0.3 4.9 1.1 3.4 0.1 2.7 1.4 3.0 1.8 3.2 1.3 1.7z",75.14,259.29],["hamstrings","M81.3 185.9l3.4-7.5 2.4-7.2 1.7-6.9 2.1-8.6 2.8-8.0 2.5-8.7 2.1-9.1 1.1-8.9 0.8-9.0 0.1-6.0 0.1-2.3-2.7 2.7-4.6 2.7-5.2 2.1-4.5 0.8-7.2 1.0-6.3 0.7-4.4 2.0-3.4 3.9-2.1 3.0-1.7 4.2-0.8 4.1-0.6 4.9v13.5l0.7 6.8 0.8 6.9 0.6 6.2 0.3 6.3 0.1 6.8s0.7 3.2 2.7 0.8l2.4-4.4 1.7-5.1 1.5-3.0 1.5-3.7s2.7-3.2 3.5 1.0l0.4 7.5 1.0 9.6 1.0 3.9s0.4 3.5 0.4 2.7c0.4 1.5 3.0 5.2 5.5-5.8z M132.1 191.2c-1.5 4.5-3.1 0.3-3.1 0.3l-2.3-5.6-2.1-6.3-2.0-6.0-1.7-4.6-1.4-3.2-1.7-7.7-1.7-5.3-2.3-7.0-2.1-7.3-1.5-8.7-0.8-6.8-0.4-6.9-0.7-5.6v-5.3l-0.1-1.0 2.0 1.3 3.9 3.2 4.6 1.7 6.5 2.0 4.8 0.6 5.1 0.4 3.1 0.6 3.5 1.5 3.9 3.0 3.1 4.5 1.8 5.9 0.7 7.0 0.7 6.8 0.1 4.8 0.3 5.1-0.7 5.9-0.6 5.5-0.8 3.7-0.4 4.4-0.7 5.5 0.1 3.2 0.4 5.2s0 4.8-3.2 1.0l-1.8-3.7-1.5-3.7-1.4-3.4-1.8-4.5-0.8-2.7-1.0-3.0c-1.7-2.3-2.3 0.3-2.3 0.3 0.7-3.1-0.4 6.2-0.4 6.2l-0.7 6.9-0.7 5.9z",76.2,177.8],["glutes","M68.4 177.3l3.5 0.3h4.4l3.7-0.1 3.9-0.4 3.8-0.7 4.2-1.3 3.2-1.3 3.4-2.4 2.3-1.7 1.7-2.4 1.0-3.5 0.6-3.9 0.1-4.2-0.4-4.1-0.8-4.2-1.4-5.1-1.7-4.5-2.7-4.5-3.9-4.6-4.2-3.1-2.5-1.0-1.8-0.4-3.0 0.7-4.8 3.9-2.3 2.8-1.8 3.1-1.7 3.5-1.8 4.9-1.7 4.6-1.0 4.6-0.4 5.2-0.3 4.9 0.1 4.4 0.4 4.2 0.8 3.5z M130.7 177.8l3.8-0.1 3.2-0.3 2.3-0.4 1.7-1.5 1.5-3.4 0.8-3.8-0.1-5.2-0.4-5.6-1.0-4.8-0.4-4.5-2.0-5.8-2.0-4.9-2.0-4.6-2.7-3.7-2.7-2.5-2.7-1.4-1.8-1.0-1.8-0.3-2.3 0.6-3.1 1.7-3.1 2.8-2.5 3.0-2.0 2.4-1.7 3.1-1.3 3.5-1.1 3.2-0.8 4.2-0.4 3.4-0.3 3.9 0.1 3.7 0.4 3.8 1.0 3.4 1.8 3.2 3.8 3.0 3.5 2.0 4.1 1.4 4.1 0.8 3.2 0.6z M66.5 141.6l1.5-3.8 1.3-2.8 3.9-5.9 2.1-2.3 2.3-2.5 1.5-0.8 1.5-1.0 1.3-0.4-0.4-1.3-3.9-1.0-3.7-0.3-1.7-0.1-1.0 1.1-1.3 2.5-1.3 3.9-1.3 3.8-0.7 3.7-0.6 3.2-0.6 2.8 0.1 0.9 0.2 0.2z M142.5 141.7l1.1-0.1 0.3-1.3v-2.7l-0.5-3.0-0.8-4.2-1.2-5.0-1.3-3.4-1.3-2.0-1.5-0.5-2.4-0.1-2.4 0.3-1.8 0.5-1.2 0.7-1.0 0.9 0.7 1.1 2.2 1.3 2.6 1.9 2.0 2.3 1.6 2.2 1.2 2.2 1.2 2.5 0.7 2.1 0.9 2.3 0.2 1.0z",75.41,111.13],["lower_back","M72.2 161.9l2.5-0.1h2.9l2.1 0.6 1.6 0.7 1.1 0.5 0.6-0.5 0.2-1.5v-2.8l-0.3-2.7-1.1-3.1-1.6-4.0-1.5-3.5-1.4-2.8-1.1-2.7-0.7-1.7s-1.6-5.7-1.1 1.3l0.1 2.7-0.4 2.0-1.0 3.1-0.8 2.6-0.8 2.9-0.4 2.7-0.5 2.4-0.1 1.7-0.1 1.0 0.5 1.1z M127.0 164.0l2.6-1.0 2.8-0.8 2.4-0.3 1.9-0.2 1.4 0.1 1.0-0.2 0.4-1.1-0.2-2.8-0.4-3.0-0.9-3.2-0.9-2.5-0.9-2.8-0.3-1.9-0.1-2.0-0.1-2.5 0.1-1.8 0.1-1.8 0.1-1.4-0.5-0.8-0.3 0.2-0.3 1.5-0.7 2.4-0.7 2.4-1.4 3.2-2.2 4.1-1.3 3.1-1.2 2.8-0.9 3.1-0.3 3.0-0.1 1.9 0.1 1.3z M99.5 176.6l1.0-0.3 0.4-1.1-0.1-2.7v-2.9l-0.6-1.0-0.1-0.7 0.7-0.7 0.3-1.5-0.2-2.5-0.2-1.2-0.4-1.0-0.7-0.9 0.7-1.1 0.1-1.0-0.1-3.4 0.1-2.4v-0.8l-0.3-0.7-0.8-1.1 0.4-0.7 0.7-0.5 0.5-1.0v-4.8l-0.1-1.2-0.7-0.9-0.1-0.9 0.4-0.7 0.5-0.6 0.2-2.6 0.2-2.8-0.2-1.5-0.8-1.5v-1.2l0.5-0.8 0.3-1.2-0.1-3.6-0.4-2.4-0.5-0.6-0.8 1.1-0.8 3.0-1.1 4.8-1.4 3.9-1.8 5.1-1.4 4.2-2.1 4.3-1.4 3.2-1.2 2.9-0.6 2.4 0.2 3.7 0.8 3.0 1.3 3.1 1.3 2.6 1.3 1.7 2.1 2.2 2.2 2.4 1.3 1.3z M108.8 172.8l0.1 2.4 0.1 1.2 0.6 0.2 1.7-1.7 2.4-2.6 2.1-2.1 1.8-1.9 1.5-2.6 1.6-3.3 0.9-3.5 0.3-2.9-0.1-1.9-0.6-2.3-2.1-3.7-1.7-3.7-1.4-3.9-1.4-4.1-0.9-4.1-1.6-4.8-0.7-3.6-0.7-1.9-0.4-1.6-0.4-0.6h-0.4l-0.5 0.8v3.1l-0.1 3.9 0.2 1.5 0.4 0.8-0.4 1.4-0.1 1.6v3.2l-0.2 2.1 0.2 1.4 0.4 0.8v0.7l-0.4 0.8-0.1 1.9 0.1 2.5 0.1 1.6 0.6 0.9 0.4 1.1-0.8 1.2-0.2 1.3v2.4l0.2 2.0 0.2 0.9 0.6 0.8 0.1 1.1-0.5 0.9-0.5 1.0-0.4 1.6-0.1 1.6 0.1 1.4-0.1 1.7 0.3 0.8 0.4 0.6-0.4 0.9z",75.67,66.68],["lats","M83.9 196.6l1.6-2.5 1.6-2.9 1.5-3.8 1.7-4.1 1.1-2.4 0.8-3.0 0.7-1.6 0.4-1.7 0.8-2.1 0.7-1.6 0.2-2.0 0.7-2.6 0.8-2.3 0.4-2.3 0.7-3.4 1.0-2.3v-1.8l-2.3-5.2-1.8-4.6-1.7-4.5-1.3-3.7-1.1-3.0-0.9-1.7-1.0-0.9-2.7 0.5-3.2 0.5h-3.9l-4.2-0.3-2.7-0.4-3.0-0.7-1.9-0.8-1.8-1.0-1.1-0.9-0.8-0.3-0.4 0.2-0.3 0.7v2.5l0.1 3.3 0.3 4.2 0.5 5.5 0.6 3.4 0.8 4.2 0.9 4.3 1.5 4.5 1.5 4.0 1.7 4.6 2.1 5.2 1.3 3.7 1.6 3.4 1.7 3.5 1.8 3.7 1.6 3.7 1.2 2.8 0.5 1.1 0.6 0.6z M122.2 194.6l-1.4-2.5-1.0-2.6-1.2-2.5-0.8-2.5-0.6-2.3-0.7-2.1-0.4-1.1-0.6-0.9-0.2-1.6-0.2-1.5-0.6-0.9v-1.3l-0.7-1.1-0.5-1.7-0.2-2.0-0.8-1.6 0.1-1.4-0.9-1.8-0.1-2.3-0.6-2.6-0.9-2.1-0.3-1.8 1.6-3.4 2.1-4.4 1.4-3.6 1.6-4.2 1.1-2.6 0.9-2.7 1.1-2.2 0.3-0.8 0.9-0.1 1.5 0.2 2.5 0.7 3.3 0.3 3.7 0.2 3.3-0.4 3.3-0.5 2.9-1.1 3.0-1.3 1.9-1.1 0.9-0.8 0.4-0.2 0.3 0.3-0.3 1.1-0.7 3.1-0.6 3.9-0.6 3.8-0.2 4.6-0.1 2.0-0.3 2.1-0.6 3.1-1.5 4.1-1.6 4.5-1.2 3.3-1.5 3.7-1.8 4.1-1.3 4.1-2.3 5.4-1.2 3.6-1.7 3.9-1.4 3.6c-4.7 8.3-5.3 4.8-6.5 3.9z M87.7 127.8l-1.3-4.4-1.5-4.4-1.4-3.4-1.7-3.9-2.1-3.7-1.7-2.4-1.8-2.6-1.8-1.6-1.0-0.9-0.6-0.4-1.0 0.1-0.9 1.6-2.2 2.8-1.8 2.6-2.2 3.1-3.9 5.2-1.3 1.6-0.1 1.4 0.6 2.3 0.4 1.8 0.9 1.6 2.5 1.9 3.7 1.9 3.9 1.0 3.8 0.5h3.4l3.4-0.2 2.9-0.5 1.8-0.4z M122.8 129.0l4.1 0.6 2.7 0.4 3.6-0.1 3.5-0.3 3.1-0.9 3.3-1.1 2.2-1.3 1.7-1.6 1.1-2.0 0.4-1.3 0.6-1.4 1.2-1.7-0.9-1.5-2.6-3.0-1.8-2.5-2.2-3.2-2.0-3.3-1.3-2.2-0.8-1.0-1.0-1.0h-1.1l-1.7 1.1-2.1 2.3-2.7 3.5-1.9 3.6-1.7 3.6-1.6 3.4-1.4 3.0-1.0 2.5-1.0 2.1-0.6 1.7-0.1 0.6 0.3 0.7z",76.46,22.23],["upper_back","M97.5 194.8s2.1 5.3 2.4 0l0.1-5.9 0.3-8.3-0.4-1.5 0.1-1.3 0.7-1.3-0.4-1.4v-3.1l0.4-2.4 0.7-1.5-0.8-2.8v-2.3l0.6-4.1-0.4-2.7-0.7-1.7 0.7-1.3 0.4-3.2-0.1-3.2-1.0-2.0 0.8-2.1-0.1-1.5-0.4-2.0-0.8-1.4-0.1-1.1 1.1-1.5 0.8-2.8-0.1-4.2v-4.4l0.3-6.0 0.1-8.2 0.3-5.5-0.3-3.0-1.3-1.0h-1.8l-1.5 0.4-1.5 1.3-1.4 1.7-0.4 2.8-0.4 4.2-0.4 5.2-0.4 3.8-1.8 3.2-1.3 2.1-3.5 3.2-3.7 2.4-4.2 2.3-4.9 3.1-2.7 1.8-2.5 1.4-1.0 1.0 0.3 0.7 2.0 1.1 3.2 0.7 4.5 1.0 3.7 1.1 0.4 0.7-0.3 0.8-0.6 1.4-0.7 1.0v1.1l2.0 3.0 2.3 4.5 2.0 4.4 2.1 5.2 2.3 6.5 2.5 5.9 2.3 6.0 2.1 5.8z M107.6 194.3s-0.3 6.3 2.1 0l2.0-5.5 2.8-7.2 2.3-6.0 2.5-6.2 1.8-4.6 2.0-3.9 2.0-3.9 2.1-3.7 1.8-3.2 0.7-1.1 0.1-1.0-0.7-1.1-0.4-1.1 2.3-1.1 5.1-1.5 4.4-1.4 2.8-0.7-1.0-1.3-2.1-1.5-4.9-2.7-4.9-3.2-6.0-3.8-3.2-2.8-2.4-3.1-1.8-5.3-1.0-4.9-0.3-3.5 0.4-3.0 0.1-1.8-1e-5 -1.5-2.0-1.7-1.7-0.7-1.4-0.1h-1.3l-1.1 0.4-1.0 2.7v4.8l0.3 5.3 0.3 8.3 0.3 4.5-0.1 1.8 0.7 1.5-0.1 1.3-0.4 1.4-0.1 2.0 0.8 2.3 0.8 1.1-0.4 1.3-1.0 1.1-0.1 2.4v1.7l0.6 1.0 0.3 1.4-1.1 1.3-0.6 2.3-0.1 3.1 0.3 1.3 0.6 1.5-0.1 1.4-0.6 1.5 0.1 3.5 0.1 3.2-0.3 3.7 0.1 2.3 0.3 1.8-0.1 2.4-0.4 2.3 0.3 2.8-0.3 1.8v2.5l-0.3 3.8 0.3 3.7z",76.99,-24.87],["deltoids_back","M67.4 141.1l2.6-3.7 1.2-2.0 0.0-1.1-0.4-1.0-2.0-2.1-2.8-1.1-2.6-0.5-3.7 0.4-4.3 0.7s-3.1 1.6-3.6 1.8c-0.5 0.2-3.4 2.3-3.4 2.3l-2.4 2.8-2.1 4.0-1.4 3.9-1.0 4.4-0.5 4.9-0.1 4.4 0.2 3.4 0.3 2.6c0.0 2.5 1.1 1.9 1.1 1.9l1.8-1.7 2.8-2.7 3.0-2.4 2.2-1.6 1.9-0.8 2.1-2.3 2.6-2.9 2.4-3.0 2.1-2.7 2.3-3.0 1.1-1.4z M139.5 135.2l0.6-1.3 1.5-1.5 1.7-1.3 1.4-0.6 2.0-0.6 1.8-0.2 3.3 0.4 4.0 1.2 3.1 1.2 2.7 2.1 2.5 3.1 1.5 2.7 1.5 4.0 0.9 3.0 0.5 3.0 0.2 3.3 0.1 3.2v2.9l-0.2 2.8-0.1 2.1-0.1 1.8-0.1 0.6-0.3 0.3s-0.5 0.2-1.5-0.8l-1.7-2.2-1.8-1.9-2.5-1.9-3.1-1.9-2.6-2.0-2.0-1.7-2.5-3.2-3.3-4.0-3.0-3.8-2.1-3.1-1.6-2.0-0.7-1.3-0.2-0.9z",76.2,-13.49],["triceps","M45.2 176.4l2.2-1.7 2.1-1.9 2.6-2.8 1.7-2.8 1.1-2.3 1.6-4.0 1.2-3.7 1.4-4.4 0.9-4.1 1.0-4.0 0.3-4.4-0.1-4.6-0.3-4.3-0.7-4.6-1.0-3.4-0.7-1.6-1.3-1.1-1.1-0.1-1.0 0.6-3.2 2.3-2.8 2.0-2.9 2.5-2.6 2.8-1.6 2.0-1.7 2.3-1.4 4.1-1.0 2.6-0.9 2.9-0.7 2.9-0.6 3.0-0.3 3.2-0.2 3.0v2.1l-0.1 1.7 0.2 0.6 0.7-0.2 1.4-1.7 1.2-2.1 2.8-4.2 1.4-1.6 1.2-1.1h1.1l1.3 1.1 0.4 2.4 0.1 4.7-0.4 3.6-0.5 3.7-0.4 2.8-0.3 2.4-0.6 2.5-0.4 1.6v1.0z M164.8 176.1l-1.5 0.1-1.5-1.4-2.4-2.4-2.3-2.9-1.9-3.4-1.3-2.6-3.1-6.2-1.4-3.6-0.9-3.1-0.6-3.1-0.6-3.4-0.2-4.3 0.1-4.4 0.5-3.7 0.7-3.8 0.6-2.9 0.8-2.3 0.5-1.3 1.4-1.0 1.3 0.3 2.6 1.4 2.9 2.0 2.6 2.0 2.4 2.0 1.6 1.9 1.7 2.1 1.4 2.5 2.0 3.5 1.4 3.2 1.1 3.2 0.6 2.8 0.5 3.2 0.2 3.4 0.3 2.8 0.2 1.9v1.1l-0.3 1.1-0.7 0.5-0.9 0.1-0.8-1.0-1.1-2.2-1.5-2.2-1.5-2.3-1.3-2.1-1.2-1.9-1.2-0.4-1.2 0.2-0.4 0.9-0.6 1.9-0.3 2.5 0.1 2.3 0.2 3.1 0.4 2.8 0.5 2.8 0.6 3.1 0.7 2.7 0.5 2.0 0.3 1.2 0.2 0.5z",76.46,22.75],["forearms_back","M20.4 182.4l1.8-5.8 1.4-3.4 2.0-4.6 2.0-3.8 2.1-7.6 1.4-4.9 2.3-6.2 2.5-6.3 1.5-4.1 1.4-3.8 1.7-2.7 2.1-2.3 1.5-2.0 1.4-2.4 1.1-1.5 1.7-1.1 2.4-2.1 0.4-0.8h0.4l0.3 1.1-0.8 4.4-0.7 4.8-1.1 5.3-1.0 5.1-1.4 4.6-2.0 4.6-2.7 5.1-2.7 4.5-2.1 3.4-2.3 3.9-2.0 4.9-1.7 3.5-1.5 3.9-1.7 4.1-1.1 3.0-0.4 1.4-0.8 0.3z M15.1 179.8l2.7 1.3h0.6l1.4-1.8 3.8-9.8 2.3-6.8 2.3-8.6 2.1-9.7 1.8-6.6 1.5-6.6 1.0-5.1v-7.9l-0.7-3.0-0.6-1.0-1.3 0.3-1.1 1.5-2.1 3.2-2.1 4.9-1.4 4.2-1.4 5.1-1.0 5.1-0.8 7.6-0.7 5.3-0.6 5.1-1.0 4.8-1.7 5.1-1.5 4.8-1.1 3.9-0.8 2.1-0.6 1.4z M183.0 182.9l1.1 1.3 2.0-0.8 2.0-0.4 0.1-1.7-0.3-1.8-1.4-4.9-3.8-11.7-3.7-10.7-2.8-6.8-2.1-6.2-2.0-5.2-2.0-3.4-1.7-2.7-2.3-2.0-1.8-1.8-1.5-2.3-1.7-2.1-1.3-1.4-1.7-0.8-0.6 0.1-0.3 1.3 0.8 3.5 1.0 4.4 0.4 4.6 1.4 6.0 2.1 5.8 3.4 6.5 3.1 5.8 3.7 5.8 2.5 5.5 3.0 6.3 2.5 5.2z M191.3 181.3l1.8-0.7 1.3-0.4 1.0-1.0 0.3-1.3-0.6-2.7-1.8-6.3-2.1-6.8-1.5-6.0-1.1-8.0-1.1-6.6-0.3-4.6-1.0-4.5-1.4-5.3-1.8-4.8-2.0-3.8-2.8-4.1-1.7-1.5-1.1-0.6-0.8 2.1 0.4 4.1 0.4 5.9 1.1 6.5 1.7 7.3 1.5 6.5 1.8 6.3 1.8 5.3 1.8 7.3 1.8 5.8 1.8 5.9 1.3 4.5z",76.2,80.7]]};
+var MUS_B = {
+  chest: [['pectoralis', 'f']], uchest: [['pectoralis', 'f']], fdelt: [['deltoids', 'f']], sdelt: [['deltoids', 'f'], ['deltoids_back', 'b']], rdelt: [['deltoids_back', 'b']],
+  biceps: [['biceps', 'f']], forearm: [['forearms', 'f'], ['forearms_back', 'b']], triceps: [['triceps', 'b']], abs: [['rectus_abdominis', 'f']], obl: [['obliques', 'f']],
+  hipf: [['quadriceps', 'f']], quad: [['quadriceps', 'f']], add: [['adductors', 'f']], calf: [['calves', 'f'], ['calves_back', 'b']], shin: [['calves', 'f']],
+  traps: [['trapezius', 'f'], ['upper_back', 'b']], lats: [['lats', 'b']], teres: [['upper_back', 'b']], rhomb: [['upper_back', 'b']], erect: [['lower_back', 'b']],
+  glute: [['glutes', 'b']], gmed: [['glutes', 'b']], ham: [['hamstrings', 'b']]
+};
+var BODY_W = 361.16, BODY_H = 541.87;
+function bodySvg(m) {
+  var lv = { f: {}, b: {} };
+  m.forEach(function (x) {
+    (MUS_PARTS[String(x[0]).toLowerCase()] || []).forEach(function (p) {
+      (MUS_B[p] || []).forEach(function (a) { a[1].split('').forEach(function (v) { lv[v][a[0]] = Math.max(lv[v][a[0]] || 0, x[1]); }); });
+    });
+  });
+  var p = (S.data && S.data.client && S.data.client.profile) || {}, fg = store.get('mt_fig'), g = fg === 'f' ? 'female' : fg === 'm' ? 'male' : p.sex === 'f' ? 'female' : 'male';
+  var dark = document.documentElement.getAttribute('data-theme') === 'dark', th = dark ? 'dark' : 'light';
+  function fig(side) {
+    var key = g + '-' + (side === 'f' ? 'front' : 'back');
+    return '<svg viewBox="0 0 ' + BODY_W + ' ' + BODY_H + '" role="img" aria-label="' + (side === 'f' ? 'Мышцы спереди' : 'Мышцы сзади') + '"><image href="body/' + key + '-' + th + '.webp" width="' + BODY_W + '" height="' + BODY_H + '"/>' +
+      (BODY_B[key] || []).map(function (q) {
+        var l = lv[side][q[0]] || 0; if (!l) return '';
+        return '<path class="bB l' + l + '" d="' + q[1] + '"' + (q[2] || q[3] ? ' transform="translate(' + q[2] + ' ' + q[3] + ')"' : '') + '/>';
+      }).join('') + '</svg>';
+  }
+  return '<div class="bodyA bodyB">' + fig('f') + fig('b') + '</div><div class="bodyAcap"><span>спереди</span><span>сзади</span></div>';
+}
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v29: новогоднее оформление (11 дек – 10 янв): карточка-отсчет со снегом и праздничный экран после тренировки ═══════════ */
+var NY_DONE = [
+  'Еще одна тренировка в этом году. Январь скажет спасибо.',
+  'Год закрывается не тостом, а подходом. Ты закрыл.',
+  'Пока другие планируют начать, ты заканчиваешь.',
+  'Этот год будет помнить, что ты не сдался в декабре.',
+  'Подарок себе на Новый год уже в мышцах.'
+];
+var NY_DONE_JAN = [
+  'Первые тренировки года задают темп всему году. Темп есть.',
+  'Новый год, а ты уже в работе. Так и продолжай.',
+  'Пока все отходят от праздников, ты набираешь ход.'
+];
+function nySeason() { var t = today(), m = +t.slice(5, 7), d = +t.slice(8, 10); return m === 12 && d >= 11 ? 'dec' : m === 1 && d <= 10 ? 'jan' : ''; }
+function nySnow(n, seed) {
+  var h = '', r = seed || 7;
+  for (var i = 0; i < n; i++) {
+    r = (r * 9301 + 49297) % 233280; var x = Math.round(r / 233280 * 100);
+    r = (r * 9301 + 49297) % 233280; var dl = (r / 233280 * 9).toFixed(1);
+    r = (r * 9301 + 49297) % 233280; var du = (7 + r / 233280 * 7).toFixed(1), sz = (2 + (i % 3)) ;
+    h += '<i style="left:' + x + '%;width:' + sz + 'px;height:' + sz + 'px;animation-delay:-' + dl + 's;animation-duration:' + du + 's"></i>';
+  }
+  return '<div class="nysnow" aria-hidden="true">' + h + '</div>';
+}
+function nyCard() {
+  var s = nySeason(); if (!s) return '';
+  var t = today(), y = +t.slice(0, 4);
+  if (s === 'dec') {
+    var left = diffDays(t, (y + 1) + '-01-01');
+    return '<section class="card ny2">' + nySnow(16, left) + '<div class="ny2-top"><span class="ny2-num">' + left + '</span><span class="ny2-lbl">' + plural(left, 'день', 'дня', 'дней') + '<br>до Нового года</span><span class="ny2-star" aria-hidden="true">✦</span></div><p class="ny2-line">' + esc(pickLine(NY_DEC, 'ny')) + '</p></section>';
+  }
+  return '<section class="card ny2">' + nySnow(16, 3) + '<div class="ny2-top"><span class="ny2-num">' + y + '</span><span class="ny2-lbl">С Новым<br>годом</span><span class="ny2-star" aria-hidden="true">✦</span></div><p class="ny2-line">' + esc(pickLine(NY_JAN, 'ny')) + '</p></section>';
+}
+
+function savedView () {
+  var h = savedViewV29(), s = nySeason();
+  if (!s) return h;
+  var line = pickLine(s === 'dec' ? NY_DONE : NY_DONE_JAN, 'nyd' + (S.savedId || ''));
+  h = h.replace(/<p class="cheer">[\s\S]*?<\/p>/, '');
+  return '<section class="ny2 ny2-done">' + nySnow(22, 11) + '<span class="ny2-star big" aria-hidden="true">✦</span><p class="ny2-line">' + esc(line) + '</p></section>' + h;
+}
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v30: главная без перегруза. Сначала тренировка, под ней одна подсказка, остальные ждут своей очереди ═══════════ */
+
+function impDomV32 (root) { impDomV30(root); homeTidy(root); }
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v32: «Начать тренировку» без привязки к очереди плана. День подставляется по дню недели, его можно сменить ═══════════ */
+var WD_NAMES = [['пн', 'понедельник'], ['вт', 'вторник'], ['ср', 'среда'], ['чт', 'четверг'], ['пт', 'пятница'], ['сб', 'суббота'], ['вс', 'воскресенье']];
+function planDayForToday(d) {
+  var plan = (d && d.plan) || []; if (!plan.length) return null;
+  var wd = isoWd(today()), nm = WD_NAMES[wd - 1];
+  /* 1) день плана назван днем недели: «ПН», «Вторник» */
+  var byName = plan.filter(function (x) {
+    var t = String(x.day || '').toLowerCase().trim(), tt = String(x.title || '').toLowerCase();
+    return t === nm[0] || t === nm[1] || tt.indexOf(nm[1]) === 0;
+  })[0];
+  if (byName) return byName;
+  /* 2) выбраны дни тренировок: n-й день недели = n-я тренировка плана */
+  var days = trainDays().slice().sort(function (a, b) { return a - b; }), i = days.indexOf(wd);
+  if (i >= 0) return plan[i % plan.length];
+  return null;
+}
+
+function newLog () {
+  var L = newLogV32(), nd = planDayForToday(S.data);
+  if (nd && nd.day !== L.day) { L.day = nd.day; L.blocks = blocksForDay(nd, null); }
+  return L;
+}
+
+function impDomV33 (root) { impDomV32(root); homeStartCard(root); }
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v33: новогодняя шапка: гирлянда сверху и елочка у названия (11 дек – 10 янв) ═══════════ */
+function nyGarland() {
+  var w = 400, n = 13, path = 'M0 4', bulbs = '', cols = ['#d8b26e', '#c4553f', '#5e8c62', '#e8d3a3'];
+  var seg = w / (n - 1);
+  for (var i = 0; i < n - 1; i++) { var x0 = i * seg, x1 = x0 + seg; path += ' Q' + (x0 + seg / 2).toFixed(1) + ' 16 ' + x1.toFixed(1) + ' 4'; }
+  for (var j = 0; j < n - 1; j++) {
+    var x = (j + 0.5) * seg, y = 10.5;
+    bulbs += '<g class="bulb b' + (j % 4) + '" style="animation-delay:' + (j * 0.37 % 2.4).toFixed(2) + 's"><rect x="' + (x - 1.6).toFixed(1) + '" y="' + (y - 1).toFixed(1) + '" width="3.2" height="2.4" rx=".6" fill="#6b5a45"/><ellipse cx="' + x.toFixed(1) + '" cy="' + (y + 4.6).toFixed(1) + '" rx="3.1" ry="4.3" fill="' + cols[j % 4] + '"/></g>';
+  }
+  return '<svg class="nygar" viewBox="0 0 ' + w + ' 24" preserveAspectRatio="none" aria-hidden="true"><path d="' + path + '" fill="none" stroke="#6b5a45" stroke-width="1.2" vector-effect="non-scaling-stroke"/>' + bulbs + '</svg>';
+}
+var NY_TREE = '<svg class="nytree" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 3 L15 10 H12.5 L17 16 H13.8 L18.5 21 H1.5 L6.2 16 H3 L7.5 10 H5 Z" fill="#3f6b4c"/><rect x="8.6" y="21" width="2.8" height="2.6" fill="#7a5a3a"/><path d="M10 0.4 L10.8 2.3 L12.8 2.4 L11.2 3.6 L11.8 5.5 L10 4.4 L8.2 5.5 L8.8 3.6 L7.2 2.4 L9.2 2.3 Z" fill="#d8b26e"/><circle cx="8" cy="13" r=".9" fill="#c4553f"/><circle cx="12.4" cy="17.5" r=".9" fill="#d8b26e"/><circle cx="11" cy="9" r=".8" fill="#e8d3a3"/><circle cx="6.5" cy="18.6" r=".8" fill="#e8d3a3"/></svg>';
+function nyHeader(root) {
+  if (!root || !nySeason()) return;
+  var top = root.querySelector('header.top'); if (!top || top.querySelector('.nygar')) return;
+  top.classList.add('nytop');
+  top.insertAdjacentHTML('afterbegin', nyGarland());
+  var b = top.querySelector('.mark2 b'); if (b) b.insertAdjacentHTML('beforeend', NY_TREE);
+}
+
+function impDomV34 (root) { impDomV33(root); nyHeader(root); }
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+ACT.setFig = function (el) { store.set('mt_fig', el.dataset.v === 'auto' ? '' : el.dataset.v); S.still = true; render(); };
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v34: минимализм по Парето. Главная: сначала тренировка, потом Новый год, вопрос максимум один в день. Прогресс: только важное ═══════════ */
+(function () {
+  var st = document.createElement('style');
+  st.textContent =
+    '.startc{display:grid;gap:10px;padding:16px}.startc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:22px}' +
+    '.startc-top .tm{margin:0;font-weight:600;color:var(--chalk-2)}' +
+    '.donel{background:none;border:0;padding:0;color:var(--green,#3fae7a);font:inherit;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:4px;max-width:65%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '.ny2{padding:12px 16px 12px}.ny2 .ny2-num{font-size:32px}.ny2 .ny2-lbl{font-size:13px}.ny2 .ny2-line{margin-top:8px;font-size:13.5px}.ny2 .ny2-star{font-size:16px}' +
+    '.rings.two{justify-content:space-around}.rings.two .ring-btn{width:38%}' +
+    '.bodyB .bB{fill:var(--mus)!important;mix-blend-mode:color!important}.bodyB .bB.l1{opacity:.45!important}.bodyB .bB.l2{opacity:.75!important}.bodyB .bB.l3{opacity:1!important}' +
+    ':root{--mus:#D2692F;--mus-base:#a9a9a9}.mu i{color:var(--mus)!important}[data-theme="dark"]{--mus:#F08A50;--mus-base:#8c9196}' +
+    '.bodylg b.l1,.bodylg b.l2,.bodylg b.l3{background:var(--mus-base)!important;opacity:1!important;position:relative;overflow:hidden;isolation:isolate}' +
+    '.bodylg b::after{content:"";position:absolute;inset:0;background:var(--mus);mix-blend-mode:color}.bodylg b.l1::after{opacity:.45}.bodylg b.l2::after{opacity:.75}' +
+    '.pw-card{padding:16px}.pw-row{display:flex;align-items:baseline;gap:10px}.pw-big{font-size:30px;font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums}' +
+    '.pw-delta{font-size:14px;font-weight:600}.pw-delta.dn{color:var(--green,#3fae7a)}.pw-delta.up{color:var(--chalk-2)}' +
+    '.recrow2{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}.recrow2:first-child{border-top:0}.recrow2 .grow{min-width:0}.recrow2 .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '.infosheet p{margin:0;line-height:1.45}.infosheet.out{animation:none;transform:translateY(100%);transition:transform .25s ease}.shade.out{opacity:0;transition:opacity .25s ease}';
+  document.head.appendChild(st);
+})();
+
+/* ── вопрос максимум один в день ── */
+function qAnsweredToday() { return store.get('mt_q_day') === today(); }
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('button, a'); if (!b) return;
+  var q = b.closest('[data-q]'); if (q) store.set('mt_q_day', today());
+}, true);
+
+function nudgeCard () { if (qAnsweredToday()) return ''; return nudgeCardV34().replace(/<p class="muted small">Один вопрос, чтобы дневник лучше подстроился под тебя<\/p>/, ''); }
+
+/* ── главная: порядок и чистка ── */
+function homeTidy(root) {
+  if (S.view !== 'home' || S.mode !== 'client' || !root) return;
+  var main = root.querySelector('main.main'); if (!main) return;
+  var top = function (e) { while (e && e.parentElement !== main) e = e.parentElement; return e; };
+  main.querySelectorAll('.daystat').forEach(function (e) { var t = top(e); if (t) t.remove(); });
+  var pr = main.querySelector('.ring-btn[data-v="pr"]'); if (pr) { var rg = pr.parentElement; pr.remove(); rg.classList.add('two'); }
+  var sels = ['.latec', '.injcard', '.nudge', '.tipc[data-v="checkin"]', '.nameask', '.tipstrip', '.tipc[data-a="openMonth"]'];
+  var tw0 = top(main.querySelector('.todayw')), qs = [];
+  sels.forEach(function (s) { main.querySelectorAll(s).forEach(function (e) {
+    var t = top(e); if (t && t === tw0) { while (e.parentElement !== tw0) e = e.parentElement; tw0.after(e); t = e; }
+    if (t && qs.indexOf(t) < 0) qs.push(t); }); });
+  var dots = main.querySelector('.tipdots2'); if (dots) dots.remove();
+  var keep = qAnsweredToday() ? null : qs[0];
+  qs.forEach(function (e) { if (e !== keep) e.remove(); });
+  var start = top(main.querySelector('.todayw')), ny = top(main.querySelector('.ny2')), rings = top(main.querySelector('.rings')), cons = top(main.querySelector('.consentcard'));
+  var row = main.firstElementChild, at = start || row;
+  if (start && row && start.previousElementSibling !== row) row.after(start);
+  if (cons && at) { at.after(cons); at = cons; }
+  if (ny && at) { at.after(ny); at = ny; }
+  if (rings && at) { at.after(rings); at = rings; }
+  if (keep) { keep.setAttribute('data-q', '1'); if (at) at.after(keep); }
+}
+function homeStartCard(root) {
+  if (S.view !== 'home' || S.mode !== 'client' || !root) return;
+  var tw = root.querySelector('.todayw'); if (!tw) return;
+  var card = tw.querySelector('.tcard:not(.done)'); if (!card || !card.querySelector('[data-a="startLog"]')) return;
+  var draft = store.get(draftKey()), cont = draft && !draft.id && draft.blocks && logHasData(draft);
+  var done = ((S.A && S.A.sessions) || []).filter(function (s) { return s.date === today(); });
+  tw.querySelectorAll('.tcard.done').forEach(function (e) { e.remove(); });
+  var last = done[done.length - 1], dl = '';
+  if (last) { var day = dayOf(S.data, last.day); dl = '<button class="donel" data-a="openSession" data-id="' + esc(last.id) + '">' + ICO.check + '<span>' + esc((day && day.title) || 'Сделано') + '</span></button>'; }
+  card.classList.add('startc');
+  card.innerHTML = '<div class="startc-top"><span class="tm">' + esc(WD_FULL[parseD(today()).getUTCDay()]) + '</span>' + dl + '</div>' +
+    '<button class="btn primary block" data-a="startLog">' + ICO.play + ' ' + (cont ? 'Продолжить тренировку' : 'Начать тренировку') + '</button>';
+}
+
+/* ── подсказки по кольцам и серии: шторка снизу, экран не дергается ── */
+function infoSheet(txt) {
+  var old = document.querySelector('.shade.info'); if (old) old.remove();
+  var sh = document.createElement('div'); sh.className = 'shade info';
+  sh.innerHTML = '<div class="sheetbox infosheet" role="dialog" aria-modal="true"><p>' + txt + '</p><button class="btn block">Понятно</button></div>';
+  var close = function () { sh.classList.add('out'); sh.firstChild.classList.add('out'); setTimeout(function () { sh.remove(); }, 260); };
+  sh.addEventListener('click', function (e) { e.stopPropagation(); if (e.target === sh || e.target.closest('button')) close(); });
+  document.body.appendChild(sh);
+}
+ACT.ringInfo = function (el) {
+  var k = el.dataset.v;
+  infoSheet(k === 'streak' ? 'Серия: сколько недель подряд ты закрываешь норму тренировок. Пропустишь неделю, серия начнется заново.' : ringInfoText(k));
+};
+
+/* ── повторный тап по активной вкладке: плавно наверх ── */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('nav.nav button[data-a="nav"]'); if (!b) return;
+  if (b.classList.contains('on') && window.scrollY > 0 && (S.view === b.dataset.v || navCur() === b.dataset.v)) {
+    e.preventDefault(); e.stopPropagation(); window.scrollTo({ top: 0, behavior: moReduce ? 'auto' : 'smooth' });
+  }
+}, true);
+
+/* ── плавное раскрытие тренировок в истории ── */
+function moKeys(root) {
+  var map = {}, seen = {}, SEL = '.card, section, .onbmore, .item';
+  root.querySelectorAll(SEL).forEach(function (el) {
+    var par = el.parentElement && el.parentElement.closest(SEL);
+    if (par && par !== el && root.contains(par)) return;
+    var t = el.querySelector('[data-id]'), hd = el.querySelector('h2, h3, summary, .tt, b');
+    var k = (el.className.split(' ')[0] || el.tagName) + '|' + (t ? t.dataset.id : '') + '|' + (hd ? hd.textContent.slice(0, 24) : '');
+    seen[k] = (seen[k] || 0) + 1; map[k + '#' + seen[k]] = el;
+  });
+  return map;
+}
+
+/* ── скопировать тренировку в том же виде, как она приходит в бот ── */
+function sessionText(d, s) {
+  var day = dayOf(d, s.day), L = [];
+  L.push('🏋️ Тренировка ' + dLong(s.date));
+  L.push(day ? 'День ' + day.day + (day.title ? ', ' + day.title : '') : 'Своя тренировка');
+  var meta = [], u = isLb() ? 'lb' : 'кг', cw = function (w) { var v = isLb() ? Math.round(w * LB_K * 2) / 2 : w; return String(v).replace('.', ','); };
+  if (+s.duration) meta.push(s.duration + ' мин');
+  if (+s.bodyWeight) meta.push('вес тела ' + cw(+s.bodyWeight) + ' ' + u);
+  if (+s.rpe) meta.push('RPE ' + s.rpe);
+  if (meta.length) L.push(meta.join(', '));
+  L.push('');
+  (s._groups || []).forEach(function (g) {
+    L.push(g.name + ': ' + g.sets.map(function (x) {
+      var ex = [], r = String(x.rir === undefined || x.rir === null ? '' : x.rir).trim();
+      if (r !== '') ex.push(r === '0' ? 'отказ' : 'RIR ' + r);
+      if (x.note) ex.push(x.note);
+      return (+x.weight > 0 ? cw(+x.weight) + '×' : '') + (+x.reps || 0) + (ex.length ? ' (' + ex.join(', ') + ')' : '');
+    }).join(', '));
+  });
+  if (s.comment) L.push('', '💬 ' + s.comment);
+  return L.join('\n');
+}
+ACT.copySession = function (el) {
+  var s = (S.A.sessions || []).filter(function (x) { return x.id === el.dataset.id; })[0]; if (!s) return;
+  var t = sessionText(S.data, s);
+  var ok = function () { toast('Скопировано'); }, fb = function () {
+    var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); ok(); } catch (e) { toast('Не получилось скопировать', true); } ta.remove();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fb); else fb();
+};
+
+function sessionItem (d, A, s, opts) {
+  var h = sessionItemV34(d, A, s, opts);
+  if (opts && opts.coach) return h;
+  return h.replace('<button class="btn sm" data-a="editSession"', '<button class="btn sm" data-a="copySession" data-id="' + esc(s.id) + '">Скопировать</button><button class="btn sm" data-a="editSession"');
+}
+
+/* ── прогресс: вес тела, рекорды, история. Остальное убрано ── */
+function bwSeries(d, A) {
+  var pts = [];
+  (d.measures || []).forEach(function (m) { if (+m.weight > 0) pts.push({ date: m.date, w: +m.weight }); });
+  (A.sessions || []).forEach(function (s) { if (+s.bodyWeight > 0) pts.push({ date: s.date, w: +s.bodyWeight }); });
+  return pts.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+}
+function weightCard(d, A) {
+  var pts = bwSeries(d, A), u = isLb() ? 'lb' : 'кг', cw = function (w) { return kg(isLb() ? Math.round(w * LB_K * 10) / 10 : w); };
+  if (!pts.length) return '<section class="sec"><div class="card pw-card"><div class="row"><div class="grow"><b>Вес тела</b><p class="muted small" style="margin:2px 0 0">Пока не записан</p></div><button class="btn sm" data-a="startMeasure">Внести</button></div></div></section>';
+  var last = pts[pts.length - 1], base = pts.filter(function (p) { return p.date <= addDays(last.date, -28); }).pop() || pts[0], dl = last.w - base.w;
+  var delta = pts.length > 1 && Math.abs(dl) >= 0.1 ? '<span class="pw-delta ' + (dl < 0 ? 'dn' : 'up') + '">' + (dl > 0 ? '+' : '−') + cw(Math.abs(dl)) + ' ' + u + '</span>' : '';
+  return '<section class="sec"><div class="card pw-card"><div class="row"><div class="grow"><p class="muted small" style="margin:0 0 4px">Вес тела · ' + dShort(last.date) + '</p><div class="pw-row"><span class="pw-big">' + cw(last.w) + '</span><span class="muted">' + u + '</span>' + delta + '</div>' +
+    (delta ? '<p class="muted tiny" style="margin:4px 0 0">с ' + dShort(base.date) + '</p>' : '') + '</div><button class="btn sm" data-a="startMeasure">Внести</button></div></div></section>';
+}
+function recordsCard(A) {
+  var rows = Object.keys(A.series || {}).map(function (k) {
+    var ser = A.series[k], best = null;
+    ser.points.forEach(function (p) { (p.sets || []).forEach(function (x) { var w = +x.weight || 0, r = +x.reps || 0; if (!best || w > best.w || (w === best.w && r > best.r)) best = { w: w, r: r, date: p.date }; }); });
+    return best ? { name: ser.name, w: best.w, r: best.r, date: best.date } : null;
+  }).filter(Boolean).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  if (!rows.length) return '';
+  var n = S.recAll ? rows.length : 5;
+  return '<section class="sec"><div class="sec-head"><h2>Рекорды</h2></div><div class="card" style="padding:4px 16px">' + rows.slice(0, n).map(function (x) {
+    return '<div class="recrow2"><div class="grow"><div class="nm">' + esc(x.name) + '</div><div class="muted tiny">' + dShort(x.date) + '</div></div><b>' + (x.w > 0 ? kg(x.w) + ' кг × ' + x.r : x.r + ' повт.') + '</b></div>';
+  }).join('') + '</div>' + (rows.length > 5 ? '<button class="linkbtn muted small" style="margin-top:8px" data-a="recAll">' + (S.recAll ? 'Свернуть' : 'Все рекорды (' + rows.length + ')') + '</button>' : '') + '</section>';
+}
+ACT.recAll = function () { S.recAll = !S.recAll; S.still = true; render(); };
+function progressView() {
+  var d = S.data, A = S.A;
+  return '<h1 class="hello">Прогресс</h1>' + weightCard(d, A) + recordsCard(A) +
+    '<section class="sec"><div class="sec-head"><h2>История</h2></div>' + historyView(d, A, false) + '</section>';
+}
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+var openSessionV34 = ACT.openSession;
+ACT.openSession = function (el) { var id = el && el.dataset && el.dataset.id; if (id) S.open[id] = true; openSessionV34(el); if (id) setTimeout(function () { var h = document.querySelector('.item-head[data-id="' + id + '"]'); if (h) h.scrollIntoView({ block: 'center' }); }, 60); };
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+
+function impDom (root) { impDomV34(root); i18nDom(root); }
 
 /* ═══════════ запуск: после всех объявлений ═══════════ */
 start();
