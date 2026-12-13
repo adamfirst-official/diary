@@ -871,6 +871,8 @@ button:active, .tap:active { transform: scale(.97); transition-duration: .08s; }
 [data-theme="dark"] .bodyB .bB.l1 { opacity: .3; } [data-theme="dark"] .bodyB .bB.l2 { opacity: .55; } [data-theme="dark"] .bodyB .bB.l3 { opacity: .85; }
 .bodyB { max-width: 360px; gap: 0; }
 .main > .ny2 { margin-top: 12px; }
+.startc { display: grid; gap: 12px; }
+.startc .tt { font-size: 20px; }
 .ny2 { position: relative; overflow: hidden; padding: 18px 18px 16px; background: linear-gradient(160deg, #1d2a24 0%, #14201b 60%, #1a1712 100%); color: #f3ede4; border: 0; }
 .ny2 .ny2-top { position: relative; display: flex; align-items: center; gap: 12px; }
 .ny2 .ny2-num { font-size: 44px; line-height: 1; font-weight: 700; letter-spacing: -1px; color: #f3ede4; font-variant-numeric: tabular-nums; }
@@ -885,6 +887,14 @@ button:active, .tap:active { transform: scale(.97); transition-duration: .08s; }
 @keyframes nyFall { 0% { transform: translate3d(0,-10px,0); opacity: 0; } 10% { opacity: .9; } 100% { transform: translate3d(14px,240px,0); opacity: 0; } }
 @keyframes nyTw { 0%,100% { opacity: .65; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .nysnow i, .ny2 .ny2-star { animation: none !important; } .nysnow { display: none; } }
+.top.nytop { padding-top: 10px; }
+.nygar { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 22px; pointer-events: none; overflow: visible; }
+.nygar .bulb ellipse { filter: drop-shadow(0 0 3px currentColor); }
+.nygar .bulb.b0 { color: #d8b26e; } .nygar .bulb.b1 { color: #c4553f; } .nygar .bulb.b2 { color: #5e8c62; } .nygar .bulb.b3 { color: #e8d3a3; }
+.nygar .bulb { animation: nyGlow 2.4s ease-in-out infinite; }
+@keyframes nyGlow { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+.nytree { width: 15px; height: 18px; margin-left: 6px; vertical-align: -3px; display: inline-block; }
+@media (prefers-reduced-motion: reduce) { .nygar .bulb { animation: none; opacity: .9; } }
 .onbmore > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-md); font-weight: 600; }
 .onbmore > summary::-webkit-details-marker { display: none; }
 .onbmore > summary::after { content: ''; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s; }
@@ -1789,7 +1799,7 @@ function blocksForDay(day, keep) {
     return { exercise: x.exercise, plan: x, sets: sets, warm: prev ? (prev.warm || []) : [], extra: false };
   }).concat((keep || []).filter(function (b) { return b.extra; }));
 }
-function newLog() {
+function newLogV32() {
   var d = S.data, nd = nextDay(d, S.A);
   return { id: null, date: today(), day: nd ? nd.day : '', blocks: blocksForDay(nd, null), duration: '', rpe: null, sleep: null, energy: null, feelAfter: null, painOn: false, pain: '', painAreas: [], comment: '' };
 }
@@ -2457,7 +2467,7 @@ var BMI_L = [['low', 'худощавое (ИМТ до 20)'], ['normal', 'сре�
 function bmiBand(d) {
   var p = d.client.profile || {}, bw = bwPoints(d), w = bw.length ? bw[bw.length - 1].avg : 0;
   if (!p.height || !w) return '';
-  var b = isImp() ? (w / LB_K) / Math.pow(p.height * IN_K / 100, 2) : w / Math.pow(p.height / 100, 2);
+  var b = (isLb() ? w / LB_K : w) / Math.pow((isIn() ? p.height * IN_K : p.height) / 100, 2);
   return b < 20 ? 'low' : b <= 27 ? 'normal' : 'high';
 }
 function tplTags(t) {
@@ -4125,7 +4135,7 @@ function susOf(b, s, si, last) {
     var f2 = w >= refW * 5 ? Math.round(w / 10 * 2) / 2 : null;
     return { k: 'w', text: kg(w) + ' кг? В прошлый раз ' + kg(refW) + ' кг', fix: f2 };
   }
-  if (w > (isImp() ? 880 : 400)) return { k: 'w', text: kg(w) + ' кг? Проверь вес', fix: null };
+  if (w > (isLb() ? 880 : 400)) return { k: 'w', text: kg(w) + ' кг? Проверь вес', fix: null };
   return null;
 }
 function anySus(L) {
@@ -5572,9 +5582,9 @@ ACT.onbDone = function () {
   if (!o.nick) { toast('Напиши, как тебя зовут', true); return; }
   if (!o.pw) { toast('Выбери, сколько раз в неделю тренируешься', true); return; }
   if (!o.consent) { toast('Отметь согласие на обработку данных', true); return; }
-  if (o.p.height && (+o.p.height * (isImp() ? IN_K : 1) < 100 || +o.p.height * (isImp() ? IN_K : 1) > 230)) { toast('Проверь рост', true); return; }
+  if (o.p.height && (+o.p.height * (isIn() ? IN_K : 1) < 100 || +o.p.height * (isIn() ? IN_K : 1) > 230)) { toast('Проверь рост', true); return; }
   var w = num(o.w);
-  if (o.w && (w / (isImp() ? LB_K : 1) < 30 || w / (isImp() ? LB_K : 1) > 300)) { toast('Проверь вес', true); return; }
+  if (o.w && (w / (isLb() ? LB_K : 1) < 30 || w / (isLb() ? LB_K : 1) > 300)) { toast('Проверь вес', true); return; }
   if (!(w > 0)) return onbDoneV20();
   S.busy = true; render();
   api('clientSaveMeasure', S.token, { date: today(), weight: w }).catch(function () {}).then(function () { S.busy = false; onbDoneV20(); });
@@ -5620,8 +5630,13 @@ ACT.ikMore = function (el, e) { if (e) e.preventDefault(); S.ikMore = !S.ikMore;
 /* ═══════════ запуск: после всех объявлений ═══════════ */
 /* ═══════════ v21: фунты, футы и дюймы (на сервере всегда кг и см) ═══════════ */
 var LB_K = 2.20462, IN_K = 2.54;
-function isImp() { return S.mode === 'client' && store.get('mt_units') === 'imp'; }
-function unitsNow() { return isImp() ? 'imp' : 'met'; }
+function uW() { var v = store.get('mt_uw'); if (!v && store.get('mt_units') === 'imp') v = 'lb'; return v === 'lb' ? 'lb' : 'kg'; }
+function uL() { var v = store.get('mt_ul'); if (!v && store.get('mt_units') === 'imp') v = 'in'; return v === 'in' ? 'in' : 'cm'; }
+function isLb() { return S.mode === 'client' && uW() === 'lb'; }
+function isIn() { return S.mode === 'client' && uL() === 'in'; }
+function isImp() { return isLb() || isIn(); }
+function unitsNow() { return (isLb() ? 'lb' : 'kg') + '-' + (isIn() ? 'in' : 'cm'); }
+function uParse(u) { u = u === 'imp' ? 'lb-in' : u === 'met' || !u ? 'kg-cm' : u; var p = String(u).split('-'); return { w: p[0] === 'lb' ? 'lb' : 'kg', l: p[1] === 'in' ? 'in' : 'cm' }; }
 function uR1(x) { return Math.round(x * 10) / 10; }
 function uNum(v, f) { var n = num(v); return n > 0 ? uR1(n * f) : v; }
 function uStr(s, f) {
@@ -5633,8 +5648,8 @@ function uTarget(t, f) { if (t && (t.kind === 'weight' || t.kind === 'lift' || t
 /* перевод всех данных дневника в нужные единицы, по месту */
 function convData(d, to) {
   if (!d || !d.client) return d;
-  var from = d.__u || 'met'; if (from === to) return d;
-  var m = to === 'imp' ? LB_K : 1 / LB_K, l = to === 'imp' ? 1 / IN_K : IN_K;
+  var F = uParse(d.__u), T = uParse(to); if (F.w === T.w && F.l === T.l) { d.__u = to; return d; }
+  var m = F.w === T.w ? 1 : T.w === 'lb' ? LB_K : 1 / LB_K, l = F.l === T.l ? 1 : T.l === 'in' ? 1 / IN_K : IN_K;
   (d.sets || []).forEach(function (s) { if (s.weight > 0) s.weight = uNum(s.weight, m); });
   (d.sessions || []).forEach(function (s) { if (s.bodyWeight) s.bodyWeight = uNum(s.bodyWeight, m); });
   (d.checkins || []).forEach(function (c) { if (c.weight) c.weight = uNum(c.weight, m); });
@@ -5650,7 +5665,7 @@ function convData(d, to) {
 /* то, что уходит на сервер, обратно в кг и см */
 function toMetricArgs(fn, a) {
   var x = a[2]; if (!x || typeof x !== 'object') return a;
-  x = JSON.parse(JSON.stringify(x)); var m = 1 / LB_K, l = IN_K;
+  x = JSON.parse(JSON.stringify(x)); var m = isLb() ? 1 / LB_K : 1, l = isIn() ? IN_K : 1;
   if (fn === 'clientSaveSession') { (x.sets || []).forEach(function (s) { if (num(s.weight) > 0) s.weight = Math.round(num(s.weight) * m * 100) / 100; }); if (num(x.bodyWeight) > 0) x.bodyWeight = String(Math.round(num(x.bodyWeight) * m * 100) / 100); }
   else if (fn === 'clientSaveMeasure') { Object.keys(x).forEach(function (k) { if (k === 'date' || k === 'custom') return; if (num(x[k]) > 0) x[k] = Math.round(num(x[k]) * (k === 'weight' ? m : l) * 10) / 10; }); (x.custom || []).forEach(function (c) { c.v = Math.round(num(c.v) * l * 10) / 10; }); }
   else if (fn === 'clientSaveCheckin') { if (num(x.weight) > 0) x.weight = String(Math.round(num(x.weight) * m * 100) / 100); }
@@ -5671,23 +5686,24 @@ function apiV27 (fn) {
 function setDataV23 (d) {
   if (S.mode === 'client' && d && d.client) {
     var su = d.client.settings && d.client.settings.units;
-    if (su && !store.get('mt_units')) store.set('mt_units', su);
+    if (su && !store.get('mt_uw') && !store.get('mt_ul') && !store.get('mt_units')) { var U = uParse(su); store.set('mt_uw', U.w); store.set('mt_ul', U.l); }
     convData(d, unitsNow());
   }
   setDataV21(d);
 }
 /* подписи: кг → lb, см → in */
 function impTextV26(s) {
-  return String(s).replace(/(\d)([\s ]?)кг(?![а-яё])/g, '$1$2lb').replace(/, кг(?![а-яё])/g, ', lb').replace(/(^|[\s(])кг(?![а-яё])/g, '$1lb').replace(/(^|[^А-ЯЁа-яё])КГ(?![А-ЯЁ])/g, '$1LB')
-    .replace(/(\d)([\s ])см(?![а-яё])/g, '$1$2in').replace(/, см(?![а-яё])/g, ', in')
-    .replace(/(\d) т(?![а-яё])/g, '$1k lb');
+  s = String(s);
+  if (isLb()) s = s.replace(/(\d)([\s ]?)кг(?![а-яё])/g, '$1$2lb').replace(/, кг(?![а-яё])/g, ', lb').replace(/(^|[\s(])кг(?![а-яё])/g, '$1lb').replace(/(^|[^А-ЯЁа-яё])КГ(?![А-ЯЁ])/g, '$1LB').replace(/(\d) т(?![а-яё])/g, '$1k lb');
+  if (isIn()) s = s.replace(/(\d)([\s ])см(?![а-яё])/g, '$1$2in').replace(/, см(?![а-яё])/g, ', in');
+  return s;
 }
 function impDomV26(root) {
   if (!isImp() || !root) return;
   var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
   while ((n = w.nextNode())) { if (/кг|КГ|см|\d т/.test(n.nodeValue)) { var v = impText(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } }
-  root.querySelectorAll('[data-u="кг"]').forEach(function (e) { e.setAttribute('data-u', 'lb'); });
-  root.querySelectorAll('[data-u="см"]').forEach(function (e) { e.setAttribute('data-u', 'in'); });
+  if (isLb()) root.querySelectorAll('[data-u="кг"]').forEach(function (e) { e.setAttribute('data-u', 'lb'); });
+  if (isIn()) root.querySelectorAll('[data-u="см"]').forEach(function (e) { e.setAttribute('data-u', 'in'); });
   root.querySelectorAll('[placeholder*="кг"],[placeholder*="см"]').forEach(function (e) { e.placeholder = impText(e.placeholder); });
 }
 
@@ -5695,7 +5711,7 @@ function renderV24 () { renderV21(); impDom(app); }
 
 function toastV26 (msg, isErr) { return toastV21(isImp() ? impText(msg) : msg, isErr); }
 /* рост: футы и дюймы двумя полями */
-function htText(h) { if (!isImp()) return kg(h) + ' см'; var i = Math.round(+h), ft = Math.floor(i / 12); return ft + '′' + (i - ft * 12) + '″'; }
+function htText(h) { if (!isIn()) return kg(h) + ' см'; var i = Math.round(+h), ft = Math.floor(i / 12); return ft + '′' + (i - ft * 12) + '″'; }
 function htImpInputs(val, chg) {
   var i = Math.round(num(val)) || 0, ft = i ? Math.floor(i / 12) : '', inch = i ? i - ft * 12 : '';
   return '<div class="f"><span>Рост, фут и дюйм</span><div class="row" style="gap:8px"><div class="unit grow" data-u="ft"><input class="in" inputmode="numeric" maxlength="1" value="' + ft + '" placeholder="5" data-c="htImp" data-p="ft" data-src="' + chg + '"></div>' +
@@ -5708,7 +5724,7 @@ CHG.htImp = function (el) {
   if (fn && tot > 0) fn({ value: String(tot), dataset: { k: 'height' }, tagName: 'INPUT' });
 };
 function swapHeightInput(h, chg) {
-  if (!isImp()) return h;
+  if (!isIn()) return h;
   var re = new RegExp('<label class="f"><span>Рост, см</span><input[^>]*data-c="' + chg + '" data-k="height"[^>]*></label>');
   var m = h.match(re); if (!m) return h;
   var v = (m[0].match(/value="([^"]*)"/) || [])[1] || '';
@@ -5717,25 +5733,27 @@ function swapHeightInput(h, chg) {
 
 function profileFields (p, act, chg) { return swapHeightInput(profileFieldsV21(p, act, chg), chg); }
 
-function welcomeViewV22 () { return swapHeightInput(welcomeViewV21(), 'onbProfField').replace('<span>Вес, кг</span>', isImp() ? '<span>Вес, lb</span>' : '<span>Вес, кг</span>').replace('placeholder="75" data-c="onbW"', isImp() ? 'placeholder="165" data-c="onbW"' : 'placeholder="75" data-c="onbW"'); }
+function welcomeViewV22 () { return swapHeightInput(welcomeViewV21(), 'onbProfField').replace('<span>Вес, кг</span>', isLb() ? '<span>Вес, lb</span>' : '<span>Вес, кг</span>').replace('placeholder="75" data-c="onbW"', isLb() ? 'placeholder="165" data-c="onbW"' : 'placeholder="75" data-c="onbW"'); }
 /* выбор в настройках */
 
 function settingsViewV26 () {
-  var h = settingsViewV21(), u = unitsNow();
-  var sec = '<section class="sec"><div class="sec-head"><h3>Единицы</h3></div><div class="chips2" role="group">' +
-    [['met', 'Килограммы и сантиметры'], ['imp', 'Фунты, футы и дюймы']].map(function (o) { return '<button type="button" class="' + (u === o[0] ? 'on' : '') + '" data-a="setUnits" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') +
-    '</div><p class="muted small" style="margin-top:8px">Все прошлые записи пересчитаются сами.</p></section>';
+  var h = settingsViewV21();
+  var sec = '<section class="sec"><div class="sec-head"><h3>Единицы</h3></div>' +
+    '<div class="f"><span>Вес</span>' + chipRow([['kg', 'Килограммы, кг'], ['lb', 'Фунты, lb']], uW(), 'setUnitW') + '</div>' +
+    '<div class="f" style="margin-top:12px"><span>Рост и обхваты</span>' + chipRow([['cm', 'Сантиметры'], ['in', 'Футы и дюймы']], uL(), 'setUnitL') + '</div>' +
+    '<p class="muted small" style="margin-top:8px">Все прошлые записи пересчитаются сами.</p></section>';
   var i = h.indexOf('<section class="sec"><div class="sec-head"><h3>Оформление</h3>');
   return i < 0 ? h + sec : h.slice(0, i) + sec + h.slice(i);
 }
-ACT.setUnits = function (el) {
-  var v = el.dataset.v === 'imp' ? 'imp' : 'met';
-  if (v === unitsNow()) return;
-  if (S.log) { toast('Сначала заверши тренировку', true); return; }
-  store.set('mt_units', v); saveSetting({ units: v }, true);
+function unitSet(kind, v) {
+  if (S.log) { toast('Сначала заверши тренировку', true); return false; }
+  store.set(kind === 'w' ? 'mt_uw' : 'mt_ul', v); store.set('mt_units', '');
+  saveSetting({ units: unitsNow() }, true);
   if (S.data) setData(S.data);
-  render(); toast(v === 'imp' ? 'Теперь в фунтах и дюймах' : 'Теперь в килограммах и сантиметрах');
-};
+  return true;
+}
+ACT.setUnitW = function (el) { var v = el.dataset.v === 'lb' ? 'lb' : 'kg'; if (v === uW()) return; if (unitSet('w', v)) { S.still = true; render(); toast(v === 'lb' ? 'Вес теперь в фунтах' : 'Вес теперь в килограммах'); } };
+ACT.setUnitL = function (el) { var v = el.dataset.v === 'in' ? 'in' : 'cm'; if (v === uL()) return; if (unitSet('l', v)) { S.still = true; render(); toast(v === 'in' ? 'Рост и обхваты теперь в дюймах' : 'Рост и обхваты теперь в сантиметрах'); } };
 
 /* ═══════════ запуск: после всех объявлений ═══════════ */
 /* ═══════════ v22: регистрация в два шага, остальное по одному вопросу на главном ═══════════ */
@@ -5751,7 +5769,8 @@ function welcomeView () {
   return '<div class="onb">' +
     '<div><h1 class="h-hero">Привет!</h1><p class="hero-sub">Пара вопросов, и можно тренироваться.</p></div>' +
     '<div class="f"><span>Язык</span>' + chipRow(LANGS, langNow(), 'onbLang') + '</div>' +
-    '<div class="f"><span>Единицы</span>' + chipRow(UNITS, unitsNow(), 'onbUnits') + '</div>' +
+    '<div class="f"><span>Вес</span>' + chipRow([['kg', 'кг'], ['lb', 'фунты, lb']], uW(), 'onbUnitW') + '</div>' +
+    '<div class="f"><span>Рост и обхваты</span>' + chipRow([['cm', 'см'], ['in', 'футы и дюймы']], uL(), 'onbUnitL') + '</div>' +
     '<label class="f"><span>Как тебя зовут</span><input class="in" maxlength="40" data-c="onbNick" value="' + esc(o.nick) + '" placeholder="Имя" autocomplete="name"></label>' +
     consentBlock(o.consent, 'onbConsent') +
     '<div class="foot"><button class="btn primary grow" data-a="onbStep2">Дальше</button></div></div>';
@@ -5768,7 +5787,8 @@ function onbExtraView() {
     '<div class="foot"><button class="btn primary grow" data-a="onbDone"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'Сохраняю…' : 'Готово') + '</button></div></div>';
 }
 ACT.onbLang = function (el) { store.set('mt_lang', el.dataset.v); S.onb.s.lang = el.dataset.v; S.still = true; render(); };
-ACT.onbUnits = function (el) { var v = el.dataset.v === 'imp' ? 'imp' : 'met'; store.set('mt_units', v); S.onb.s.units = v; convData(S.data, v); S.still = true; render(); };
+ACT.onbUnitW = function (el) { store.set('mt_uw', el.dataset.v === 'lb' ? 'lb' : 'kg'); store.set('mt_units', ''); S.onb.s.units = unitsNow(); convData(S.data, unitsNow()); S.still = true; render(); };
+ACT.onbUnitL = function (el) { store.set('mt_ul', el.dataset.v === 'in' ? 'in' : 'cm'); store.set('mt_units', ''); S.onb.s.units = unitsNow(); convData(S.data, unitsNow()); S.still = true; render(); };
 ACT.onbExtra = function () { S.onb.extra = true; render(); window.scrollTo(0, 0); };
 CHG.onbInj = function (el) { S.onb.inj = el.value; };
 ACT.onbStep2 = function () {
@@ -5809,7 +5829,7 @@ function nudgeCard() {
   if (k === 'body') {
     title = 'Рост и вес';
     body = '<div class="grid2">' + swapHeightInput('<label class="f"><span>Рост, см</span><input class="in" inputmode="numeric" maxlength="3" value="' + esc(n.height || p.height || '') + '" placeholder="178" data-c="ndField" data-k="height"></label>', 'ndField') +
-      '<label class="f"><span>Вес, кг</span><input class="in" inputmode="decimal" maxlength="6" value="' + esc(n.w || '') + '" placeholder="' + (isImp() ? '165' : '75') + '" data-c="ndField" data-k="w"></label></div>';
+      '<label class="f"><span>Вес, кг</span><input class="in" inputmode="decimal" maxlength="6" value="' + esc(n.w || '') + '" placeholder="' + (isLb() ? '165' : '75') + '" data-c="ndField" data-k="w"></label></div>';
   } else if (k === 'goal') {
     title = 'Какая у тебя цель?';
     body = '<textarea class="in" rows="2" maxlength="160" data-c="ndField" data-k="goal" placeholder="Например: минус 5 кг и сильнее в жиме">' + esc(n.goal || '') + '</textarea>';
@@ -5834,7 +5854,7 @@ ACT.ndSave = function (el) {
   document.querySelectorAll('.nudge [data-c="ndField"]').forEach(function (x) { S.nd[x.dataset.k] = x.value; });
   var k = el.dataset.k, n = S.nd || {}, p;
   if (k === 'body') {
-    var h = num(n.height), w = num(n.w), hk = isImp() ? h * IN_K : h, wk = isImp() ? w / LB_K : w;
+    var h = num(n.height), w = num(n.w), hk = isIn() ? h * IN_K : h, wk = isLb() ? w / LB_K : w;
     if (!h && !w) { toast('Впиши рост или вес', true); return; }
     if (h && (hk < 100 || hk > 230)) { toast('Проверь рост', true); return; }
     if (w && (wk < 30 || wk > 300)) { toast('Проверь вес', true); return; }
@@ -5996,7 +6016,10 @@ function i18nDom(root) {
 function impDomV26b (root) { i18nDom(root); impDomV26(root); }
 
 function impText (s) {
-  return impTextV26(s).replace(/(\d)([\s ]?)kg\b/g, '$1$2lb').replace(/, kg\b/g, ', lb').replace(/(^|[\s(])kg\b/g, '$1lb').replace(/(\d)([\s ])cm\b/g, '$1$2in').replace(/, cm\b/g, ', in');
+  s = impTextV26(s);
+  if (isLb()) s = s.replace(/(\d)([\s ]?)kg\b/g, '$1$2lb').replace(/, kg\b/g, ', lb').replace(/(^|[\s(])kg\b/g, '$1lb');
+  if (isIn()) s = s.replace(/(\d)([\s ])cm\b/g, '$1$2in').replace(/, cm\b/g, ', in');
+  return s;
 }
 function impDomLatin(root) {
   if (!isImp() || !root) return;
@@ -6149,7 +6172,69 @@ function homeTidy(root) {
   if (ny) { var last = first && first.classList.contains('tipstrip') ? (main.querySelector('.tipdots2') || first) : (first || after); if (last) last.after(ny); }
 }
 
-function impDom (root) { impDomV30(root); homeTidy(root); }
+function impDomV32 (root) { impDomV30(root); homeTidy(root); }
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v32: «Начать тренировку» без привязки к очереди плана. День подставляется по дню недели, его можно сменить ═══════════ */
+var WD_NAMES = [['пн', 'понедельник'], ['вт', 'вторник'], ['ср', 'среда'], ['чт', 'четверг'], ['пт', 'пятница'], ['сб', 'суббота'], ['вс', 'воскресенье']];
+function planDayForToday(d) {
+  var plan = (d && d.plan) || []; if (!plan.length) return null;
+  var wd = isoWd(today()), nm = WD_NAMES[wd - 1];
+  /* 1) день плана назван днем недели: «ПН», «Вторник» */
+  var byName = plan.filter(function (x) {
+    var t = String(x.day || '').toLowerCase().trim(), tt = String(x.title || '').toLowerCase();
+    return t === nm[0] || t === nm[1] || tt.indexOf(nm[1]) === 0;
+  })[0];
+  if (byName) return byName;
+  /* 2) выбраны дни тренировок: n-й день недели = n-я тренировка плана */
+  var days = trainDays().slice().sort(function (a, b) { return a - b; }), i = days.indexOf(wd);
+  if (i >= 0) return plan[i % plan.length];
+  return null;
+}
+
+function newLog () {
+  var L = newLogV32(), nd = planDayForToday(S.data);
+  if (nd && nd.day !== L.day) { L.day = nd.day; L.blocks = blocksForDay(nd, null); }
+  return L;
+}
+function homeStartCard(root) {
+  if (S.view !== 'home' || S.mode !== 'client' || !root) return;
+  var card = root.querySelector('.todayw .tcard:not(.done)'); if (!card || !card.querySelector('[data-a="startLog"]')) return;
+  var draft = store.get(draftKey()), cont = draft && !draft.id && draft.blocks && logHasData(draft);
+  var done = (S.A && S.A.sessions || []).some(function (s) { return s.date === today(); });
+  var wd = WD_FULL[parseD(today()).getUTCDay()];
+  card.classList.add('startc');
+  card.innerHTML = '<div class="startc-top"><div><div class="tm" style="margin:0">' + esc(wd) + '</div><div class="tt">' + (cont ? 'Тренировка идет' : done ? 'Еще одна тренировка?' : 'Тренировка') + '</div></div></div>' +
+    '<button class="btn primary block" data-a="startLog">' + ICO.play + ' ' + (cont ? 'Продолжить тренировку' : 'Начать тренировку') + '</button>' +
+    (cont ? '' : '<p class="muted small" style="margin:8px 0 0;text-align:center">Внутри выберешь, какую тренировку делаешь</p>');
+}
+
+function impDomV33 (root) { impDomV32(root); homeStartCard(root); }
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v33: новогодняя шапка: гирлянда сверху и елочка у названия (11 дек – 10 янв) ═══════════ */
+function nyGarland() {
+  var w = 400, n = 13, path = 'M0 4', bulbs = '', cols = ['#d8b26e', '#c4553f', '#5e8c62', '#e8d3a3'];
+  var seg = w / (n - 1);
+  for (var i = 0; i < n - 1; i++) { var x0 = i * seg, x1 = x0 + seg; path += ' Q' + (x0 + seg / 2).toFixed(1) + ' 16 ' + x1.toFixed(1) + ' 4'; }
+  for (var j = 0; j < n - 1; j++) {
+    var x = (j + 0.5) * seg, y = 10.5;
+    bulbs += '<g class="bulb b' + (j % 4) + '" style="animation-delay:' + (j * 0.37 % 2.4).toFixed(2) + 's"><rect x="' + (x - 1.6).toFixed(1) + '" y="' + (y - 1).toFixed(1) + '" width="3.2" height="2.4" rx=".6" fill="#6b5a45"/><ellipse cx="' + x.toFixed(1) + '" cy="' + (y + 4.6).toFixed(1) + '" rx="3.1" ry="4.3" fill="' + cols[j % 4] + '"/></g>';
+  }
+  return '<svg class="nygar" viewBox="0 0 ' + w + ' 24" preserveAspectRatio="none" aria-hidden="true"><path d="' + path + '" fill="none" stroke="#6b5a45" stroke-width="1.2" vector-effect="non-scaling-stroke"/>' + bulbs + '</svg>';
+}
+var NY_TREE = '<svg class="nytree" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 3 L15 10 H12.5 L17 16 H13.8 L18.5 21 H1.5 L6.2 16 H3 L7.5 10 H5 Z" fill="#3f6b4c"/><rect x="8.6" y="21" width="2.8" height="2.6" fill="#7a5a3a"/><path d="M10 0.4 L10.8 2.3 L12.8 2.4 L11.2 3.6 L11.8 5.5 L10 4.4 L8.2 5.5 L8.8 3.6 L7.2 2.4 L9.2 2.3 Z" fill="#d8b26e"/><circle cx="8" cy="13" r=".9" fill="#c4553f"/><circle cx="12.4" cy="17.5" r=".9" fill="#d8b26e"/><circle cx="11" cy="9" r=".8" fill="#e8d3a3"/><circle cx="6.5" cy="18.6" r=".8" fill="#e8d3a3"/></svg>';
+function nyHeader(root) {
+  if (!root || !nySeason()) return;
+  var top = root.querySelector('header.top'); if (!top || top.querySelector('.nygar')) return;
+  top.classList.add('nytop');
+  top.insertAdjacentHTML('afterbegin', nyGarland());
+  var b = top.querySelector('.mark2 b'); if (b) b.insertAdjacentHTML('beforeend', NY_TREE);
+}
+
+function impDom (root) { impDomV33(root); nyHeader(root); }
 
 /* ═══════════ запуск: после всех объявлений ═══════════ */
 start();
