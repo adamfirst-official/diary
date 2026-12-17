@@ -445,13 +445,14 @@ table.data td:not(:first-child), table.data th:not(:first-child) { text-align: r
 .setting.tap:last-child { border-bottom: 0; }
 .flabel { display: block; color: var(--muted); font-size: 13px; margin-bottom: 6px; }
 .mus { display: grid; gap: 9px; }
-.mrow { display: grid; grid-template-columns: 104px 1fr 28px; gap: 10px; align-items: center; font-size: 14px; }
+.mrow { display: grid; grid-template-columns: 118px 1fr 38px; gap: 10px; align-items: center; font-size: 14px; }
 .mbar { position: relative; height: 10px; border-radius: 5px; background: var(--steel-2); border: 1px solid var(--line); overflow: hidden; }
 .mbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--bar-2); }
 .mbar i.ok { background: var(--yellow); }
 .mbar i.hi { background: var(--warning); }
 .mbar b { position: absolute; top: -1px; bottom: -1px; width: 1px; background: var(--muted); opacity: .6; }
 .mrow .num { text-align: right; color: var(--chalk); }
+.mrow .mfr { display: block; font-size: 11px; color: var(--muted); margin-top: 1px; }
 .main.has-savebar { padding-bottom: calc(170px + env(safe-area-inset-bottom)); }
 
 /* ═══ v5: медь, глубина, стекло ═══ */
@@ -2209,21 +2210,18 @@ var MUSCLE_RULES = [
 var MUSCLES = ['Грудь', 'Спина', 'Плечи', 'Бицепс', 'Трицепс', 'Квадрицепс', 'Бицепс бедра', 'Ягодицы', 'Икры', 'Пресс'];
 function muscleOf(name) { var n = exKey(name); for (var i = 0; i < MUSCLE_RULES.length; i++) if (MUSCLE_RULES[i][0].test(n)) return MUSCLE_RULES[i][1]; return null; }
 function musclesBlock(A) {
-  var from = addDays(today(), -6), cnt = {}, unknown = {};
+  var from = addDays(today(), -6), acc = {}, unknown = {};
   A.sessions.forEach(function (s) {
     if (s.date < from) return;
-    (s._groups || []).forEach(function (g) { var m = muscleOf(g.name); if (!m) { unknown[g.name] = 1; return; } m.forEach(function (x) { cnt[x] = (cnt[x] || 0) + g.sets.length; }); });
+    (s._groups || []).forEach(function (g) { if (!volAdd(acc, g.name, null, g.sets.length)) unknown[g.name] = 1; });
   });
-  var keys = MUSCLES.filter(function (m) { return cnt[m]; });
   var h = '<section class="sec"><div class="sec-head"><h2>Подходы на мышцу</h2><span class="muted small">за 7 дней</span></div>';
-  if (!keys.length) return h + '<p class="muted">Появится после первой тренировки на этой неделе.</p></section>';
-  h += '<div class="mus">' + keys.map(function (m) {
-    var v = cnt[m], w = Math.min(100, v / 24 * 100), zone = v < 10 ? 'low' : v <= 20 ? 'ok' : 'hi';
-    return '<div class="mrow"><span>' + m + '</span><div class="mbar"><i class="' + zone + '" style="width:' + w + '%"></i><b style="left:' + (10 / 24 * 100) + '%"></b><b style="left:' + (20 / 24 * 100) + '%"></b></div><span class="num">' + v + '</span></div>';
-  }).join('') + '</div><p class="muted tiny" style="margin-top:8px">Рабочие подходы без разминки и дропов. Отметки: 10 и 20 подходов, обычный ориентир для роста мышц.' +
+  var rows = volRows(acc);
+  if (!rows) return h + '<p class="muted">Появится после первой тренировки на этой неделе.</p></section>';
+  return h + rows + '<p class="muted tiny" style="margin-top:8px">Рабочие подходы без разминки и дропов. Прямой подход считается за 1, косвенный за ½: например, жим лежа дает груди 1, а трицепсу и передней дельте по ½. Отметки: 10 и 20 подходов, обычный ориентир для роста.' +
     (Object.keys(unknown).length ? ' Не распознаны: ' + esc(Object.keys(unknown).slice(0, 5).join(', ')) + '.' : '') + '</p></section>';
-  return h;
 }
+
 function healthTab() {
   var d = S.data, c = d.client, h = '<div class="card"><b>Контакты</b><div class="kv">' +
     (c.tgUsername ? '<span>Telegram</span><a href="https://t.me/' + encodeURIComponent(c.tgUsername) + '" target="_blank" rel="noopener">@' + esc(c.tgUsername) + '</a>' : '') +
@@ -2617,6 +2615,7 @@ function planEditor() {
   });
   h += '<button class="btn block" style="margin-top:16px" data-a="addDay">+ Добавить день</button>';
   h += '<div class="savebar"><div class="savebar-in"><button class="btn primary block" data-a="savePlan"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'Сохраняю…' : 'Сохранить план') + '</button></div></div>';
+  h += planVolBlock(S.planDraft || [], S.data && S.data.client && S.data.client.perWeek, true);
   return h;
 }
 
@@ -4772,6 +4771,7 @@ function planView (d) {
     var p = predictFor(d, dt); return p ? a + '<i class="pl" style="border-color:' + TYPES[typeOf(p)][1] + '"></i>' + z : m;
   });
   if (S.pdSel) h = h.replace(/(<div class="plan-week">[\s\S]*?<\/button><\/div>)/, '$1' + pdDetail(d, S.pdSel));
+  h += planVolBlock(d.plan, d.client && d.client.perWeek, false);
   return h;
 }
 function predictFor(d, dt) {
@@ -5004,10 +5004,10 @@ var MUS_RULES = [
   [/махи? вперед|подъем\S* перед собой/, [['Передняя дельта', 3]]],
   [/(^|\s)махи?(\s|$)|разведени\S* в стороны|разводк\S* в стороны/, [['Средняя дельта', 3], ['Передняя дельта', 1], ['Трапеция', 1]]],
   [/жим\S* (вверх|на плечи|сидя на плечи|стоя)|армейск|над голов|арнольд|жим\S* плеч/, [['Передняя дельта', 3], ['Средняя дельта', 2], ['Трицепс', 2]]],
-  [/брусь/, [['Грудь', 3], ['Трицепс', 3], ['Передняя дельта', 2]]],
+  [/брусь/, [['Грудь', 3], ['Трицепс', 2], ['Передняя дельта', 2]]],
   [/молот/, [['Плечевая мышца', 3], ['Плечелучевая', 2], ['Бицепс', 2]]],
   [/бицепс|сгибани\S* рук|скотт/, [['Бицепс', 3], ['Плечевая мышца', 2], ['Предплечья', 1]]],
-  [/трицепс|разгибани\S* рук|француз|жим узк/, [['Трицепс', 3]]],
+  [/трицепс|разгибани|француз|жим узк|из-за головы/, [['Трицепс', 3]]],
   [/бабочк|сведени|кроссовер|разводк|пек/, [['Грудь', 3], ['Передняя дельта', 2]]],
   [/наклон.*жим|жим.*наклон/, [['Верх груди', 3], ['Передняя дельта', 2], ['Трицепс', 2]]],
   [/отжимани/, [['Грудь', 3], ['Трицепс', 2], ['Передняя дельта', 2]]],
@@ -6658,6 +6658,47 @@ ACT.addBlock = function () {
 };
 
 /* ═══════════ запуск: после всех объявлений ═══════════ */
+/* ═══════════ v40: дробные подходы. Прямой = 1, косвенный = ½ (Pelland и др., 2024) ═══════════ */
+var VOL_GROUPS = [['Грудь', ['Грудь', 'Верх груди']], ['Спина', ['Широчайшие', 'Середина спины', 'Большая круглая', 'Спина']],
+  ['Передняя дельта', ['Передняя дельта']], ['Средняя дельта', ['Средняя дельта']], ['Задняя дельта', ['Задняя дельта']], ['Трапеция', ['Трапеция']],
+  ['Бицепс', ['Бицепс', 'Плечевая мышца', 'Плечелучевая']], ['Трицепс', ['Трицепс']], ['Квадрицепс', ['Квадрицепс']], ['Бицепс бедра', ['Бицепс бедра']],
+  ['Ягодицы', ['Ягодицы', 'Средняя ягодичная']], ['Приводящие', ['Приводящие']], ['Икры', ['Икры']], ['Пресс', ['Пресс', 'Косые']], ['Поясница', ['Разгибатели спины']]];
+var VOL_OF = {}; VOL_GROUPS.forEach(function (g) { g[1].forEach(function (m) { VOL_OF[m] = g[0]; }); });
+/* сколько дает упражнение каждой группе: 1 (основная), 0.5 (сильно помогает), 0 (немного) */
+function volShares(name, tech) {
+  var m = musFor(name, tech), out = {};
+  if (!m) { var o = muscleOf(name); if (!o) return null; m = o.filter(function (x) { return x !== 'Плечи'; }).map(function (x) { return [x, 3]; }); if (!m.length) return null; }
+  m.forEach(function (p) { var g = VOL_OF[p[0]]; if (!g) return; var v = p[1] >= 3 ? 1 : p[1] >= 2 ? 0.5 : 0; if (v > (out[g] || 0)) out[g] = v; });
+  return out;
+}
+function volAdd(acc, name, tech, n) {
+  var sh = volShares(name, tech); if (!sh) return false;
+  Object.keys(sh).forEach(function (g) { var a = acc[g] = acc[g] || { d: 0, i: 0 }; if (sh[g] === 1) a.d += n; else if (sh[g] === 0.5) a.i += n; });
+  return true;
+}
+function volNum(v) { v = Math.round(v * 2) / 2; return String(v).replace('.', ','); }
+function volRows(acc, k) {
+  k = k || 1;
+  var keys = VOL_GROUPS.map(function (g) { return g[0]; }).filter(function (g) { return acc[g] && (acc[g].d + acc[g].i / 2) > 0; });
+  if (!keys.length) return '';
+  return '<div class="mus">' + keys.map(function (g) {
+    var a = acc[g], v = (a.d + a.i / 2) * k, w = Math.min(100, v / 24 * 100), zone = v < 10 ? 'low' : v <= 20 ? 'ok' : 'hi';
+    var fr = a.i ? (a.d ? volNum(a.d * k) + ' + ' : '') + volNum(a.i * k) + ' × ½' : 'все прямые';
+    return '<div class="mrow"><span>' + g + '<small class="mfr">' + fr + '</small></span><div class="mbar"><i class="' + zone + '" style="width:' + w + '%"></i><b style="left:' + (10 / 24 * 100) + '%"></b><b style="left:' + (20 / 24 * 100) + '%"></b></div><span class="num">' + volNum(v) + '</span></div>';
+  }).join('') + '</div>';
+}
+function planVolBlock(plan, perWeek, coach) {
+  if (!plan || !plan.length) return '';
+  var acc = {}, days = plan.filter(function (d) { return (d.exercises || []).some(function (x) { return x.exercise; }); }).length;
+  plan.forEach(function (day) { (day.exercises || []).forEach(function (x) { var n = parseInt(x.sets, 10); if (x.exercise && n > 0) volAdd(acc, x.exercise, x.tech, n); }); });
+  if (!days) return '';
+  var pw = +perWeek || days, k = pw / days, rows = volRows(acc, k);
+  if (!rows) return '';
+  var sub = k === 1 ? 'в неделю' : 'в среднем в неделю при ' + pw + ' трен.';
+  return '<section class="sec"><div class="sec-head"><h2>Объем плана</h2><span class="muted small">' + sub + '</span></div>' + rows +
+    '<p class="muted tiny" style="margin-top:8px">Рабочие подходы по плану. Прямой подход считается за 1, косвенный за ½: жим дает груди 1, трицепсу и передней дельте по ½.' + (coach ? ' Считается сразу, пока правишь план.' : '') + '</p></section>';
+}
+
 start();
 
 })();
