@@ -1429,9 +1429,6 @@ function hydrate() {
 
 /* ════════════ Общие блоки ════════════ */
 
-function loading(msg) {
-  app.innerHTML = topBar() + '<div class="center-screen"><div class="spin"></div><p class="muted">' + esc(msg || 'Загружаю') + '</p></div>';
-}
 function fatal(msg, retry) {
   app.innerHTML = topBar() + '<div class="center-screen"><h2>Не открылось</h2><p class="muted">' + esc(msg) + '</p>' +
     (retry ? '<button class="btn" data-a="reload">Попробовать снова</button>' : '') + '</div>';
@@ -6467,7 +6464,7 @@ ACT.ciSend = function () {
   ciSendV35();
 };
 
-function api (fn) {
+function apiV48 (fn) {
   if (fn === 'clientSaveCheckin') { var a = arguments[2] || {}; if (a.mood === undefined && !a.skipped && S.ci && S.ci.mood) a.mood = S.ci.mood; }
   return apiV35.apply(null, arguments);
 }
@@ -7207,6 +7204,50 @@ function dailyCoachBlock(d) {
 /* ═══════════ запуск: после всех объявлений ═══════════ */
 
 function historyView (d, A, coach) { var h = historyViewV47.apply(this, arguments); return S.mode === 'coach' && coach ? dailyCoachBlock(d) + h : h; }
+
+/* ═══════════ запуск: после всех объявлений ═══════════ */
+
+/* ═══════════ v48: ощущение скорости: скелет вместо крутилки везде, полоска загрузки (быстро в начале, медленно в конце), фото сначала размытые ═══════════ */
+(function () {
+  var st = document.createElement('style');
+  st.textContent = '#topbar-load{position:fixed;left:0;top:0;height:2.5px;width:0;z-index:9999;background:var(--yellow);box-shadow:0 0 8px var(--acc-30);opacity:0;pointer-events:none;transition:opacity .25s}' +
+    'main img:not(.ok),.sheetbox img:not(.ok){filter:blur(10px);opacity:.55}main img,.sheetbox img{transition:filter .45s ease,opacity .45s ease}' +
+    '.skel p{margin-top:6px;text-align:center}';
+  document.head.appendChild(st);
+  var bar = document.createElement('div'); bar.id = 'topbar-load'; document.body.appendChild(bar);
+  var n = 0, showT = null, anim = null;
+  function start() {
+    if (n++ > 0) return;
+    clearTimeout(showT);
+    showT = setTimeout(function () {
+      if (!n) return; bar.style.opacity = '1';
+      if (anim) anim.cancel();
+      anim = bar.animate([{ width: '0%' }, { width: '68%', offset: 0.12 }, { width: '90%' }], { duration: 9000, easing: 'cubic-bezier(.1,.7,.2,1)', fill: 'forwards' });
+    }, 160);
+  }
+  function end() {
+    if (--n > 0) return; n = 0; clearTimeout(showT);
+    if (bar.style.opacity !== '1') return;
+    var w = getComputedStyle(bar).width; if (anim) anim.cancel();
+    anim = bar.animate([{ width: w }, { width: '100%' }], { duration: 220, easing: 'ease-out', fill: 'forwards' });
+    setTimeout(function () { bar.style.opacity = '0'; setTimeout(function () { if (!n && anim) { anim.cancel(); anim = null; } }, 260); }, 220);
+  }
+  window.__mtLoadBar = { start: start, end: end };
+  /* фото: размытое → четкое */
+  var mark = function (img) { if (img.complete && img.naturalWidth) img.classList.add('ok'); else img.addEventListener('load', function () { img.classList.add('ok'); }, { once: true }); img.addEventListener('error', function () { img.classList.add('ok'); }, { once: true }); };
+  new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (nd) { if (nd.nodeType !== 1) return; if (nd.tagName === 'IMG') mark(nd); else if (nd.querySelectorAll) nd.querySelectorAll('img').forEach(mark); }); }); }).observe(document.body, { childList: true, subtree: true });
+  document.querySelectorAll('img').forEach(mark);
+})();
+
+function api () {
+  var bar = window.__mtLoadBar; if (bar) bar.start();
+  var p; try { p = apiV48.apply(null, arguments); } catch (e) { if (bar) bar.end(); throw e; }
+  if (p && p.then) p.then(function () { if (bar) bar.end(); }, function () { if (bar) bar.end(); }); else if (bar) bar.end();
+  return p;
+}
+function loading (msg) {
+  app.innerHTML = topBar() + '<div class="skel" aria-busy="true" aria-label="' + esc(msg || 'Загружаю') + '"><i style="height:14px;width:46%"></i><i style="height:34px;width:60%;margin-bottom:22px"></i><i style="height:118px"></i><i style="height:150px"></i><i style="height:70px"></i><p class="muted small">' + esc(msg || 'Загружаю') + '</p></div>';
+}
 
 /* ═══════════ запуск: после всех объявлений ═══════════ */
 start();
